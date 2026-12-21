@@ -9,9 +9,9 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 const id = '@lifemesh/dsh-health-suite';
-const release = 'v1.0.0-ux13';
+const release = 'v1.0.0-ux14';
 const build = release.split('-')[1].toUpperCase();
-const sha = '34b2b60fcdcbeeb0614022b4500c17155615463a7c5c1969de68ec480d41fe89';
+const sha = 'c282fa9b5f7045837bd8820a673890aacaae33c015288a4bed17d44fce9b4b99';
 const artifact = 'lifemesh-dsh-health-suite-1.0.0-darwin-arm64-' + sha.slice(0, 12) + '.tgz';
 const url = 'https://github.com/zwbao/lifemesh/releases/download/' + release + '/' + artifact;
 const bundled = '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh';
@@ -40,8 +40,9 @@ function status(dir) {
   const dep = pkg.dependencies[id];
   if (!isDirectory(folder) || typeof dep !== 'string' ||
       !/^file:.*\/lifemesh-dsh-health-suite-1\.0\.0-darwin-arm64-[a-f0-9]{12}\.tgz$/.test(dep)) return 'other';
-  if (meta.lifemeshRelease === undefined || (/^UX[1-9]\d*$/.test(meta.lifemeshRelease) &&
-      Number(meta.lifemeshRelease.slice(2)) < Number(build.slice(2)))) return 'older:' + dep;
+  if (meta.lifemeshRelease === undefined) return 'legacy:' + dep;
+  if (/^UX[1-9]\d*$/.test(meta.lifemeshRelease) &&
+      Number(meta.lifemeshRelease.slice(2)) < Number(build.slice(2))) return 'older:' + dep;
   return 'other';
 }
 
@@ -82,11 +83,14 @@ function main() {
   if (before === 'unknown') return stop('Profile unavailable. Open the intended DSH app once and confirm the profile name.');
   if (before === 'partial') return stop('Incomplete LifeMesh registration. Leave existing files in place and check the DSH plugin manager.');
   if (before === 'current') return console.log('LifeMesh ' + build + ' already registered. No changes made.');
-  if (before.startsWith('older:') && (values.check || !values.update))
-    return console.log('LifeMesh already registered. Update available: ' + build + '. Use --update to apply. No changes made.');
-  if (before !== 'missing') {
+  if (before.startsWith('legacy:')) {
+    if (values.check || !values.update) return console.log('LifeMesh already registered. Unknown legacy version. No changes made.');
+  } else if (before.startsWith('older:')) {
+    if (values.check) return console.log('LifeMesh already registered. Update available: ' + build + '. No changes made.');
+    console.log('LifeMesh update available: ' + build + '. Checking package before installation.');
+  } else if (before !== 'missing') {
     if (values.check || !values.update) return console.log('LifeMesh already registered. Open LifeMesh in the DSH sidebar to verify. No changes made.');
-    if (!before.startsWith('older:')) return stop('This build cannot be upgraded with this installer. No changes made.');
+    return stop('This build cannot be upgraded with this installer. No changes made.');
   } else if (values.update && !values.check) return stop('LifeMesh is not registered in this profile. No changes made.');
   if (values.check) return console.log('LifeMesh is not registered in this profile.');
   if (process.platform !== 'darwin' || process.arch !== 'arm64')

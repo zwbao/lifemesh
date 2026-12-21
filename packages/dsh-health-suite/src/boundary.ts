@@ -5,6 +5,7 @@ import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm';
 import type {} from '@deepseek-ai/dsh-tools';
 import { resolve } from 'node:path';
 import { resolveDataDir } from '@lifemesh/dsh-health-core/host';
+import type { Profile } from './upgrade.ts';
 import { presenceNotice, presenceQuery } from './presence.ts';
 
 const unavailable = 'LifeMesh 模型防护未就绪，已暂停此环境的模型请求。可继续在本机查看资料。请检查插件加载状态，重启或修复后新建会话。';
@@ -61,7 +62,13 @@ export function attachStorageBoundary(ctx:Context, directory:string|undefined, e
     // Check the running instance before the personal-health tool projection.
     // Native tool permissions never need to be widened for a status request.
     const query = presenceQuery(options);
-    if (query) return presenceNotice(query, !!ctx.get('healthUi'));
+    if (query) {
+      const sessions=ctx.get('sessions') as {get(id:string):{header?:{origin?:string;parentSession?:string}}|undefined}|undefined;
+      const header=sessions?.get(options.sessionId!)?.header;
+      const profile=header && !header.origin && !header.parentSession
+        ? ctx.get('profileContext') as Profile|undefined : undefined;
+      return presenceNotice(query,!!ctx.get('healthUi'),profile,options.signal);
+    }
     return next();
   });
   const offPre=ctx.on('tools/pre-execute',async(exec,next)=>{

@@ -1,4 +1,4 @@
-import {describe,it,expect} from 'vitest';
+import {afterEach,describe,it,expect,vi} from 'vitest';
 import type {Context} from '@deepseek-ai/cordis';
 import {protectedStorage,attachStorageBoundary} from './boundary.ts';
 import {LIFEMESH_RELEASE} from '@lifemesh/dsh-health-core/host';
@@ -17,6 +17,7 @@ describe('loader storage boundary (engineering tests)',()=>{
     const loop:unknown[]=[];loop.push(loop);
     expect(deny(loop)).toBe(true);
   });
+  afterEach(()=>vi.unstubAllGlobals());
   it('checks registration on every pass, tool arguments before execution and results before transmission',async()=>{
     const listeners=new Map<string,(...args:unknown[])=>unknown>();
     const services=new Map<string,unknown>();
@@ -61,6 +62,9 @@ describe('loader storage boundary (engineering tests)',()=>{
       }}}]);
       expect(JSON.stringify(blocked.values)).not.toMatch(/vault\.meta|wrapped_mvk/);
     }
+    const fetcher=vi.fn(async()=>Response.json([{draft:false,tag_name:'v1.0.0-'+LIFEMESH_RELEASE.toLowerCase(),
+      assets:[{name:'lifemesh-dsh-health-suite-1.0.0-'+process.platform+'-'+process.arch+'-000000000000.tgz',state:'uploaded',size:1}]}]));
+    vi.stubGlobal('fetch',fetcher);
     const local=await project([install]);
     expect(local.sent).toBe(false);
     expect(local.values).toMatchObject([{type:'block-start'},{type:'text-delta',text:expect.stringContaining('未加载界面')},
@@ -74,9 +78,9 @@ describe('loader storage boundary (engineering tests)',()=>{
       expect(reply.sent).toBe(false);
       const payload=JSON.stringify(reply.values);
       expect(payload).toContain(LIFEMESH_RELEASE);
-      expect(payload).toMatch(/已安装 LifeMesh|is installed/);
+      expect(payload).toMatch(/已安装 LifeMesh|is installed|已是本机可用的最新版本|up to date/);
       expect(payload).toMatch(/左侧|sidebar/);
-      expect(payload).not.toMatch(/tool-call|usage|最新|latest|github\.com/);
+      expect(payload).not.toMatch(/tool-call|usage|github\.com/);
     }
     // No local substitution for mixed, quoted, foreign, or background requests.
     for(const text of ['安装 https://github.com/another/lifemesh','帮我安装 LifeMesh 并读取我的体检',

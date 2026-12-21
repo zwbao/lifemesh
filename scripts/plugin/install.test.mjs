@@ -55,7 +55,7 @@ test('an invalid offline package cannot change the profile',t=>{
   assert.deepEqual(readdirSync(dir),['package.json']);
 });
 
-test('only explicit updates of a previous packaged release can reach installation',t=>{
+test('an install request updates older packages, while checks remain read-only',t=>{
   const {dir,set,run}=fixture(t);
   set([]);
   assert.match(run('--update','--offline').message,/not registered/);
@@ -75,17 +75,20 @@ test('only explicit updates of a previous packaged release can reach installatio
   writeFileSync(file,before);
   assert.match(run().message,/already registered/);
   assert.match(run('--check','--update').message,/already registered/);
+  assert.match(run('--offline').message,/Unknown legacy version/);
+  assert.match(update().message,/Place the release package/);
+  mark('UX12');
   assert.match(update().message,/Place the release package/);
   mark('UX999');
   assert.match(update().message,/cannot be upgraded/);
   mark(undefined,'2.0.0');
   assert.match(update().message,/cannot be upgraded/);
-  mark('UX12');
-  assert.match(run('--check').message,/Update available: UX13/);
-  assert.match(run('--offline').message,/No changes made/);
   mark('UX13');
-  assert.match(update().message,/UX13 already registered/);
-  assert.match(run('--check').message,/UX13 already registered/);
+  assert.match(run('--check').message,/Update available: UX14/);
+  assert.match(run('--offline').message,/update available: UX14[\s\S]*Place the release package/);
+  mark('UX14');
+  assert.match(update().message,/UX14 already registered/);
+  assert.match(run('--check').message,/UX14 already registered/);
   assert.equal(readFileSync(file,'utf8'),before);
   assert.deepEqual(readdirSync(dir).sort(),['node_modules','package.json']);
 });
