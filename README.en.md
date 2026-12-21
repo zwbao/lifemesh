@@ -1,7 +1,7 @@
 ![LifeMesh · An Open Protocol for Modeling Life](docs/images/lifemesh-banner.png)
 
 <p align="center">
-  <a href="README.md">简体中文</a> · <a href="#install">Installation</a> · <a href="#architecture">Architecture</a> · <a href="examples/walk-and-rest.en.md">Worked example</a> · <a href="#web3">Web3</a> · <a href="#vision">Vision</a>
+  <a href="README.md">简体中文</a> · <a href="#install">Installation</a> · <a href="#architecture">Architecture</a> · <a href="#web3">Web3</a> · <a href="#vision">Vision</a>
 </p>
 
 # LifeMesh · An Open Protocol for Modeling Life
@@ -24,7 +24,7 @@ Install https://github.com/zwbao/lifemesh for me
 
 If LifeMesh is already running, the plugin shows its installed version. Ask “Check LifeMesh for updates” to compare it with public releases.
 
-[Setup and updates (Chinese)](INSTALL.md) · [UX12 preview](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux12) · [Synthetic data and worked example](examples/walk-and-rest.en.md)
+[Setup and updates (Chinese)](INSTALL.md) · [UX12 preview](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux12)
 
 Evaluate this preview in an isolated environment using synthetic data only. Do not import personal health records or use the results for medical decisions.
 
@@ -54,7 +54,7 @@ LifeMesh takes a snapshot of the active profile, checks time overlap, units and 
 
 ![Sequence from capability discovery and plan submission to local execution and reuse.](docs/images/local-architecture.en.svg)
 
-[Agent interface](packages/dsh-health-copilot/src/tools/study.ts) · [Plan specification](packages/dsh-health-core/src/contracts/study.ts) · [Execution and verification](packages/dsh-health-vault/src/study) · [Example plan](examples/walk-and-rest.en.md#plan)
+[Agent interface](packages/dsh-health-copilot/src/tools/study.ts) · [Plan specification](packages/dsh-health-core/src/contracts/study.ts) · [Execution and verification](packages/dsh-health-vault/src/study)
 
 ### Multimodal records and provenance
 

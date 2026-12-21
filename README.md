@@ -1,7 +1,7 @@
 ![LifeMesh · An Open Protocol for Modeling Life](docs/images/lifemesh-banner.png)
 
 <p align="center">
-  <a href="README.en.md">English</a> · <a href="#install">安装</a> · <a href="#architecture">系统架构</a> · <a href="examples/walk-and-rest.md">分析示例</a> · <a href="#web3">Web3</a> · <a href="#vision">愿景</a>
+  <a href="README.en.md">English</a> · <a href="#install">安装</a> · <a href="#architecture">系统架构</a> · <a href="#web3">Web3</a> · <a href="#vision">愿景</a>
 </p>
 
 # LifeMesh · 面向生命建模的开放协议
@@ -24,7 +24,7 @@ LifeMesh 以 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deepseek
 
 已安装时，LifeMesh 会直接显示本机版本。想知道有没有新版，可以问「检查 LifeMesh 更新」。
 
-[安装与更新指南](INSTALL.md) · [UX12 预览版](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux12) · [合成数据与复算示例](examples/walk-and-rest.md)
+[安装与更新指南](INSTALL.md) · [UX12 预览版](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux12)
 
 当前预览版仅供在独立环境中使用合成数据评估。请勿导入真实健康资料或将结果用于医疗决策。
 
@@ -54,7 +54,7 @@ LifeMesh 从当前档案生成分析快照，检查时间重叠、单位和来�
 
 ![从研究意图、能力发现、方案提交到本机执行与方法复用的时序图](docs/images/local-architecture.svg)
 
-[智能体接口](packages/dsh-health-copilot/src/tools/study.ts) · [方案规范](packages/dsh-health-core/src/contracts/study.ts) · [执行与复核](packages/dsh-health-vault/src/study) · [计算方案示例](examples/walk-and-rest.md#plan)
+[智能体接口](packages/dsh-health-copilot/src/tools/study.ts) · [方案规范](packages/dsh-health-core/src/contracts/study.ts) · [执行与复核](packages/dsh-health-vault/src/study)
 
 ### 多模态数据与证据溯源
 
