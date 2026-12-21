@@ -11,3 +11,4 @@ export type { IsolatedRunOptions, IsolatedRunResult, IsolationBackend, NetworkIs
 export { ToolFailure, callSignal, defineTool, renderJson, renderText, requireUnlocked, sessionKeyOf, textBlocks } from './tools.ts';
 
 export {isLocalRequest,requireLocalRequest} from './local-request.ts';
+export { LIFEMESH_RELEASE, LIFEMESH_VERSION } from './release.ts';

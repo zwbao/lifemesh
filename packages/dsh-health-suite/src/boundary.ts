@@ -5,6 +5,7 @@ import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm';
 import type {} from '@deepseek-ai/dsh-tools';
 import { resolve } from 'node:path';
 import { resolveDataDir } from '@lifemesh/dsh-health-core/host';
+import { presenceNotice, presenceQuery } from './presence.ts';
 
 const unavailable = 'LifeMesh 模型防护未就绪，已暂停此环境的模型请求。可继续在本机查看资料。请检查插件加载状态，重启或修复后新建会话。';
 // This hook runs only in a profile that loaded the suite. Tool history can
@@ -57,6 +58,10 @@ export function attachStorageBoundary(ctx:Context, directory:string|undefined, e
         part.type==='tool-result' || part.type==='tool-call' || m.source?.kind==='tool' ?
           protectedValue(part) : part.type==='text' && /\b(?:wrapped_mvk|wrapped_entropy|mvk_check_b64)\b/i.test(part.text))))
       return refused('LIFEMESH_PRIVATE_STORAGE',privateHistory);
+    // Check the running instance before the personal-health tool projection.
+    // Native tool permissions never need to be widened for a status request.
+    const query = presenceQuery(options);
+    if (query) return presenceNotice(query, !!ctx.get('healthUi'));
     return next();
   });
   const offPre=ctx.on('tools/pre-execute',async(exec,next)=>{

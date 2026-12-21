@@ -9,8 +9,9 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 const id = '@lifemesh/dsh-health-suite';
-const release = 'v1.0.0-ux9';
-const sha = '20562d7e6d64a18986b331ef1bd866e08bac3fd06460b4672cd4f614eebad802';
+const release = 'v1.0.0-ux10';
+const build = release.split('-')[1].toUpperCase();
+const sha = 'b2662f868a50a15a0a4860c38aa372b674daefba6de533d10460934fea7864fc';
 const artifact = 'lifemesh-dsh-health-suite-1.0.0-darwin-arm64-' + sha.slice(0, 12) + '.tgz';
 const url = 'https://github.com/zwbao/lifemesh/releases/download/' + release + '/' + artifact;
 const bundled = '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh';
@@ -32,7 +33,16 @@ function status(dir) {
   if (n !== 1 || !declared || !isFile(join(folder, 'package.json'))) return 'partial';
   const meta = JSON.parse(readFileSync(join(folder, 'package.json'), 'utf8'));
   const files = ['index.js', 'client.js', 'cordis.patch.yml'];
-  return meta.name === id && files.every(f => isFile(join(folder, f))) ? 'registered' : 'partial';
+  if (meta.name !== id || !files.every(f => isFile(join(folder, f)))) return 'partial';
+  if (meta.version !== '1.0.0') return 'other';
+  if (meta.lifemeshRelease === build) return 'current';
+  // Do not replace development links, newer builds or unknown distributions.
+  const dep = pkg.dependencies[id];
+  if (!isDirectory(folder) || typeof dep !== 'string' ||
+      !/^file:.*\/lifemesh-dsh-health-suite-1\.0\.0-darwin-arm64-[a-f0-9]{12}\.tgz$/.test(dep)) return 'other';
+  if (meta.lifemeshRelease === undefined || (/^UX[1-9]\d*$/.test(meta.lifemeshRelease) &&
+      Number(meta.lifemeshRelease.slice(2)) < Number(build.slice(2)))) return 'older:' + dep;
+  return 'other';
 }
 
 function stop(message) {
@@ -63,7 +73,7 @@ function download() {
 
 function main() {
   const { values } = parseArgs({ options: {
-    profile: { type: 'string' }, check: { type: 'boolean' }, offline: { type: 'boolean' }
+    profile: { type: 'string' }, check: { type: 'boolean' }, offline: { type: 'boolean' }, update: {type:'boolean'}
   }});
   if (!values.profile || !/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,95}$/.test(values.profile))
     return stop('Specify one existing DSH profile with --profile <name>.');
@@ -71,7 +81,11 @@ function main() {
   const before = status(dir);
   if (before === 'unknown') return stop('Profile unavailable. Open the intended DSH app once and confirm the profile name.');
   if (before === 'partial') return stop('Incomplete LifeMesh registration. Leave existing files in place and check the DSH plugin manager.');
-  if (before === 'registered') return console.log('LifeMesh already registered. Open LifeMesh in the DSH sidebar to verify. No changes made.');
+  if (before === 'current') return console.log('LifeMesh ' + build + ' already registered. No changes made.');
+  if (before !== 'missing') {
+    if (values.check || !values.update) return console.log('LifeMesh already registered. Open LifeMesh in the DSH sidebar to verify. No changes made.');
+    if (!before.startsWith('older:')) return stop('This build cannot be upgraded with this installer. No changes made.');
+  } else if (values.update && !values.check) return stop('LifeMesh is not registered in this profile. No changes made.');
   if (values.check) return console.log('LifeMesh is not registered in this profile.');
   if (process.platform !== 'darwin' || process.arch !== 'arm64')
     return stop('No matching binary in this release. See the source build section of INSTALL.md.');
@@ -96,12 +110,12 @@ function main() {
     writeFileSync(dest, bytes, { flag:'wx', mode:0o600 });
   }
   if (!isFile(dest) || !valid(readFileSync(dest))) return stop('Package checksum mismatch. Installation stopped.');
-  if (status(dir) !== 'missing') return stop('Profile changed. Run --check again.');
+  if (status(dir) !== before) return stop('Profile changed. Run --check again.');
   const cli = existsSync(bundled) ? bundled : 'dsh';
   const result = spawnSync(cli, ['plugin', '--profile', values.profile, 'add', '--offline', '--ignore-scripts', dest],
     { cwd:dir, stdio:'ignore', timeout:120_000 });
   if (result.error?.code === 'ENOENT') return stop('DSH CLI unavailable. Use the launcher for this profile as described in INSTALL.md.');
-  if (result.status !== 0 || status(dir) !== 'registered')
+  if (result.status !== 0 || status(dir) !== 'current')
     return stop('DSH could not confirm installation. Run --check before retrying. Do not remove existing data.');
   console.log('LifeMesh registered. Save your work, restart this DSH app and open LifeMesh in the sidebar to verify.');
 }

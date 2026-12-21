@@ -15,7 +15,7 @@
 import Schema from '@deepseek-ai/schemastery';
 import type { Context } from '@deepseek-ai/cordis';
 import type {} from '@lifemesh/dsh-health-core/contracts';
-import { activeModelSelection, registerJsonRoute, registerWhenWebServer, streamText, userTextMessage } from '@lifemesh/dsh-health-core/host';
+import { activeModelSelection, LIFEMESH_VERSION, registerJsonRoute, registerWhenWebServer, streamText, userTextMessage } from '@lifemesh/dsh-health-core/host';
 import { buildUiRoutes, KEY_LOINC, PGX_GENES, WEARABLE_METRICS, type UiDeps } from './facade.ts';
 import { defaultWebDir, registerStaticApp } from './static.ts';
 
@@ -23,7 +23,7 @@ export const name = 'health-ui';
 export const inject = ['healthVault'] as const;
 
 /** Version reported by `GET /api/lifemesh/ui/manifest` and drawn in the app footer. */
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = LIFEMESH_VERSION;
 
 export const Config = Schema.object({
   mountPath: Schema.string().default('/lifemesh').description('URL prefix for the standalone app (no trailing slash).'),

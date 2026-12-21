@@ -54,3 +54,35 @@ test('an invalid offline package cannot change the profile',t=>{
   assert.match(result.message,/checksum mismatch/);
   assert.deepEqual(readdirSync(dir),['package.json']);
 });
+
+test('only explicit updates of a previous packaged release can reach installation',t=>{
+  const {dir,set,run}=fixture(t);
+  set([]);
+  assert.match(run('--update','--offline').message,/not registered/);
+  set([id]);
+  const module=join(dir,'node_modules',id);
+  mkdirSync(module,{recursive:true});
+  for (const f of ['client.js','index.js','cordis.patch.yml']) writeFileSync(join(module,f),'not-for-output');
+  const mark=(lifemeshRelease,version='1.0.0') => writeFileSync(join(module,'package.json'),
+    JSON.stringify({name:id,version,lifemeshRelease}));
+  mark(undefined);
+  const update=()=>run('--update','--offline');
+  assert.match(update().message,/cannot be upgraded/);
+  const file=join(dir,'package.json');
+  const meta=JSON.parse(readFileSync(file,'utf8'));
+  meta.dependencies[id]='file:.lifemesh-packages/lifemesh-dsh-health-suite-1.0.0-darwin-arm64-000000000000.tgz';
+  const before=JSON.stringify(meta);
+  writeFileSync(file,before);
+  assert.match(run().message,/already registered/);
+  assert.match(run('--check','--update').message,/already registered/);
+  assert.match(update().message,/Place the release package/);
+  mark('UX999');
+  assert.match(update().message,/cannot be upgraded/);
+  mark(undefined,'2.0.0');
+  assert.match(update().message,/cannot be upgraded/);
+  mark('UX10');
+  assert.match(update().message,/UX10 already registered/);
+  assert.match(run('--check').message,/UX10 already registered/);
+  assert.equal(readFileSync(file,'utf8'),before);
+  assert.deepEqual(readdirSync(dir).sort(),['node_modules','package.json']);
+});

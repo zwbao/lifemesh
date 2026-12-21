@@ -13,6 +13,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'tsdown';
+import { LIFEMESH_RELEASE } from '../../packages/dsh-health-core/src/host/release.ts';
 
 const here=dirname(fileURLToPath(import.meta.url));
 const root=resolve(here,'../..'), packages=join(root,'packages');
@@ -70,7 +71,7 @@ try {
   });
   const dependencies=await runtimeDependencies();
   const manifest={
-    name:pkg.name, version:pkg.version, private:true, type:'module', description:pkg.description, license:pkg.license,
+    name:pkg.name, version:pkg.version, lifemeshRelease:LIFEMESH_RELEASE, private:true, type:'module', description:pkg.description, license:pkg.license,
     os:[platform], cpu:[arch], engines:(await json(join(root,'package.json'))).engines,
     exports:{'.':'./index.js','./client':'./client.js','./package.json':'./package.json'},
     dsh:{...pkg.dsh,bundle:{patch:'./cordis.patch.yml'}},
