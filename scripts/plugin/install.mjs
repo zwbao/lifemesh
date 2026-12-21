@@ -3,8 +3,8 @@
 // Do not relay paths, the manifest, environment values or package manager logs.
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
@@ -40,6 +40,27 @@ function stop(message) {
   console.error(message);
 }
 
+// curl can retry before receiving a body or resume a partial transfer.
+// Never concatenate responses in a pipe. Only the pinned bytes may be installed.
+function download() {
+  const dir = mkdtempSync(join(tmpdir(), 'lm-download-'));
+  try {
+    const file = join(dir, 'package.tgz');
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const response = spawnSync('/usr/bin/curl', [
+        '-q', '-fsSL', '--proto', '=https', '--proto-redir', '=https',
+        '--connect-timeout', '15', '--max-time', '420', '--speed-limit', '4096', '--speed-time', '35',
+        '--max-filesize', '40000000', '--continue-at', '-', '--output', file, url,
+      ], { stdio:'ignore', timeout:425_000 });
+      if (response.status === 0 && isFile(file)) return readFileSync(file);
+      if (![6, 7, 16, 18, 28, 35, 52, 55, 56, 92].includes(response.status)) break;
+    }
+    return null;
+  } finally {
+    rmSync(dir, { recursive:true, force:true });
+  }
+}
+
 function main() {
   const { values } = parseArgs({ options: {
     profile: { type: 'string' }, check: { type: 'boolean' }, offline: { type: 'boolean' }
@@ -67,12 +88,8 @@ function main() {
       if (!isFile(local)) return stop('Place the release package next to install.mjs and retry with --offline.');
       bytes = readFileSync(local);
     } else {
-      // The Mac system client respects the network settings used by DSH.
-      const response = spawnSync('/usr/bin/curl', ['-q','-fsSL','--proto','=https','--proto-redir','=https',
-        '--retry','2','--connect-timeout','12','--max-time','90',url],
-        { stdio:['ignore','pipe','ignore'], maxBuffer:40*1024*1024, timeout:190_000 });
-      if (response.status !== 0) return stop('Download unavailable. Get the package from the GitHub release and retry with --offline.');
-      bytes = response.stdout;
+      bytes = download();
+      if (!bytes) return stop('Download unavailable. Get the package from the GitHub release and retry with --offline.');
     }
     if (!valid(bytes)) return stop('Package checksum mismatch. Download the official release again.');
     mkdirSync(cache, { recursive:true, mode:0o700 });
