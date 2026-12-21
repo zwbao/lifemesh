@@ -22,7 +22,9 @@ LifeMesh 以 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deepseek
 帮我安装 https://github.com/zwbao/lifemesh
 ```
 
-[安装与更新指南](INSTALL.md) · [UX10 预览版](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux10) · [合成数据与复算示例](examples/walk-and-rest.md)
+已安装时，LifeMesh 会直接显示本机版本。想知道有没有新版，可以问「检查 LifeMesh 更新」。
+
+[安装与更新指南](INSTALL.md) · [UX12 预览版](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux12) · [合成数据与复算示例](examples/walk-and-rest.md)
 
 当前预览版仅供在独立环境中使用合成数据评估。请勿导入真实健康资料或将结果用于医疗决策。
 
