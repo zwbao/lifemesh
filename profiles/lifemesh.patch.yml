@@ -1,0 +1,30 @@
+# LifeMesh in any dsh profile (docs/05 §2, docs/PRD-Master §3 step 1).
+#
+# One Loader row mounts the whole suite — vault, omics, ingest, copilot, autoresearch, matcher, privacy and
+# the UI — and the suite's browser half puts the LifeMesh row into the sidebar of `dsh web`.
+#
+# Try it without touching the profile:
+#   dsh plugin --profile web add @lifemesh/dsh-health-suite
+#   dsh --profile web --patch profiles/lifemesh.patch.yml
+#
+# Keep it: copy this file over the profile's own patch layer
+#   cp profiles/lifemesh.patch.yml "$DSH_HOME/profiles/web/cordis.patch.yml"
+# ($DSH_HOME defaults to ~/.dsh.)
+#
+# The row may sit anywhere in the tree: every child waits for the services it injects, and the HTTP routes
+# register themselves as soon as the web server and the connection fence exist. The vault lives in
+# <DSH_HOME>/lifemesh unless LIFEMESH_DATA_DIR says otherwise.
+- insert:
+    - id: lifemesh
+      name: '@lifemesh/dsh-health-suite'
+      config:
+        # Children to skip — vault, omics, ingest, copilot, research, matcher, privacy, ui — e.g. [ui] on a
+        # profile that serves no web UI.
+        disabled: []
+        # Per-plugin config, passed through to the child as its Loader config. Examples:
+        #   vault: { autoLockMinutes: 30 }
+        # An optional public, signed measurement catalog is described in docs/measurements/README.md.
+        # To enable, configure the trusted feed and public JWK x in the same vault mapping.
+        #   vault: { catalogUrl: 'https://updates.example.invalid/v1/measurements/catalog.jws', catalogPublicKey: '<public-x>', catalogChannel: 'pilot', catalogIntervalMinutes: 360 }
+        #   matcher: { autoSync: true, autoEvaluate: true }
+        #   privacy: { requireReauth: true }

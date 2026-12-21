@@ -1,0 +1,347 @@
+{
+ "protocolSection": {
+  "identificationModule": {
+   "nctId": "NCT07222527",
+   "orgStudyIdInfo": {
+    "id": "24-011410"
+   },
+   "secondaryIdInfos": [
+    {
+     "id": "95352001",
+     "type": "OTHER_GRANT",
+     "domain": "Mayo Clinic"
+    }
+   ],
+   "organization": {
+    "fullName": "Mayo Clinic",
+    "class": "OTHER"
+   },
+   "briefTitle": "One vs. Two Stents for Gallbladder Disease",
+   "officialTitle": "A Randomized Trial of One vs. Two Transpapillary Cystic Duct Stents to Prevent Recurrent Symptomatic Gallbladder Disease in Non-Cholecystectomy Candidates"
+  },
+  "statusModule": {
+   "statusVerifiedDate": "2026-12",
+   "overallStatus": "RECRUITING",
+   "expandedAccessInfo": {
+    "hasExpandedAccess": false
+   },
+   "startDateStruct": {
+    "date": "2025-12-12",
+    "type": "ACTUAL"
+   },
+   "primaryCompletionDateStruct": {
+    "date": "2027-05-27",
+    "type": "ESTIMATED"
+   },
+   "completionDateStruct": {
+    "date": "2028-05-27",
+    "type": "ESTIMATED"
+   },
+   "studyFirstSubmitDate": "2025-10-28",
+   "studyFirstSubmitQcDate": "2025-10-28",
+   "studyFirstPostDateStruct": {
+    "date": "2025-10-30",
+    "type": "ACTUAL"
+   },
+   "lastUpdateSubmitDate": "2026-12-16",
+   "lastUpdatePostDateStruct": {
+    "date": "2026-12-18",
+    "type": "ACTUAL"
+   }
+  },
+  "sponsorCollaboratorsModule": {
+   "responsibleParty": {
+    "type": "PRINCIPAL_INVESTIGATOR",
+    "investigatorFullName": "Eric J. Vargas Valls",
+    "investigatorTitle": "Principal Investigator",
+    "investigatorAffiliation": "Mayo Clinic"
+   },
+   "leadSponsor": {
+    "name": "Mayo Clinic",
+    "class": "OTHER"
+   }
+  },
+  "oversightModule": {
+   "oversightHasDmc": true,
+   "isFdaRegulatedDrug": false,
+   "isFdaRegulatedDevice": false,
+   "isUsExport": false
+  },
+  "descriptionModule": {
+   "briefSummary": "This randomized trial will look at whether placing two cystic duct stents is more effective than one cystic duct stent in preventing recurrent gallbladder disease (cholecystitis, gallstone pancreatitis, or biliary colic) among patients who are not immediate surgical candidates for removal of their gallbladder.\n\nThe study will evaluate the safety profile, including rates of recurrent cholecystitis, biliary colic, and procedure-related complications, and technical success, defined as successful placement of stents into the gallbladder.\n\nThe main questions it aims to answer are:\n\n1. Does placement of two transpapillary cystic duct stents reduce the risk of recurrent symptomatic gallbladder disease compared to one stent?\n2. Is there a difference in procedure-related adverse events (post-ERCP pancreatitis, cholangitis, stent migration) between the two strategies?\n\nResearchers will compare outcomes between patients randomized to one stent versus two stents to determine which approach provides better long-term gallbladder drainage and fewer recurrent events.\n\nParticipants will:\n\nBe evaluated for eligibility and provide informed consent prior to undergoing an endoscopic retrograde cholangiopancreatography (ERCP), an endoscopy where a guidewire is placed into the bile duct from the small intestine.\n\nThey will then undergo ERCP with transpapillary cystic duct stent placement, randomized to one or two stents.\n\nAll participants will receive standard post-procedure care and follow-up assessments for recurrence, adverse events, and need for reintervention."
+  },
+  "conditionsModule": {
+   "conditions": [
+    "Recurrent Cholecystitis",
+    "Cholecystitis",
+    "Symptomatic Gallbladder Disease",
+    "Biliary Colic"
+   ],
+   "keywords": [
+    "gallbladder disease",
+    "symptomatic gallbladder disease",
+    "Recurrent cholecystitis",
+    "biliary colic",
+    "cystic duct stent",
+    "transpapillary gallbladder stents",
+    "high surgical risk patient",
+    "nonsurgical management gallbladder disease",
+    "gallbladder decompression",
+    "acute cholecystitis in non-cholecystectomy candidate"
+   ]
+  },
+  "designModule": {
+   "studyType": "INTERVENTIONAL",
+   "phases": [
+    "NA"
+   ],
+   "designInfo": {
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "primaryPurpose": "TREATMENT",
+    "maskingInfo": {
+     "masking": "SINGLE",
+     "whoMasked": [
+      "PARTICIPANT"
+     ]
+    }
+   },
+   "enrollmentInfo": {
+    "count": 30,
+    "type": "ESTIMATED"
+   }
+  },
+  "armsInterventionsModule": {
+   "armGroups": [
+    {
+     "label": "ONE STENT ARM",
+     "type": "ACTIVE_COMPARATOR",
+     "description": "Participant assigned to this Arm will undergo ERCP and have one transpapillary duct stent placed for the treatment of symptomatic gallbladder disease",
+     "interventionNames": [
+      "Procedure: ERCP with one stent placement"
+     ]
+    },
+    {
+     "label": "TWO STENT ARM",
+     "type": "ACTIVE_COMPARATOR",
+     "description": "Participant assigned to this ARM will undergo ERCP and have two transpapillary duct stent placed for the treatment of symptomatic gallbladder disease.",
+     "interventionNames": [
+      "Procedure: ERCP with two stent placement"
+     ]
+    }
+   ],
+   "interventions": [
+    {
+     "type": "PROCEDURE",
+     "name": "ERCP with one stent placement",
+     "description": "One transpapillary cystic duct stent will be placed into the gallbladder via ERCP",
+     "armGroupLabels": [
+      "ONE STENT ARM"
+     ]
+    },
+    {
+     "type": "PROCEDURE",
+     "name": "ERCP with two stent placement",
+     "description": "Two transpapillary cystic duct stents will be placed into the gallbladder via ERCP",
+     "armGroupLabels": [
+      "TWO STENT ARM"
+     ]
+    }
+   ]
+  },
+  "outcomesModule": {
+   "primaryOutcomes": [
+    {
+     "measure": "Clinical Success",
+     "description": "Defined as absence of recurrence of symptomatic gallbladder disease (cholecystitis, gallstone pancreatitis, or biliary colic) at 6 months post-procedure.",
+     "timeFrame": "6 months"
+    }
+   ],
+   "secondaryOutcomes": [
+    {
+     "measure": "Technical Success",
+     "description": "Defined as the ability to place the allocated number of transpapillary double pigtail stents into the gallbladder.",
+     "timeFrame": "1 day"
+    },
+    {
+     "measure": "Time to Recurrence",
+     "description": "The amount of time (days) from the index procedure to when a recurrence occurs",
+     "timeFrame": "6 months"
+    },
+    {
+     "measure": "Reintervention",
+     "description": "The proportion of participants who receive another endoscopic procedure due to failure/adverse events related to the index procedure",
+     "timeFrame": "6 months"
+    },
+    {
+     "measure": "Adverse Events",
+     "description": "The type and severity of adverse events that occur related to the index procedure for stent placement",
+     "timeFrame": "6 months"
+    }
+   ]
+  },
+  "eligibilityModule": {
+   "eligibilityCriteria": "Inclusion Criteria:\n\n1. Males or non-pregnant females presenting with cholecystitis, biliary colic or gallstone pancreatitis.\n2. Age 18-95.\n3. Participants must be willing and able to provide informed consent\n4. Referred for ERCP for management of 1) suspected choledocholithiasis 2) acute biliary pancreatitis and/or 3) acute cholangitis in whom cholecystectomy is expected to be delayed \\> 30 days or are deemed to not be surgical candidates for cholecystectomy.\n\nExclusion Criteria:\n\n1. Inability to provide informed consent\n2. History of surgically altered upper gastrointestinal anatomy (e.g. Roux-en-Y gastric bypass, Billroth I/II) precluding standard ERCP\n3. History of primary sclerosing cholangitis\n4. History of gallbladder cancer\n5. History of cholecystectomy\n6. Unsuccessful biliary cannulation during ERCP -",
+   "healthyVolunteers": false,
+   "sex": "ALL",
+   "minimumAge": "18 Years",
+   "maximumAge": "95 Years",
+   "stdAges": [
+    "ADULT",
+    "OLDER_ADULT"
+   ]
+  },
+  "contactsLocationsModule": {
+   "centralContacts": [
+    {
+     "name": "Liz Lemke",
+     "role": "CONTACT",
+     "phone": "507-266-3317",
+     "email": "Lemke.Elizabeth@mayo.edu"
+    }
+   ],
+   "overallOfficials": [
+    {
+     "name": "Eric Vargas",
+     "affiliation": "Mayo Clinic",
+     "role": "PRINCIPAL_INVESTIGATOR"
+    }
+   ],
+   "locations": [
+    {
+     "facility": "Mayo Clinic",
+     "status": "RECRUITING",
+     "city": "Rochester",
+     "state": "Minnesota",
+     "zip": "55905",
+     "country": "United States",
+     "contacts": [
+      {
+       "name": "Liz Lemke",
+       "role": "CONTACT",
+       "phone": "507-266-3317",
+       "email": "Lemke.Elizabeth@mayo.edu"
+      },
+      {
+       "name": "Eric Vargas",
+       "role": "PRINCIPAL_INVESTIGATOR"
+      }
+     ],
+     "geoPoint": {
+      "lat": 44.02163,
+      "lon": -92.4699
+     }
+    }
+   ]
+  },
+  "referencesModule": {
+   "references": [
+    {
+     "pmid": "33798540",
+     "type": "RESULT",
+     "citation": "Storm AC, Vargas EJ, Chin JY, Chandrasekhara V, Abu Dayyeh BK, Levy MJ, Martin JA, Topazian MD, Andrews JC, Schiller HJ, Kamath PS, Petersen BT. Transpapillary gallbladder stent placement for long-term therapy of acute cholecystitis. Gastrointest Endosc. 2021 Oct;94(4):742-748.e1. doi: 10.1016/j.gie.2021.03.025. Epub 2021 Mar 30."
+    }
+   ]
+  },
+  "ipdSharingStatementModule": {
+   "ipdSharing": "YES",
+   "description": "Deidentified participant data and outcomes will be shared after study approval of request from investigators by the study team",
+   "infoTypes": [
+    "STUDY_PROTOCOL",
+    "SAP",
+    "ICF"
+   ],
+   "timeFrame": "1 year after publication of results to 5 years after publication"
+  }
+ },
+ "derivedSection": {
+  "miscInfoModule": {
+   "versionHolder": "2026-12-18"
+  },
+  "conditionBrowseModule": {
+   "meshes": [
+    {
+     "id": "D002764",
+     "term": "Cholecystitis"
+    },
+    {
+     "id": "D005705",
+     "term": "Gallbladder Diseases"
+    }
+   ],
+   "ancestors": [
+    {
+     "id": "D001660",
+     "term": "Biliary Tract Diseases"
+    },
+    {
+     "id": "D004066",
+     "term": "Digestive System Diseases"
+    }
+   ]
+  },
+  "interventionBrowseModule": {
+   "meshes": [
+    {
+     "id": "D002760",
+     "term": "Cholangiopancreatography, Endoscopic Retrograde"
+    }
+   ],
+   "ancestors": [
+    {
+     "id": "D002758",
+     "term": "Cholangiography"
+    },
+    {
+     "id": "D011860",
+     "term": "Radiography, Abdominal"
+    },
+    {
+     "id": "D011859",
+     "term": "Radiography"
+    },
+    {
+     "id": "D003952",
+     "term": "Diagnostic Imaging"
+    },
+    {
+     "id": "D019937",
+     "term": "Diagnostic Techniques and Procedures"
+    },
+    {
+     "id": "D003933",
+     "term": "Diagnosis"
+    },
+    {
+     "id": "D003938",
+     "term": "Diagnostic Techniques, Digestive System"
+    },
+    {
+     "id": "D016145",
+     "term": "Endoscopy, Digestive System"
+    },
+    {
+     "id": "D004724",
+     "term": "Endoscopy"
+    },
+    {
+     "id": "D003949",
+     "term": "Diagnostic Techniques, Surgical"
+    },
+    {
+     "id": "D013505",
+     "term": "Digestive System Surgical Procedures"
+    },
+    {
+     "id": "D013514",
+     "term": "Surgical Procedures, Operative"
+    },
+    {
+     "id": "D019060",
+     "term": "Minimally Invasive Surgical Procedures"
+    }
+   ]
+  }
+ },
+ "hasResults": false
+}

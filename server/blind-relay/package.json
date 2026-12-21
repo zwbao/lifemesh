@@ -1,0 +1,50 @@
+{
+  "name": "@lifemesh/blind-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LifeMesh zero-knowledge blind relay (docs/03 §2, docs/04 §4–6, docs/05 §4): demand admission review R1–R6, the RFC 6962 transparency log, global demand sync, E2EE drop boxes with burn-after-reading, SMART Health Link hosting, the double-blind chat relay and the blinded voucher settlement exit. The relay never holds a key, a plaintext or a durable copy of user data.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "node dist/cli.mjs serve",
+    "dev": "node dist/cli.mjs serve --auto-kyb --auto-publish",
+    "test": "vitest run --project unit src"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.900.0",
+    "@aws-sdk/s3-request-presigner": "^3.900.0",
+    "@hono/node-server": "^1.19.0",
+    "@lifemesh/dsh-health-core": "workspace:*",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "hono": "^4.9.0",
+    "pg": "^8.16.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/pg": "^8.15.0",
+    "@types/ws": "^8.18.0",
+    "tsdown": "^0.23.0",
+    "typescript": "~5.9.0"
+  },
+  "bin": {
+    "blind-relay": "dist/cli.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts",
+    "./compile": "./src/portal/compile.ts",
+    "./config": "./src/config.ts",
+    "./relay": "./src/relay.ts",
+    "./review/schema": "./src/review/schema.ts",
+    "./serve": "./src/serve.ts",
+    "./services/dropbox": "./src/services/dropbox.ts",
+    "./types": "./src/store/types.ts"
+  }
+}

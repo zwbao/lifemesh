@@ -1,0 +1,69 @@
+/** This outer guard belongs to the Loader row. It must outlive a child
+ * failure and must run BEFORE the first model request or tool dispatch. */
+import type { Context } from '@deepseek-ai/cordis';
+import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm';
+import type {} from '@deepseek-ai/dsh-tools';
+import { resolve } from 'node:path';
+import { resolveDataDir } from '@lifemesh/dsh-health-core/host';
+
+const unavailable = 'LifeMesh 模型防护未就绪，已暂停此环境的模型请求。可继续在本机查看资料。请检查插件加载状态，重启或修复后新建会话。';
+const privateData = '本次操作涉及 LifeMesh 金库文件或密钥材料，已在本机拦截。请通过插件提供的数据能力访问，不要搜索磁盘、尝试其他路径或提升权限。';
+
+function normal(text:string) {
+  return text.normalize('NFC').replaceAll('\\\\','/').replaceAll('\\','/').toLowerCase();
+}
+
+/** Recognise the configured vault root, plus independent metadata file
+ * and field markers even if a tool returned relative or decorated paths.
+ * The boundary is a second line of defence, not an OS sandbox. */
+export function protectedStorage(directory?:string) {
+  const root = normal(resolve(directory || resolveDataDir())).replace(/\/+$/,'');
+  const paths = [root];
+  if(root.startsWith('/private/'))paths.push(root.slice(8));
+  const sensitive = (s:string) => /(?:lifemesh\.personal-days\.v1|\/history\/personal-days\b|\/wearables\/sleep-index\b|\/history\/local-rows|\/ui\/study\b|\blm_study_methods_v1\b|\blm_wearable_(?:sources|evidence|observations|conflicts)_v1\b\b|\blm_(?:sleep_v1|personal_days)\b|\bvault\.meta\.json\b|\b(?:wrapped_mvk|wrapped_entropy|mvk_check_b64)\b|\blifemesh\/vault\.db\b)/i.test(s) ||
+      paths.some(path=>path && (s.includes(path+'/') || s.includes(path+'"') || s.includes(path+"'") || s.includes(path+' ') || s.endsWith(path)));
+  return (value:unknown) => {
+    let text:string;
+    try {
+      text=normal(typeof value==='string'?value:JSON.stringify(value,(_k,v)=>typeof v==='bigint'?String(v):v)??'');
+    } catch {
+      // A malformed or recursive result cannot be verified.
+      return true;
+    }
+    if (sensitive(text)) return true;
+    if (text.includes('%')) {
+      try { return sensitive(normal(decodeURIComponent(text))); } catch { /* malformed escape in a normal text block */ }
+    }
+    return false;
+  };
+}
+
+function refused(code:string,message:string) {
+  return (async function* ():AsyncIterable<StreamChunk> {
+    yield {type:'finish', reason:{kind:'error',failure:{code,message}}} as StreamChunk;
+  })();
+}
+
+export function attachStorageBoundary(ctx:Context, directory:string|undefined, expectFirewall:boolean) {
+  const protectedValue = protectedStorage(directory);
+  const ready=()=>expectFirewall && !!ctx.get('healthPrivacy') && (!!ctx.get('healthCopilot') &&
+    (ctx.get('healthPrivacyFirewall') as {hookInstalled?:boolean}|undefined)?.hookInstalled===true);
+  const offRequest=ctx.on('llm/stream',function(options:GenerateOptions,next:()=>AsyncIterable<StreamChunk>){
+    if (!ready()) return refused('LIFEMESH_NOT_READY',unavailable);
+    if (options.messages.some(m=>m.content.some(part=>
+        part.type==='tool-result' || part.type==='tool-call' || m.source?.kind==='tool' ?
+          protectedValue(part) : part.type==='text' && /\b(?:wrapped_mvk|wrapped_entropy|mvk_check_b64)\b/i.test(part.text))))
+      return refused('LIFEMESH_PRIVATE_STORAGE',privateData);
+    return next();
+  });
+  const offPre=ctx.on('tools/pre-execute',async(exec,next)=>{
+    if (protectedValue(exec.arguments)) return {kind:'deny',reason:privateData};
+    if (!ready()) return {kind:'deny',reason:unavailable};
+    return next();
+  });
+  const offPost=ctx.on('tools/post-execute',async(_exec,result,next)=>{
+    if (protectedValue(result)) return {kind:'block',feedback:[{type:'text',text:privateData}]};
+    return next();
+  });
+  return ()=>{offPost();offPre();offRequest();};
+}

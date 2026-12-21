@@ -1,0 +1,31 @@
+{
+  "name": "@lifemesh/dsh-health-ingest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LifeMesh ingestion pipeline (docs/01 §5–6): encrypted blob storage, provenance tiers (SMART Health Cards, CA-signed PDFs, SMART on FHIR, VCF authenticity), OCR → structured FHIR drafts, LOINC/UCUM normalisation, the ≥0.95 confidence gate with the 5-second human review queue, Apple Health and wearable CSV import, metric-level deduplication. A Cordis plugin for DeepSeek Harness.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lifemesh/dsh-health-core": "workspace:*",
+    "@lifemesh/dsh-health-omics": "workspace:*",
+    "@lifemesh/dsh-health-vault": "workspace:*",
+    "csv-parse": "7.0.3",
+    "jose": "^6.3.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/schemastery": "3.18.2"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/schemastery": "3.18.2",
+    "@types/node": "^24"
+  }
+}

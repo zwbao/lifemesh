@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "version": 1,
+  "minReader": 1,
+  "channel": "pilot",
+  "issuedAt": "2026-01-01T00:00:00Z",
+  "expiresAt": "2027-01-01T00:00:00Z",
+  "review": {
+    "reference": "fixture-only-001",
+    "summary": "Synthetic software test. No clinical interpretation."
+  },
+  "definitions": [
+    {
+      "id": "example.lab.qz-a",
+      "revision": 1,
+      "kind": "lab",
+      "labels": {
+        "zh-Hans": "示例浓度 · 甲法",
+        "en": "Example concentration A",
+        "de": "Beispielkonzentration A"
+      },
+      "aliases": [
+        "示例甲",
+        "Fixture QZ"
+      ],
+      "method": "assay-a",
+      "specimen": "fixture-sample",
+      "value": {
+        "type": "quantity",
+        "unit": "mg/dL",
+        "allowedUnits": [
+          "mg/dL",
+          "g/L"
+        ]
+      },
+      "sources": [
+        {
+          "type": "fhir",
+          "coding": {
+            "system": "https://fixture.invalid/tests",
+            "code": "QZ",
+            "version": "2026"
+          },
+          "methodCoding": {
+            "system": "https://fixture.invalid/method",
+            "code": "A"
+          }
+        },
+        {
+          "type": "table",
+          "column": "QZ_A",
+          "time": "at",
+          "delimiter": ",",
+          "decimal": ".",
+          "unitColumn": "unit",
+          "methodColumn": "method",
+          "specimenColumn": "specimen"
+        },
+        {
+          "type": "table",
+          "column": "示例甲",
+          "time": "采集时间",
+          "delimiter": ",",
+          "decimal": ".",
+          "unitColumn": "单位",
+          "methodColumn": "方法",
+          "specimenColumn": "样本"
+        },
+        {
+          "type": "table",
+          "column": "QZ_Wert",
+          "time": "Zeit",
+          "delimiter": ";",
+          "decimal": ",",
+          "unitColumn": "Einheit",
+          "methodColumn": "Methode",
+          "specimenColumn": "Probe"
+        }
+      ]
+    },
+    {
+      "id": "example.lab.qz-b",
+      "revision": 1,
+      "kind": "lab",
+      "labels": {
+        "zh-Hans": "示例浓度 · 乙法",
+        "en": "Example concentration B"
+      },
+      "aliases": [
+        "示例乙"
+      ],
+      "method": "assay-b",
+      "specimen": "fixture-sample",
+      "value": {
+        "type": "quantity",
+        "unit": "mg/dL",
+        "allowedUnits": [
+          "mg/dL",
+          "g/L"
+        ]
+      },
+      "sources": [
+        {
+          "type": "fhir",
+          "coding": {
+            "system": "https://fixture.invalid/tests",
+            "code": "QZ",
+            "version": "2026"
+          },
+          "methodCoding": {
+            "system": "https://fixture.invalid/method",
+            "code": "B"
+          }
+        },
+        {
+          "type": "table",
+          "column": "QZ_A",
+          "time": "at",
+          "delimiter": ",",
+          "decimal": ".",
+          "unitColumn": "unit",
+          "methodColumn": "method",
+          "specimenColumn": "specimen"
+        }
+      ]
+    },
+    {
+      "id": "example.sensor.balance",
+      "revision": 1,
+      "kind": "wearable",
+      "labels": {
+        "zh-Hans": "示例传感器读数",
+        "en": "Fixture sensor reading"
+      },
+      "method": "fixture-sensor",
+      "device": "device-a",
+      "windowSeconds": 60,
+      "value": {
+        "type": "quantity",
+        "unit": "%",
+        "allowedUnits": [
+          "%"
+        ]
+      },
+      "sources": [
+        {
+          "type": "table",
+          "column": "balance_pct",
+          "time": "at",
+          "delimiter": ",",
+          "decimal": ".",
+          "unitColumn": "unit",
+          "deviceColumn": "device",
+          "qualityColumn": "quality"
+        },
+        {
+          "type": "table",
+          "column": "balance_pct",
+          "time": "timestamp",
+          "delimiter": ",",
+          "decimal": ".",
+          "unit": "%",
+          "deviceColumn": "device",
+          "qualityColumn": "quality"
+        }
+      ]
+    },
+    {
+      "id": "example.feature.qz",
+      "revision": 1,
+      "kind": "feature",
+      "labels": {
+        "zh-Hans": "示例特征",
+        "en": "Example feature"
+      },
+      "method": "platform-a",
+      "specimen": "fixture-sample",
+      "value": {
+        "type": "quantity",
+        "unit": "a.u.",
+        "allowedUnits": [
+          "a.u."
+        ]
+      },
+      "sources": [
+        {
+          "type": "feature",
+          "domain": "protein_abundance",
+          "featureId": "FixtureQZ"
+        }
+      ]
+    },
+    {
+      "id": "example.grade.qz",
+      "revision": 1,
+      "kind": "lab",
+      "labels": {
+        "zh-Hans": "示例分级",
+        "en": "Fixture grade"
+      },
+      "method": "fixture-grade",
+      "value": {
+        "type": "category",
+        "choices": [
+          "alpha",
+          "beta"
+        ]
+      },
+      "sources": [
+        {
+          "type": "table",
+          "column": "fixture_grade",
+          "time": "at",
+          "delimiter": ",",
+          "decimal": "."
+        }
+      ]
+    }
+  ],
+  "withdrawn": []
+}

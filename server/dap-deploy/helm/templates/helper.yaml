@@ -1,0 +1,100 @@
+{{- if .Values.helper.enabled }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "lifemesh-dap.helper.fullname" . }}
+  labels:
+    {{- include "lifemesh-dap.labels" . | nindent 4 }}
+    app.kubernetes.io/component: helper
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: {{ .Values.helper.persistence.size }}
+  {{- with .Values.helper.persistence.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "lifemesh-dap.helper.fullname" . }}
+  labels:
+    {{- include "lifemesh-dap.labels" . | nindent 4 }}
+    app.kubernetes.io/component: helper
+spec:
+  replicas: {{ .Values.helper.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "lifemesh-dap.helper.fullname" . }}
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        {{- include "lifemesh-dap.labels" . | nindent 8 }}
+        app.kubernetes.io/name: {{ include "lifemesh-dap.helper.fullname" . }}
+        app.kubernetes.io/component: helper
+    spec:
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsUser: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+      containers:
+        - name: aggregator
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args:
+            - helper
+            - --port=8789
+            - --data-dir=/data
+            - --admin-token-file=/run/tokens/dap_helper_admin
+            - --peer-token-file=/run/tokens/dap_peer
+            - --epoch-seconds={{ .Values.epochSeconds }}
+          ports:
+            - name: dap
+              containerPort: 8789
+          readinessProbe:
+            httpGet: { path: /healthz, port: dap }
+          livenessProbe:
+            httpGet: { path: /healthz, port: dap }
+          resources:
+            {{- toYaml .Values.helper.resources | nindent 12 }}
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: tokens
+              mountPath: /run/tokens
+              readOnly: true
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ include "lifemesh-dap.helper.fullname" . }}
+        - name: tokens
+          secret:
+            secretName: {{ include "lifemesh-dap.name" . }}-tokens
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "lifemesh-dap.helper.fullname" . }}
+  labels:
+    {{- include "lifemesh-dap.labels" . | nindent 4 }}
+    app.kubernetes.io/component: helper
+spec:
+  type: {{ .Values.helper.service.type }}
+  selector:
+    app.kubernetes.io/name: {{ include "lifemesh-dap.helper.fullname" . }}
+  ports:
+    - name: dap
+      port: {{ .Values.helper.service.port }}
+      targetPort: dap
+{{- end }}

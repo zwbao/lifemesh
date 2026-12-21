@@ -1,0 +1,33 @@
+{
+  "name": "@lifemesh/measurement-discovery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Opt-in compatibility reports, bounded counts, independent peer checks and automatic signed catalog publication.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "lifemesh-discovery": "dist/cli.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "node dist/cli.mjs serve",
+    "test": "vitest run --project unit src"
+  },
+  "dependencies": {
+    "@lifemesh/dsh-health-core": "workspace:*",
+    "@lifemesh/dsh-health-vault": "workspace:*",
+    "@lifemesh/dsh-health-copilot": "workspace:*",
+    "@hono/node-server": "^1.19.0",
+    "hono": "^4.9.0",
+    "zod": "^4.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "tsdown": "^0.23.0",
+    "typescript": "~5.9.0"
+  }
+}

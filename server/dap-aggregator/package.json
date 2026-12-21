@@ -1,0 +1,36 @@
+{
+  "name": "@lifemesh/dap-aggregator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LifeMesh DAP-09 aggregators (docs/03 §5.1, §5.3; docs/05 §1): a Leader that redeems Privacy Pass tickets and batches reports, an independent Helper that holds the other half of every Prio3 share, the Leader↔Helper aggregation sub-protocol, and the OpenDP privacy gateway with k-anonymity and the annual ε ledger behind the feasibility dashboard.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "node dist/cli.mjs",
+    "test": "vitest run --project unit src"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.0",
+    "@lifemesh/dsh-health-core": "workspace:*",
+    "hono": "^4.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "tsdown": "^0.23.0",
+    "typescript": "~5.9.0"
+  },
+  "bin": {
+    "dap-aggregator": "dist/cli.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./aggregator": "./src/aggregator.ts",
+    "./store": "./src/store.ts",
+    "./dp": "./src/dp.ts"
+  }
+}

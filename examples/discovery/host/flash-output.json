@@ -1,0 +1,11 @@
+{
+  "format": "lifemesh.adapt.v1",
+  "kind": "table.bind",
+  "mapping": {
+    "time": "recorded_utc",
+    "column": "walk_total",
+    "unitColumn": "count_unit",
+    "methodColumn": "algorithm",
+    "deviceColumn": "model_code"
+  }
+}

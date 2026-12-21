@@ -1,0 +1,46 @@
+{
+  "name": "@lifemesh/dsh-health-cli",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The `dsh health …` command line for LifeMesh (PRD docs/PRD-Master §4.2): the standalone `dsh-health` binary that boots the suite without a host, and the dsh one-shot app plugin behind `dsh --profile lifemesh-cli health …`.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "dsh-health": "./src/dsh-health.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./startup": "./src/startup.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lifemesh/dsh-health-autoresearch": "workspace:*",
+    "@lifemesh/dsh-health-core": "workspace:*",
+    "@lifemesh/dsh-health-ingest": "workspace:*",
+    "@lifemesh/dsh-health-matcher": "workspace:*",
+    "@lifemesh/dsh-health-omics": "workspace:*",
+    "@lifemesh/dsh-health-privacy": "workspace:*",
+    "@lifemesh/dsh-health-suite": "workspace:*",
+    "@lifemesh/dsh-health-ui": "workspace:*",
+    "@lifemesh/dsh-health-vault": "workspace:*",
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/dsh-system-prompt": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-tools": "0.1.5-rc.1",
+    "better-sqlite3-multiple-ciphers": "13.2.0",
+    "cql-exec-fhir": "2.2.0",
+    "cql-execution": "3.3.2",
+    "hash-wasm": "^4.13.0",
+    "sqlite-vec": "0.1.9"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.2"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/schemastery": "3.18.2",
+    "@types/node": "^24"
+  }
+}

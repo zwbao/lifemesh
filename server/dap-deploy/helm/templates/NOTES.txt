@@ -1,0 +1,17 @@
+LifeMesh DAP aggregators (docs/03 §5).
+{{- if .Values.leader.enabled }}
+
+Leader:  {{ include "lifemesh-dap.leader.fullname" . }}:{{ .Values.leader.service.port }}
+  Clients PUT reports to   /tasks/{task_id}/reports   (Privacy Pass ticket in the Authorization header)
+  Key configuration at     /hpke_config?task_id=…
+  The relay registers a counting task for every published demand through /internal/tasks.
+{{- end }}
+{{- if .Values.helper.enabled }}
+
+Helper:  {{ include "lifemesh-dap.helper.fullname" . }}:{{ .Values.helper.service.port }}
+  It holds the other half of every Prio3 share; nothing on it names a device, a bucket or a match.
+  The independent operator deploys it on its own infrastructure with --set leader.enabled=false.
+{{- end }}
+
+Neither aggregator's store is a secret store: it holds ciphertexts, random shares and released intervals.
+The token files are the only secrets. Keep the Helper's operator token out of the Leader's cluster.

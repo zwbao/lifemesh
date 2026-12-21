@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "const": "lifemesh.adapt.v1"
+        },
+        "kind": {
+          "type": "string",
+          "const": "table.bind"
+        },
+        "mapping": {
+          "type": "object",
+          "properties": {
+            "time": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "format": "lifemesh-public-column",
+              "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+              "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+            },
+            "column": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "format": "lifemesh-public-column",
+              "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+              "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+            },
+            "unitColumn": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "format": "lifemesh-public-column",
+              "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+              "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+            },
+            "methodColumn": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "format": "lifemesh-public-column",
+              "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+              "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+            },
+            "specimenColumn": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "format": "lifemesh-public-column",
+              "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+              "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+            },
+            "deviceColumn": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "format": "lifemesh-public-column",
+              "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+              "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+            },
+            "qualityColumn": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "format": "lifemesh-public-column",
+              "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+              "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+            }
+          },
+          "required": [
+            "time",
+            "column",
+            "unitColumn",
+            "methodColumn"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "format",
+        "kind",
+        "mapping"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "const": "lifemesh.adapt.v1"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "needs_reader",
+            "insufficient"
+          ]
+        }
+      },
+      "required": [
+        "format",
+        "kind"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+timestamp,Heart Rate (bpm),balance_pct,device,quality
+2026-04-05T07:00:00+01:00,72,82,device-a,0.97
+2026-04-05T07:01:00+01:00,74,84,device-a,0.95

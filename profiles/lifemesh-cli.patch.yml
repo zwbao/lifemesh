@@ -1,0 +1,32 @@
+# `dsh --profile lifemesh-cli health …` — the `dsh health` command line (docs/PRD-Master §4.2) as a dsh app.
+#
+# The profile is the shipped one-shot (headless) app with the LifeMesh suite mounted, its two one-shot rows
+# disabled, and the CLI's own startup plugin in their place. It reads the same vault `dsh web` uses.
+#
+#   dsh --profile lifemesh-cli --from-default-profile headless
+#   dsh plugin --profile lifemesh-cli add @lifemesh/dsh-health-suite @lifemesh/dsh-health-cli
+#   cp profiles/lifemesh-cli.patch.yml "$DSH_HOME/profiles/lifemesh-cli/cordis.patch.yml"
+#
+# Then:
+#   dsh --profile lifemesh-cli health status
+#   dsh --profile lifemesh-cli health ingest ./labs.pdf --type pdf
+#   dsh --profile lifemesh-cli health copilot "分析我近三年血脂与 SLCO1B1 基因型的他汀用药建议"
+#
+# `health copilot "<question>"` opens the vault and mounts the shipped one-shot driver in the same process, so
+# the answer is a real agent turn: health tools, copilot rules, privacy firewall, guards. A command line that
+# does not start with `health` is still answered as a one-shot task, as in the stock app.
+#
+# Both stock rows are disabled on purpose: dsh refuses to boot while an enabled row is still waiting for a
+# service, and the stock driver waits for a `headlessStartup` task that a `health` command never produces.
+# The startup plugin mounts the driver itself once there is a task.
+- id: headless-startup
+  disabled: true
+- id: headless-runner
+  disabled: true
+- insert:
+    - id: lifemesh
+      name: '@lifemesh/dsh-health-suite'
+      config:
+        disabled: [ui] # a one-shot app has no web server
+    - id: lifemesh-cli
+      name: '@lifemesh/dsh-health-cli/startup'

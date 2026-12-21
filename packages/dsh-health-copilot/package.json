@@ -1,0 +1,41 @@
+{
+  "name": "@lifemesh/dsh-health-copilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LifeMesh personal health assistant for DeepSeek Harness (docs/02 §1–2): 12 native agent tools over the encrypted vault, model access inherited from the host's own adapter system, and the bidirectional Presidio privacy firewall that pseudonymises every request routed to a non-loopback model endpoint.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./guard/*": "./src/guard/*.ts",
+    "./evidence": "./src/evidence/search.ts",
+    "./firewall": "./src/firewall/service.ts",
+    "./tools/*": "./src/tools/*.ts"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lifemesh/dsh-health-core": "workspace:*",
+    "@lifemesh/dsh-health-omics": "workspace:*",
+    "@lifemesh/dsh-health-vault": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/dsh-agent": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-llm": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-system-prompt": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-tools": "0.1.5-rc.1",
+    "@deepseek-ai/schemastery": "3.18.2"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/schemastery": "3.18.2",
+    "@deepseek-ai/dsh-agent": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-llm": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-system-prompt": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-tools": "0.1.5-rc.1",
+    "@types/node": "^24"
+  }
+}

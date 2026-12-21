@@ -1,0 +1,51 @@
+{
+  "name": "@lifemesh/dsh-health-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LifeMesh workspaces for DeepSeek Harness (PRD docs/PRD-Master §4.1): a no-build web app with the six workspaces (Overview, Vault, Copilot, AutoResearch, Exchange, Ledger) served by the host half at /lifemesh/, a /api/lifemesh/ui/* data facade over the vault / ingest / omics / research services, and the browser half that seats the app in the dsh Web UI sidebar.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.js",
+    "./web/*": "./src/web/*",
+    "./facade": "./src/facade.ts",
+    "./static": "./src/static.ts",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lifemesh/dsh-health-core": "workspace:*",
+    "@lifemesh/dsh-health-vault": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/dsh-llm": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-system-prompt": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-tools": "0.1.5-rc.1",
+    "@deepseek-ai/schemastery": "3.18.2"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/dsh-llm": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-system-prompt": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-tools": "0.1.5-rc.1",
+    "@deepseek-ai/schemastery": "3.18.2",
+    "@lifemesh/dsh-health-omics": "workspace:*",
+    "@types/node": "^24",
+    "playwright-core": "^1.64.1"
+  }
+}

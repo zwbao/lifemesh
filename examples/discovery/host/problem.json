@@ -1,0 +1,9 @@
+{
+  "format": "lifemesh.adapt.v1",
+  "kind": "table.problem",
+  "fields": ["algorithm", "count_unit", "model_code", "recorded_utc", "walk_total"],
+  "target": "wearable",
+  "specimen": false,
+  "device": true,
+  "quality": false
+}

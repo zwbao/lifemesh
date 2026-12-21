@@ -1,0 +1,64 @@
+# LifeMesh DAP aggregators (docs/03 §5.1, docs/05 §1): a Leader on the LifeMesh side and an
+# independent Helper, each with its own store, keys and token file. In production the Helper's
+# service runs in a *different* account or cluster, operated by the independent third party — this
+# file keeps them apart (secrets, volumes) so that splitting it is a matter of moving a service.
+#
+#   docker compose build && docker compose up -d
+#   curl -s localhost:8788/healthz ; curl -s localhost:8789/healthz
+services:
+  dap-leader:
+    build:
+      context: ../..
+      dockerfile: server/dap-deploy/Dockerfile
+    image: lifemesh/dap-aggregator:1.0.0
+    command:
+      - leader
+      - --port=8788
+      - --data-dir=/data
+      - --helper-url=${LIFEMESH_DAP_HELPER_URL}
+      - --issuer-directory=${LIFEMESH_RELAY_PUBLIC_URL}/.well-known/private-token-issuer-directory
+      - --admin-token-file=/run/secrets/dap_admin
+      - --peer-token-file=/run/secrets/dap_peer
+      - --annual-epsilon=${LIFEMESH_DAP_ANNUAL_EPSILON:-18000}
+      - --epoch-seconds=${LIFEMESH_DAP_EPOCH_SECONDS:-900}
+      - --python=/usr/bin/python3
+    ports:
+      - '8788:8788'
+    volumes:
+      - dap-leader-data:/data
+    secrets:
+      - dap_admin
+      - dap_peer
+    restart: unless-stopped
+
+  dap-helper:
+    image: lifemesh/dap-aggregator:1.0.0
+    command:
+      - helper
+      - --port=8789
+      - --data-dir=/data
+      - --admin-token-file=/run/secrets/dap_helper_admin
+      - --peer-token-file=/run/secrets/dap_peer
+    ports:
+      - '8789:8789'
+    volumes:
+      - dap-helper-data:/data
+    secrets:
+      - dap_helper_admin
+      - dap_peer
+    restart: unless-stopped
+
+volumes:
+  dap-leader-data:
+  dap-helper-data:
+
+secrets:
+  # Operator token for the Leader's internal API (the relay holds it to register tasks and read releases).
+  dap_admin:
+    file: ./secrets/dap_admin
+  # Operator token for the Helper's internal API (the Leader holds it to register tasks there).
+  dap_helper_admin:
+    file: ./secrets/dap_helper_admin
+  # Shared by the two aggregators for their protocol messages.
+  dap_peer:
+    file: ./secrets/dap_peer

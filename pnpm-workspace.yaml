@@ -1,0 +1,10 @@
+packages:
+  - packages/*
+  - server/*
+
+# The SQLCipher-compatible engine ships prebuilt binaries but still runs an
+# install script that selects the right one for the current Node ABI.
+allowBuilds:
+  better-sqlite3-multiple-ciphers: true
+
+nodeLinker: isolated

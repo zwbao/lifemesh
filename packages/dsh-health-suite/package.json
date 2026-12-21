@@ -1,0 +1,52 @@
+{
+  "name": "@lifemesh/dsh-health-suite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LifeMesh 个人健康档案。启用后从侧栏打开，在本机整理报告和穿戴数据。可先看本机比较，再决定是否在 DSH 对话中分析。",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lifemesh/dsh-health-autoresearch": "workspace:*",
+    "@lifemesh/dsh-health-copilot": "workspace:*",
+    "@lifemesh/dsh-health-core": "workspace:*",
+    "@lifemesh/dsh-health-ingest": "workspace:*",
+    "@lifemesh/dsh-health-matcher": "workspace:*",
+    "@lifemesh/dsh-health-omics": "workspace:*",
+    "@lifemesh/dsh-health-privacy": "workspace:*",
+    "@lifemesh/dsh-health-ui": "workspace:*",
+    "@lifemesh/dsh-health-vault": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/schemastery": "3.18.2"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/dsh-llm": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-system-prompt": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-tools": "0.1.5-rc.1",
+    "@deepseek-ai/schemastery": "3.18.2",
+    "@lifemesh/dap-aggregator": "workspace:*",
+    "@lifemesh/blind-relay": "workspace:*",
+    "@types/node": "^24"
+  }
+}

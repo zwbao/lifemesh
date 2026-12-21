@@ -1,0 +1,1819 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "LifeMesh measurement compatibility",
+    "version": "1.0.0",
+    "description": "Data-only protocol. The host model is local to the host integration, never a discovery endpoint. No query parameters, cookies, browser Origin, Authorization or Content-Encoding on discovery requests. Configure and pin authorities independently. Structural schemas do not replace signature, policy, vocabulary, clock or reader checks."
+  },
+  "x-host-contract": {
+    "request": {
+      "$ref": "#/components/schemas/TableProblem"
+    },
+    "response": {
+      "$ref": "#/components/schemas/HostAnswer"
+    },
+    "maxResponseBytes": 4096
+  },
+  "x-check-proof": {
+    "field": "CheckEnvelope.proof",
+    "header": {
+      "alg": "EdDSA",
+      "typ": "lifemesh.peer-check+jws"
+    },
+    "payload": {
+      "$ref": "#/components/schemas/Receipt"
+    }
+  },
+  "paths": {
+    "/v1/vocabulary.jws": {
+      "get": {
+        "operationId": "readVocabulary",
+        "servers": [
+          {
+            "url": "https://discovery.invalid",
+            "description": "Replace with the pinned discovery origin."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public response shared by all clients.",
+            "content": {
+              "application/jose": {
+                "schema": {
+                  "type": "string",
+                  "maxLength": 2097152,
+                  "description": "Compact JWS. Verify before decoding the JSON payload.",
+                  "x-protected-header": {
+                    "alg": "EdDSA",
+                    "typ": "lifemesh.discovery-vocabulary+jws"
+                  },
+                  "x-verified-payload": {
+                    "$ref": "#/components/schemas/Vocabulary"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input, unsupported request or rejected proof."
+          },
+          "404": {
+            "description": "Capability disabled."
+          },
+          "503": {
+            "description": "Unavailable, expired or unconfigured authority."
+          }
+        }
+      }
+    },
+    "/v1/candidates": {
+      "get": {
+        "operationId": "readCandidates",
+        "servers": [
+          {
+            "url": "https://discovery.invalid",
+            "description": "Replace with the pinned discovery origin."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public response shared by all clients.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CandidatePool"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input, unsupported request or rejected proof."
+          },
+          "404": {
+            "description": "Capability disabled."
+          },
+          "503": {
+            "description": "Unavailable, expired or unconfigured authority."
+          }
+        }
+      }
+    },
+    "/v1/checks": {
+      "post": {
+        "operationId": "recordCheck",
+        "description": "Signed result for a single public mapping after opt-in. Use exactly application/json.",
+        "servers": [
+          {
+            "url": "https://discovery.invalid",
+            "description": "Replace with the pinned discovery origin."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "x-max-bytes": 5200,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckEnvelope"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Accepted or duplicate. No release is implied."
+          },
+          "400": {
+            "description": "Invalid input, unsupported request or rejected proof."
+          },
+          "404": {
+            "description": "Checks disabled."
+          },
+          "413": {
+            "description": "Request too large."
+          },
+          "503": {
+            "description": "Unavailable, expired or unconfigured authority."
+          }
+        }
+      }
+    },
+    "/v1/reports": {
+      "post": {
+        "operationId": "recordDemand",
+        "description": "One explicitly selected public demand without a layout. Never counted as a check.",
+        "servers": [
+          {
+            "url": "https://discovery.invalid",
+            "description": "Replace with the pinned discovery origin."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "x-max-bytes": 768,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Report"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Accepted or duplicate. No release is implied."
+          },
+          "400": {
+            "description": "Invalid input, unsupported request or rejected proof."
+          },
+          "409": {
+            "description": "Vocabulary has changed."
+          },
+          "413": {
+            "description": "Request too large."
+          },
+          "415": {
+            "description": "Unsupported media type or encoding."
+          },
+          "429": {
+            "description": "Report limit reached."
+          },
+          "503": {
+            "description": "Unavailable, expired or unconfigured authority."
+          }
+        }
+      }
+    },
+    "/v1/measurements/catalog.jws": {
+      "get": {
+        "operationId": "readCatalog",
+        "servers": [
+          {
+            "url": "https://catalog.invalid",
+            "description": "Replace with the independent configured relay origin."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Full signed release.",
+            "content": {
+              "application/jose": {
+                "schema": {
+                  "type": "string",
+                  "maxLength": 2097152,
+                  "description": "Compact JWS. Verify before decoding the JSON payload.",
+                  "x-protected-header": {
+                    "alg": "EdDSA",
+                    "typ": "lifemesh.measurements+jws"
+                  },
+                  "x-verified-payload": {
+                    "$ref": "#/components/schemas/Catalog"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Catalog disabled."
+          },
+          "503": {
+            "description": "Unavailable, expired or unconfigured authority."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "TableProblem": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "format": {
+            "type": "string",
+            "const": "lifemesh.adapt.v1"
+          },
+          "kind": {
+            "type": "string",
+            "const": "table.problem"
+          },
+          "fields": {
+            "minItems": 4,
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "format": "lifemesh-public-column",
+              "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+              "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+            }
+          },
+          "target": {
+            "type": "string",
+            "enum": [
+              "wearable",
+              "lab",
+              "feature"
+            ]
+          },
+          "specimen": {
+            "type": "boolean"
+          },
+          "device": {
+            "type": "boolean"
+          },
+          "quality": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "format",
+          "kind",
+          "fields",
+          "target",
+          "specimen",
+          "device",
+          "quality"
+        ],
+        "additionalProperties": false
+      },
+      "HostAnswer": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string",
+                "const": "lifemesh.adapt.v1"
+              },
+              "kind": {
+                "type": "string",
+                "const": "table.bind"
+              },
+              "mapping": {
+                "type": "object",
+                "properties": {
+                  "time": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "format": "lifemesh-public-column",
+                    "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                    "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                  },
+                  "column": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "format": "lifemesh-public-column",
+                    "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                    "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                  },
+                  "unitColumn": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "format": "lifemesh-public-column",
+                    "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                    "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                  },
+                  "methodColumn": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "format": "lifemesh-public-column",
+                    "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                    "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                  },
+                  "specimenColumn": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "format": "lifemesh-public-column",
+                    "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                    "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                  },
+                  "deviceColumn": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "format": "lifemesh-public-column",
+                    "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                    "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                  },
+                  "qualityColumn": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "format": "lifemesh-public-column",
+                    "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                    "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                  }
+                },
+                "required": [
+                  "time",
+                  "column",
+                  "unitColumn",
+                  "methodColumn"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "format",
+              "kind",
+              "mapping"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string",
+                "const": "lifemesh.adapt.v1"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "needs_reader",
+                  "insufficient"
+                ]
+              }
+            },
+            "required": [
+              "format",
+              "kind"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Catalog": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "number",
+            "const": 1
+          },
+          "version": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          },
+          "minReader": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          },
+          "channel": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{1,95}$"
+          },
+          "issuedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "review": {
+            "type": "object",
+            "properties": {
+              "reference": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            },
+            "required": [
+              "reference",
+              "summary"
+            ],
+            "additionalProperties": false
+          },
+          "definitions": {
+            "maxItems": 2048,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{1,95}$"
+                },
+                "revision": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 2147483647
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "lab",
+                    "wearable",
+                    "feature"
+                  ]
+                },
+                "labels": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "aliases": {
+                  "maxItems": 40,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "method": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "specimen": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "device": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "windowSeconds": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 86400
+                },
+                "value": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "quantity"
+                        },
+                        "unit": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 160
+                        },
+                        "allowedUnits": {
+                          "minItems": 1,
+                          "maxItems": 24,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          }
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "unit",
+                        "allowedUnits"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "category"
+                        },
+                        "choices": {
+                          "minItems": 2,
+                          "maxItems": 64,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          }
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "choices"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "sources": {
+                  "minItems": 1,
+                  "maxItems": 40,
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "table"
+                          },
+                          "delimiter": {
+                            "type": "string",
+                            "enum": [
+                              ",",
+                              ";",
+                              "\t"
+                            ]
+                          },
+                          "decimal": {
+                            "type": "string",
+                            "enum": [
+                              ".",
+                              ","
+                            ]
+                          },
+                          "time": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "column": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "unitColumn": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "unit": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "where": {
+                            "type": "object",
+                            "properties": {
+                              "column": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "equals": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              }
+                            },
+                            "required": [
+                              "column",
+                              "equals"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "methodColumn": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "specimenColumn": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "deviceColumn": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "qualityColumn": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "delimiter",
+                          "decimal",
+                          "time",
+                          "column"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "fhir"
+                          },
+                          "coding": {
+                            "type": "object",
+                            "properties": {
+                              "system": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "code": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "version": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              }
+                            },
+                            "required": [
+                              "system",
+                              "code"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "methodCoding": {
+                            "type": "object",
+                            "properties": {
+                              "system": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "code": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "version": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              }
+                            },
+                            "required": [
+                              "system",
+                              "code"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "specimenCoding": {
+                            "type": "object",
+                            "properties": {
+                              "system": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "code": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "version": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              }
+                            },
+                            "required": [
+                              "system",
+                              "code"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "deviceCoding": {
+                            "type": "object",
+                            "properties": {
+                              "system": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "code": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "version": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              }
+                            },
+                            "required": [
+                              "system",
+                              "code"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "coding"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "feature"
+                          },
+                          "domain": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9._-]{1,95}$"
+                          },
+                          "featureId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "domain",
+                          "featureId"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "revision",
+                "kind",
+                "labels",
+                "method",
+                "value",
+                "sources"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "withdrawn": {
+            "maxItems": 4096,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{1,95}$"
+            }
+          }
+        },
+        "required": [
+          "schema",
+          "version",
+          "minReader",
+          "channel",
+          "issuedAt",
+          "expiresAt",
+          "review",
+          "definitions",
+          "withdrawn"
+        ],
+        "additionalProperties": false
+      },
+      "Vocabulary": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "number",
+            "const": 1
+          },
+          "channel": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{1,59}$"
+          },
+          "version": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          },
+          "issuedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "units": {
+            "minItems": 1,
+            "maxItems": 96,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "^[A-Za-z0-9%()[\\]{}.^+*/_'-]+$"
+            }
+          },
+          "markers": {
+            "maxItems": 1024,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{1,59}$"
+                },
+                "labels": {
+                  "type": "object",
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "zh-Hans": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    }
+                  },
+                  "required": [
+                    "en"
+                  ],
+                  "additionalProperties": false
+                },
+                "reuse": {
+                  "maxItems": 32,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "family": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9._-]{1,59}$"
+                      },
+                      "units": {
+                        "minItems": 1,
+                        "maxItems": 24,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 32,
+                          "pattern": "^[A-Za-z0-9%()[\\]{}.^+*/_'-]+$"
+                        }
+                      }
+                    },
+                    "required": [
+                      "family",
+                      "units"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "valueColumns": {
+                  "maxItems": 32,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "format": "lifemesh-public-column",
+                    "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                    "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                  }
+                },
+                "query": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "loinc": {
+                  "type": "string"
+                },
+                "units": {
+                  "minItems": 1,
+                  "maxItems": 24,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9%()[\\]{}.^+*/_'-]+$"
+                  }
+                },
+                "sources": {
+                  "minItems": 1,
+                  "maxItems": 24,
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "table"
+                          },
+                          "delimiter": {
+                            "type": "string",
+                            "enum": [
+                              ",",
+                              ";",
+                              "\t"
+                            ]
+                          },
+                          "decimal": {
+                            "type": "string",
+                            "enum": [
+                              ".",
+                              ","
+                            ]
+                          },
+                          "time": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "column": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "unitColumn": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "unit": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "where": {
+                            "type": "object",
+                            "properties": {
+                              "column": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "equals": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              }
+                            },
+                            "required": [
+                              "column",
+                              "equals"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "methodColumn": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "specimenColumn": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "deviceColumn": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "qualityColumn": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "delimiter",
+                          "decimal",
+                          "time",
+                          "column"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "fhir"
+                          },
+                          "coding": {
+                            "type": "object",
+                            "properties": {
+                              "system": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "code": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "version": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              }
+                            },
+                            "required": [
+                              "system",
+                              "code"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "methodCoding": {
+                            "type": "object",
+                            "properties": {
+                              "system": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "code": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "version": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              }
+                            },
+                            "required": [
+                              "system",
+                              "code"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "specimenCoding": {
+                            "type": "object",
+                            "properties": {
+                              "system": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "code": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "version": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              }
+                            },
+                            "required": [
+                              "system",
+                              "code"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "deviceCoding": {
+                            "type": "object",
+                            "properties": {
+                              "system": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "code": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "version": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              }
+                            },
+                            "required": [
+                              "system",
+                              "code"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "coding"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "feature"
+                          },
+                          "domain": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9._-]{1,95}$"
+                          },
+                          "featureId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "domain",
+                          "featureId"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "labels",
+                "query",
+                "units",
+                "sources"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "contexts": {
+            "maxItems": 96,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{1,59}$"
+                },
+                "family": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{1,59}$"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "lab",
+                    "wearable",
+                    "feature"
+                  ]
+                },
+                "method": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "specimen": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "device": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "windowSeconds": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 86400
+                },
+                "methodCoding": {
+                  "type": "object",
+                  "properties": {
+                    "system": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "code": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    }
+                  },
+                  "required": [
+                    "system",
+                    "code"
+                  ],
+                  "additionalProperties": false
+                },
+                "specimenCoding": {
+                  "type": "object",
+                  "properties": {
+                    "system": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "code": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    }
+                  },
+                  "required": [
+                    "system",
+                    "code"
+                  ],
+                  "additionalProperties": false
+                },
+                "deviceCoding": {
+                  "type": "object",
+                  "properties": {
+                    "system": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "code": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    }
+                  },
+                  "required": [
+                    "system",
+                    "code"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "method"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "allowUnlistedLoinc": {
+            "type": "boolean"
+          },
+          "publicColumns": {
+            "maxItems": 1024,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "format": "lifemesh-public-column",
+              "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+              "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+            }
+          },
+          "peers": {
+            "type": "object",
+            "properties": {
+              "minimum": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 500
+              },
+              "installations": {
+                "maxItems": 10000,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{43}$"
+                }
+              }
+            },
+            "required": [
+              "minimum"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema",
+          "channel",
+          "version",
+          "issuedAt",
+          "expiresAt",
+          "units",
+          "markers",
+          "contexts",
+          "allowUnlistedLoinc"
+        ],
+        "additionalProperties": false
+      },
+      "CandidatePool": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "number",
+            "const": 1
+          },
+          "base": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "vocabulary": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "candidates": {
+            "maxItems": 512,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "layout": {
+                  "type": "object",
+                  "properties": {
+                    "delimiter": {
+                      "type": "string",
+                      "enum": [
+                        ",",
+                        ";",
+                        "\t"
+                      ]
+                    },
+                    "decimal": {
+                      "type": "string",
+                      "enum": [
+                        ".",
+                        ","
+                      ]
+                    },
+                    "mapping": {
+                      "type": "object",
+                      "properties": {
+                        "time": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "format": "lifemesh-public-column",
+                          "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                          "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                        },
+                        "column": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "format": "lifemesh-public-column",
+                          "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                          "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                        },
+                        "unitColumn": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "format": "lifemesh-public-column",
+                          "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                          "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                        },
+                        "methodColumn": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "format": "lifemesh-public-column",
+                          "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                          "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                        },
+                        "specimenColumn": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "format": "lifemesh-public-column",
+                          "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                          "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                        },
+                        "deviceColumn": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "format": "lifemesh-public-column",
+                          "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                          "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                        },
+                        "qualityColumn": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "format": "lifemesh-public-column",
+                          "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                          "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                        }
+                      },
+                      "required": [
+                        "time",
+                        "column",
+                        "unitColumn",
+                        "methodColumn"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "delimiter",
+                    "decimal",
+                    "mapping"
+                  ],
+                  "additionalProperties": false
+                },
+                "marker": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{1,59}$"
+                },
+                "context": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{1,59}$"
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9%()[\\]{}.^+*/_'-]+$"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "table",
+                    "fhir",
+                    "feature"
+                  ]
+                }
+              },
+              "required": [
+                "marker",
+                "context",
+                "unit",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "blocked": {
+            "maxItems": 2048,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "required": [
+          "schema",
+          "base",
+          "vocabulary",
+          "candidates",
+          "blocked"
+        ],
+        "additionalProperties": false
+      },
+      "Receipt": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "number",
+            "const": 1
+          },
+          "reader": {
+            "type": "number",
+            "const": 1
+          },
+          "base": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "vocabulary": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "signal": {
+            "type": "object",
+            "properties": {
+              "layout": {
+                "type": "object",
+                "properties": {
+                  "delimiter": {
+                    "type": "string",
+                    "enum": [
+                      ",",
+                      ";",
+                      "\t"
+                    ]
+                  },
+                  "decimal": {
+                    "type": "string",
+                    "enum": [
+                      ".",
+                      ","
+                    ]
+                  },
+                  "mapping": {
+                    "type": "object",
+                    "properties": {
+                      "time": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "format": "lifemesh-public-column",
+                        "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                        "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                      },
+                      "column": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "format": "lifemesh-public-column",
+                        "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                        "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                      },
+                      "unitColumn": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "format": "lifemesh-public-column",
+                        "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                        "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                      },
+                      "methodColumn": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "format": "lifemesh-public-column",
+                        "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                        "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                      },
+                      "specimenColumn": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "format": "lifemesh-public-column",
+                        "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                        "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                      },
+                      "deviceColumn": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "format": "lifemesh-public-column",
+                        "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                        "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                      },
+                      "qualityColumn": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "format": "lifemesh-public-column",
+                        "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+                        "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+                      }
+                    },
+                    "required": [
+                      "time",
+                      "column",
+                      "unitColumn",
+                      "methodColumn"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "delimiter",
+                  "decimal",
+                  "mapping"
+                ],
+                "additionalProperties": false
+              },
+              "marker": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{1,59}$"
+              },
+              "context": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{1,59}$"
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32,
+                "pattern": "^[A-Za-z0-9%()[\\]{}.^+*/_'-]+$"
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "table",
+                  "fhir",
+                  "feature"
+                ]
+              }
+            },
+            "required": [
+              "marker",
+              "context",
+              "unit",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          },
+          "day": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "schema",
+          "reader",
+          "base",
+          "vocabulary",
+          "signal",
+          "verdict",
+          "day"
+        ],
+        "additionalProperties": false
+      },
+      "CheckEnvelope": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "installation": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{43}$"
+          },
+          "proof": {
+            "type": "string",
+            "maxLength": 4096,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "required": [
+          "installation",
+          "proof"
+        ],
+        "additionalProperties": false
+      },
+      "Report": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "format": {
+            "type": "string",
+            "const": "lifemesh.measurement-feedback.v2"
+          },
+          "vocabulary": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "nonce": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$"
+          },
+          "signal": {
+            "type": "object",
+            "properties": {
+              "layout": false,
+              "marker": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{1,59}$"
+              },
+              "context": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{1,59}$"
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32,
+                "pattern": "^[A-Za-z0-9%()[\\]{}.^+*/_'-]+$"
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "table",
+                  "fhir",
+                  "feature"
+                ]
+              }
+            },
+            "required": [
+              "marker",
+              "context",
+              "unit",
+              "source"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "format",
+          "vocabulary",
+          "nonce",
+          "signal"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

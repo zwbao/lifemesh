@@ -1,0 +1,51 @@
+{
+  "name": "@lifemesh/dsh-health-privacy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LifeMesh privacy exchange for DeepSeek Harness (docs/03 §5, docs/04): the anonymous-counting scheduler (Privacy Pass + DAP), the five consent scenarios A–E with what-you-see-is-what-you-share de-identified previews and signed eConsent, HPKE envelope delivery to the blind relay, SMART Health Links, the double-blind E2EE chat, Compute-to-Data, the blinded voucher wallet, return of results and the Kill Switch.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./service": "./src/service.ts",
+    "./store": "./src/store.ts",
+    "./counting": "./src/counting.ts",
+    "./chat": "./src/chat.ts",
+    "./c2d": "./src/c2d.ts",
+    "./deidentify": "./src/deidentify.ts",
+    "./econsent": "./src/econsent.ts",
+    "./relay-client": "./src/relay-client.ts"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lifemesh/dsh-health-core": "workspace:*",
+    "@lifemesh/dsh-health-omics": "workspace:*",
+    "@lifemesh/dsh-health-vault": "workspace:*",
+    "@noble/ciphers": "^2.5.0",
+    "@noble/hashes": "^2.5.0",
+    "zod": "^4.6.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/dsh-llm": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-system-prompt": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-tools": "0.1.5-rc.1",
+    "@deepseek-ai/schemastery": "3.18.2"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/dsh-agent": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-llm": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-system-prompt": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-tools": "0.1.5-rc.1",
+    "@deepseek-ai/schemastery": "3.18.2",
+    "@lifemesh/blind-relay": "workspace:*",
+    "@lifemesh/dap-aggregator": "workspace:*",
+    "@lifemesh/dsh-health-autoresearch": "workspace:*",
+    "@lifemesh/dsh-health-copilot": "workspace:*",
+    "@types/node": "^24"
+  }
+}

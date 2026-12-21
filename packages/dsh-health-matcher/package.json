@@ -1,0 +1,48 @@
+{
+  "name": "@lifemesh/dsh-health-matcher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LifeMesh edge matcher for DeepSeek Harness (docs/03 §2.3, §3, §4): verified demand sync from the transparency log, the local policy gatekeeper (policy.yaml DSL), Stage 1 deterministic screening (HL7 CQL on cql-execution + omics probes, zero LLM tokens, 500 ms fuse) and the TrialGPT-style Stage 2 semantic criteria evaluation with forced evidence attribution.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./service": "./src/service.ts",
+    "./policy": "./src/policy.ts",
+    "./cql": "./src/cql.ts",
+    "./stage1": "./src/stage1.ts",
+    "./stage2": "./src/stage2.ts",
+    "./scoring": "./src/scoring.ts",
+    "./sync": "./src/sync.ts"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lifemesh/dsh-health-core": "workspace:*",
+    "@lifemesh/dsh-health-omics": "workspace:*",
+    "@lifemesh/dsh-health-vault": "workspace:*",
+    "@lifemesh/blind-relay": "workspace:*",
+    "cql-exec-fhir": "^2.2.0",
+    "cql-execution": "^3.3.2",
+    "yaml": "^2.8.1",
+    "zod": "^4.6.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/dsh-llm": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-system-prompt": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-tools": "0.1.5-rc.1",
+    "@deepseek-ai/schemastery": "3.18.2"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/dsh-agent": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-llm": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-system-prompt": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-tools": "0.1.5-rc.1",
+    "@deepseek-ai/schemastery": "3.18.2",
+    "@types/node": "^24"
+  }
+}

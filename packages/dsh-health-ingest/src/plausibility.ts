@@ -1,0 +1,22 @@
+/** Physiological plausibility windows in canonical units (docs/01 §6 Tier 3 anti-forgery). */
+export const PLAUSIBLE_RANGES: Record<string, [number, number]> = {
+  heart_rate: [20, 250],
+  resting_hr: [20, 200],
+  hrv_rmssd: [1, 500],
+  hrv_sdnn: [1, 500],
+  spo2: [50, 100],
+  respiratory_rate: [4, 60],
+  skin_temp_delta: [-10, 10],
+  blood_glucose_cgm: [1, 35],
+  bp_systolic: [50, 260],
+  bp_diastolic: [30, 180],
+  steps: [0, 300_000],
+  active_kcal: [0, 20_000],
+  vo2_max: [10, 100],
+  body_weight_kg: [2, 500],
+  body_fat_pct: [1, 75],
+  sleep_stage_deep_min: [0, 24 * 60],
+  sleep_stage_rem_min: [0, 24 * 60],
+  sleep_stage_light_min: [0, 24 * 60],
+  sleep_stage_awake_min: [0, 24 * 60],
+};

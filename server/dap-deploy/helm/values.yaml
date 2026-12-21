@@ -1,0 +1,52 @@
+image:
+  repository: lifemesh/dap-aggregator
+  tag: 1.0.0
+  pullPolicy: IfNotPresent
+
+# The demand epoch is the batch window (seconds).
+epochSeconds: 900
+# ε an organisation may spend on its demand cluster per year.
+annualEpsilon: 18000
+
+# ---- Leader: deployed by LifeMesh -------------------------------------------------------------------
+leader:
+  enabled: true
+  replicas: 1
+  # The independent Helper, as the Leader reaches it.
+  helperUrl: https://dap-helper.example.org
+  # The relay's Privacy Pass issuer directory.
+  issuerDirectory: https://relay.lifemesh.org/.well-known/private-token-issuer-directory
+  adminToken: ""            # LIFEMESH_DAP_ADMIN_TOKEN — set with --set or a values file you do not commit
+  peerToken: ""             # shared with the Helper
+  persistence:
+    enabled: true
+    size: 5Gi
+    storageClass: ""
+  service:
+    type: ClusterIP
+    port: 8788
+  resources:
+    requests: { cpu: 200m, memory: 256Mi }
+    limits: { cpu: "1", memory: 1Gi }
+
+# ---- Helper: deployed by the independent operator -----------------------------------------------------
+# Install into a separate cluster/account with `--set leader.enabled=false --set helper.enabled=true`.
+helper:
+  enabled: true
+  replicas: 1
+  adminToken: ""            # LIFEMESH_DAP_HELPER_ADMIN_TOKEN — the Leader holds it to register tasks
+  peerToken: ""             # shared with the Leader
+  persistence:
+    enabled: true
+    size: 5Gi
+    storageClass: ""
+  service:
+    type: ClusterIP
+    port: 8789
+  resources:
+    requests: { cpu: 200m, memory: 256Mi }
+    limits: { cpu: "1", memory: 1Gi }
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

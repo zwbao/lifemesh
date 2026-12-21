@@ -1,0 +1,362 @@
+{
+ "protocolSection": {
+  "identificationModule": {
+   "nctId": "NCT06867107",
+   "orgStudyIdInfo": {
+    "id": "SAT-3247-LT-001"
+   },
+   "organization": {
+    "fullName": "Satellos Bioscience, Inc.",
+    "class": "INDUSTRY"
+   },
+   "briefTitle": "An Open-label Long-term Follow-up Study of SAT-3247 for Participants With Duchenne Muscular Dystrophy Including Those Who Participated in SAT-3247-CL-101",
+   "officialTitle": "An Open-Label Long-Term Follow-up Study of SAT-3247 in Patients With Duchenne Muscular Dystrophy (DMD) Including Those Who Participated in SAT-3247-CL-101"
+  },
+  "statusModule": {
+   "statusVerifiedDate": "2026-12",
+   "overallStatus": "RECRUITING",
+   "expandedAccessInfo": {
+    "hasExpandedAccess": false
+   },
+   "startDateStruct": {
+    "date": "2025-09-25",
+    "type": "ACTUAL"
+   },
+   "primaryCompletionDateStruct": {
+    "date": "2027-09-30",
+    "type": "ESTIMATED"
+   },
+   "completionDateStruct": {
+    "date": "2027-09-30",
+    "type": "ESTIMATED"
+   },
+   "studyFirstSubmitDate": "2025-03-04",
+   "studyFirstSubmitQcDate": "2025-03-04",
+   "studyFirstPostDateStruct": {
+    "date": "2025-03-10",
+    "type": "ACTUAL"
+   },
+   "lastUpdateSubmitDate": "2026-12-17",
+   "lastUpdatePostDateStruct": {
+    "date": "2026-12-18",
+    "type": "ACTUAL"
+   }
+  },
+  "sponsorCollaboratorsModule": {
+   "responsibleParty": {
+    "type": "SPONSOR"
+   },
+   "leadSponsor": {
+    "name": "Satellos Bioscience, Inc.",
+    "class": "INDUSTRY"
+   }
+  },
+  "oversightModule": {
+   "oversightHasDmc": false,
+   "isFdaRegulatedDrug": true,
+   "isFdaRegulatedDevice": false
+  },
+  "descriptionModule": {
+   "briefSummary": "This is an open-label long-term safety and efficacy study of orally administered SAT-3247 in patients with DMD including those who previously participated in SAT-3247-CL-101.\n\nThe study will assess the long-term safety, tolerability and potential efficacy of long-term dosing of orally administered SAT-3247 60 mg in a 5-days on/2-days off (i.e. weekday dosing) regimen in an open-label design through 11 months (Group A) or 12 months (Group B), respectively. The study will enroll up to 30 participants, including up to 5 who previously participated in the SAT-3247-CL-101 study."
+  },
+  "conditionsModule": {
+   "conditions": [
+    "Duchenne Muscular Dystrophy (DMD)"
+   ],
+   "keywords": [
+    "muscle regeneration",
+    "SAT-3247"
+   ]
+  },
+  "designModule": {
+   "studyType": "INTERVENTIONAL",
+   "phases": [
+    "PHASE2"
+   ],
+   "designInfo": {
+    "allocation": "NA",
+    "interventionModel": "SINGLE_GROUP",
+    "interventionModelDescription": "open-label study of 60 mg SAT-3247 in 5-days on/2-days off (i.e., weekday dosing) regimen",
+    "primaryPurpose": "TREATMENT",
+    "maskingInfo": {
+     "masking": "NONE"
+    }
+   },
+   "enrollmentInfo": {
+    "count": 30,
+    "type": "ESTIMATED"
+   }
+  },
+  "armsInterventionsModule": {
+   "armGroups": [
+    {
+     "label": "Treatment Arm",
+     "type": "EXPERIMENTAL",
+     "description": "SAT-3247 60 mg administered orally in a 5-days on/2-days off (weekday) dosing regimen",
+     "interventionNames": [
+      "Drug: SAT-3247"
+     ]
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "SAT-3247",
+     "description": "AAK1 inhibitor",
+     "armGroupLabels": [
+      "Treatment Arm"
+     ]
+    }
+   ]
+  },
+  "outcomesModule": {
+   "primaryOutcomes": [
+    {
+     "measure": "Treatment emergent adverse events",
+     "description": "Incidence, temporal profile, and severity of treatment emergent adverse events (TEAEs)",
+     "timeFrame": "12 months"
+    },
+    {
+     "measure": "SAT-3247 effect on fat fraction in biceps brachii",
+     "description": "Changes from baseline in intramuscular fat fraction in muscle quantitative magnetic resonance (qMR) in biceps brachii following treatment with SAT-3247.",
+     "timeFrame": "12 months"
+    }
+   ],
+   "secondaryOutcomes": [
+    {
+     "measure": "SAT-3247 effects on muscle force",
+     "description": "Changes from baseline in muscle force measurements as determined by dynamometry following treatment.",
+     "timeFrame": "12 months"
+    },
+    {
+     "measure": "Potential for improvement in muscle function with treatment of SAT-3247",
+     "description": "Changes from baseline in Performance of Upper Limb (PUL2.0) assessment following SAT-3247 treatment.",
+     "timeFrame": "12 months"
+    },
+    {
+     "measure": "PK measurement of SAT-3247",
+     "description": "Evaluate PK of SAT-3247 concentrations in non-ambulatory participants",
+     "timeFrame": "12 months"
+    },
+    {
+     "measure": "Long-term effects of SAT-3247 on muscle quantitative magnetic resonance (qMR)",
+     "description": "Evaluate change in proton muscle transverse relaxation time (T2) in biceps brachii",
+     "timeFrame": "12 months"
+    }
+   ]
+  },
+  "eligibilityModule": {
+   "eligibilityCriteria": "Inclusion Criteria:\n\n* Previously participated in the SAT-3247-CL-101 parent clinical trials (Group A only).\n* No previous treatment with SAT-3247 (Group B only)\n* Continued status of stable glucocorticosteroid dose or no glucocorticosteroid dose for the duration of the trial.\n* Continued stable doses of prescription medicines (excluding glucocorticosteroids) and over-the-counter medicines and/or herbal supplements for supportive care for the duration of the trial.\n* Previously received delandistrogene moxeparvovec (brand name Elevidys) either in a prior clinical trial or in the commercial setting \\> 18 months prior to screening whose muscle function tests have stabilized or demonstrated decline ≥ 3 months prior to Screening (Group B only)\n* Receiving a stable dose of givinostat (brand name Duvyzat) for at least 18 months or longer prior to the Screening (Group B only)\n* Have previously received an exon skipper ≥ 6 months prior to Screening whose muscle function tests have stabilized or demonstrated decline ≥ 3 months prior to Screening (Group B only)\n* Have received any medication indicated for DMD (other than corticosteroids, including vamorolone, gene therapy, givinostat, or an exon-skipping therapy) whose last dose was ≥ 6 months prior to Screening (Group B only)\n* have received prior treatment with an investigational gene therapy product (other than delandistrogene moxeparvovec) ≥ 24 months prior to Screening\n* Ejection fraction ≥ 40% at Screening (Group B only)\n* Ability to understand the nature of the trial and any hazards of participating.\n* Ability to communicate satisfactorily with the investigator and physiotherapist and to participate in and comply with the requirements of the entire trial including scheduled visits, procedures, laboratory tests, questionnaires, wearable devices, and study restrictions.\n* Willingness to give written consent or assent (if not of cognitive capacity of consent in the jurisdiction where the study is being conducted) and parent/legal guardian willing to give written consent to participate (if participant is not of cognitive capacity to consent) after reading the information and consent form, and after having the opportunity to discuss the trial with the investigator or their delegate.\n* All participants, if sexually active, agree to follow the contraception requirements and sperm donation limitations of the trial as described in the protocol.\n\nExclusion Criteria:\n\n* Presence of acute medical condition, chronic illness or history of chronic illness (other than DMD) sufficient to invalidate the participant's participation in the trial or make it unnecessarily hazardous in the judgment of the investigator.\n* Evidence of significant hepatic dysfunction, defined as GLDH \\> 2X upper limit of normal (ULN) at Screening (Group B only)\n* Entry item score on the Performance of Upper Limb (PUL2.0) assessment \\> 5 (Group B only)\n* Requirement for daytime ventilator assistance (Group B only)\n* Participants expected to require spine surgeries or hospitalizations for non-acute health needs within 12 months.\n* Participants with acute gastrointestinal symptoms (e.g., nausea, vomiting, diarrhea, heartburn) or acute infection (such as influenza) or a significant infection or known inflammatory process at Screening.\n* Severe behavioral or cognitive problems that preclude participation in the study, in the opinion of the investigator.\n* Development of symptomatic cardiomyopathy since completion of the parent trial.\n* Inability to swallow tablets.\n\n  a. Tablets can be split or crushed and stirred into flavored beverages or food (e.g., apple sauce, yogurt) followed by immediate administration.\n* Receipt of an investigational product (including prescription medicines and investigational devices) as part of another clinical trial since completion of the parent trial or in the follow-up period of another clinical trial at the time of Screening for this study.\n\n  a. Use of deflazacort or vamorolone in jurisdictions where these are considered investigational as they have not received health authority marketing authorization will not be exclusionary.\n* Current or expected use during the study of any medications that are known strong or moderate inhibitors of CYP3A4 (Group B only)\n* Consumption of grapefruit, grapefruit juice, and grapefruit-containing products within 30 days of the first dose of investigational product and for the duration of the study (Group B only)\n* Possibility that the participant will not cooperate with the requirements of the protocol or is unable or unwilling to comply with the study requirements according to investigator's decision.\n* Employee, contractors, or consultants of the Sponsor, the CRO, and/or study site or their relatives.",
+   "healthyVolunteers": false,
+   "sex": "MALE",
+   "minimumAge": "16 Years",
+   "maximumAge": "40 Years",
+   "stdAges": [
+    "CHILD",
+    "ADULT"
+   ]
+  },
+  "contactsLocationsModule": {
+   "centralContacts": [
+    {
+     "name": "Satellos Medical Affairs/Clinical Development",
+     "role": "CONTACT",
+     "phone": "+61 3 8736 1750",
+     "email": "medicalinfo@satellos.com"
+    }
+   ],
+   "locations": [
+    {
+     "facility": "University of California, Los Angeles",
+     "status": "RECRUITING",
+     "city": "Los Angeles",
+     "state": "California",
+     "zip": "90095",
+     "country": "United States",
+     "contacts": [
+      {
+       "name": "Denisse Velazquez",
+       "role": "CONTACT",
+       "phone": "310-825-3264",
+       "email": "Denissevelazquez@mednet.ucla.edu"
+      },
+      {
+       "name": "Perry Shieh, MD, PhD",
+       "role": "PRINCIPAL_INVESTIGATOR"
+      }
+     ],
+     "geoPoint": {
+      "lat": 34.05223,
+      "lon": -118.24368
+     }
+    },
+    {
+     "facility": "Washington University School of Medicine",
+     "status": "RECRUITING",
+     "city": "St Louis",
+     "state": "Missouri",
+     "zip": "63110",
+     "country": "United States",
+     "contacts": [
+      {
+       "name": "Stephanie Hunn",
+       "role": "CONTACT",
+       "phone": "314-747-5127",
+       "email": "NeuromusclePediatricResearch@wustl.edu"
+      },
+      {
+       "name": "Craig Zaidman, MD",
+       "role": "PRINCIPAL_INVESTIGATOR"
+      }
+     ],
+     "geoPoint": {
+      "lat": 38.62727,
+      "lon": -90.19789
+     }
+    },
+    {
+     "facility": "Nationwide Children's Hospital",
+     "status": "RECRUITING",
+     "city": "Columbus",
+     "state": "Ohio",
+     "zip": "43205",
+     "country": "United States",
+     "contacts": [
+      {
+       "name": "Lauren Humphrey",
+       "role": "CONTACT",
+       "phone": "614-722-6398",
+       "email": "lauren.humphrey@nationwidechildrens.org"
+      },
+      {
+       "name": "Anne Connolly, MD, FAAN",
+       "role": "PRINCIPAL_INVESTIGATOR"
+      }
+     ],
+     "geoPoint": {
+      "lat": 39.96118,
+      "lon": -82.99879
+     }
+    },
+    {
+     "facility": "St. Jude Children's Research Hospital",
+     "status": "NOT_YET_RECRUITING",
+     "city": "Memphis",
+     "state": "Tennessee",
+     "zip": "38105",
+     "country": "United States",
+     "contacts": [
+      {
+       "name": "Jaccare Ulloa",
+       "role": "CONTACT",
+       "phone": "901-595-7569",
+       "email": "Jaccare.Ulloa@STJUDE.ORG"
+      },
+      {
+       "name": "Richard Finkel, MD",
+       "role": "PRINCIPAL_INVESTIGATOR"
+      }
+     ],
+     "geoPoint": {
+      "lat": 35.14953,
+      "lon": -90.04898
+     }
+    },
+    {
+     "facility": "The Royal Children's Hospital",
+     "status": "NOT_YET_RECRUITING",
+     "city": "Melbourne",
+     "state": "Victoria",
+     "zip": "3052",
+     "country": "Australia",
+     "contacts": [
+      {
+       "name": "Cat Wood",
+       "role": "CONTACT",
+       "phone": "(03) 9345 5171",
+       "email": "cat.wood@mcri.edu.au"
+      }
+     ],
+     "geoPoint": {
+      "lat": -37.814,
+      "lon": 144.96332
+     }
+    },
+    {
+     "facility": "St. Vincent Hospital",
+     "status": "RECRUITING",
+     "city": "Melbourne",
+     "state": "Victoria",
+     "country": "Australia",
+     "contacts": [
+      {
+       "name": "Alan Lai",
+       "role": "CONTACT",
+       "phone": "61 392313080",
+       "email": "Alan.LAI@svha.org.au"
+      }
+     ],
+     "geoPoint": {
+      "lat": -37.814,
+      "lon": 144.96332
+     }
+    }
+   ]
+  },
+  "ipdSharingStatementModule": {
+   "ipdSharing": "NO"
+  }
+ },
+ "derivedSection": {
+  "miscInfoModule": {
+   "versionHolder": "2026-12-18"
+  },
+  "conditionBrowseModule": {
+   "meshes": [
+    {
+     "id": "D020388",
+     "term": "Muscular Dystrophy, Duchenne"
+    }
+   ],
+   "ancestors": [
+    {
+     "id": "D009136",
+     "term": "Muscular Dystrophies"
+    },
+    {
+     "id": "D020966",
+     "term": "Muscular Disorders, Atrophic"
+    },
+    {
+     "id": "D009135",
+     "term": "Muscular Diseases"
+    },
+    {
+     "id": "D009140",
+     "term": "Musculoskeletal Diseases"
+    },
+    {
+     "id": "D009468",
+     "term": "Neuromuscular Diseases"
+    },
+    {
+     "id": "D009422",
+     "term": "Nervous System Diseases"
+    },
+    {
+     "id": "D040181",
+     "term": "Genetic Diseases, X-Linked"
+    },
+    {
+     "id": "D030342",
+     "term": "Genetic Diseases, Inborn"
+    },
+    {
+     "id": "D009358",
+     "term": "Congenital, Hereditary, and Neonatal Diseases and Abnormalities"
+    }
+   ]
+  }
+ },
+ "hasResults": false
+}

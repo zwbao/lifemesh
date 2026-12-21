@@ -1,0 +1,25 @@
+{
+  "name": "@lifemesh/trial-mirror-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LifeMesh public trial mirror worker (docs/03 §2.2): pulls recruiting trials from ClinicalTrials.gov API v2 incrementally, compiles each into a signed Demand Manifest (org_type public_trial_mirror, no incentive) and publishes it to the blind relay, revoking trials that stopped recruiting.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": { "lifemesh-trial-mirror": "dist/cli.mjs" },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "node dist/cli.mjs serve",
+    "test": "vitest run --project unit src"
+  },
+  "dependencies": {
+    "@lifemesh/blind-relay": "workspace:*",
+    "@lifemesh/dsh-health-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "tsdown": "^0.23.0",
+    "typescript": "~5.9.0"
+  }
+}

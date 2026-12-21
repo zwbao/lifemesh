@@ -1,0 +1,16 @@
+{
+  "name": "lifemesh-protocol-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test lab.test.mjs",
+    "demo": "node lab.mjs",
+    "snapshot": "node snapshot.mjs"
+  },
+  "dependencies": {
+    "@foundry-rs/anvil": "1.7.1",
+    "@openzeppelin/contracts": "5.6.1",
+    "solc": "0.8.30",
+    "viem": "2.58.14"
+  }
+}

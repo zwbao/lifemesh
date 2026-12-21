@@ -1,0 +1,44 @@
+{
+  "name": "lifemesh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LifeMesh — DeepSeek Harness personal lifelong health & multi-omics data-sovereignty plugin suite, zero-knowledge blind relay network, and the Python bioinformatics sidecar.",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": "^22.19.0 || >=24"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r --filter './packages/*' --filter './server/*' run build",
+    "typecheck": "pnpm -r --filter './packages/*' --filter './server/*' run typecheck && tsc --noEmit -p tests/acceptance",
+    "test": "vitest run --project unit",
+    "test:watch": "vitest",
+    "test:acceptance": "LIFEMESH_SIDECAR_PYTHON=${LIFEMESH_SIDECAR_PYTHON:-.sidecar-venv/bin/python} vitest run --project acceptance",
+    "lint": "oxlint packages server tests",
+    "sidecar:sync": "cd sidecar/lifemesh-bio-sidecar && uv sync --frozen",
+    "sidecar:test": "cd sidecar/lifemesh-bio-sidecar && uv run --frozen pytest -q",
+    "dsh:isolate": "node scripts/dsh-isolated.mjs",
+    "pack:plugin": "node scripts/plugin/pack.mjs",
+    "protocol:check": "node docs/discovery/contract.mjs",
+    "protocol:export": "node docs/discovery/contract.mjs --write",
+    "test:discovery": "pnpm --filter @lifemesh/measurement-discovery run build && node docs/discovery/rehearse.mjs",
+    "test:all": "scripts/regression.sh"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/dsh-llm": "0.1.5-rc.1",
+    "@lifemesh/blind-relay": "workspace:*",
+    "@lifemesh/dap-aggregator": "workspace:*",
+    "@lifemesh/dsh-health-cli": "workspace:*",
+    "@lifemesh/dsh-health-copilot": "workspace:*",
+    "@lifemesh/dsh-health-core": "workspace:*",
+    "@lifemesh/dsh-health-vault": "workspace:*",
+    "@types/node": "^24.0.0",
+    "@types/react": "^18.3.0",
+    "oxlint": "^1.0.0",
+    "tsdown": "^0.23.0",
+    "typescript": "~5.9.0",
+    "vitest": "^5.1.0"
+  }
+}

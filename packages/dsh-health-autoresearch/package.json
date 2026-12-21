@@ -1,0 +1,43 @@
+{
+  "name": "@lifemesh/dsh-health-autoresearch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LifeMesh Auto-Research engine for DeepSeek Harness (docs/02 §3): declarative research.md, the autonomous research state machine, five pipelines (WGS/PGx/PRS, cross-modal, Bayesian N-of-1, literature radar, freeform bio-sandbox), the six-gate adversarial critic and zero-egress sandboxed execution.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./engine": "./src/engine.ts",
+    "./spec": "./src/spec.ts",
+    "./critic": "./src/critic.ts",
+    "./sandbox": "./src/sandbox.ts"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lifemesh/dsh-health-copilot": "workspace:*",
+    "@lifemesh/dsh-health-core": "workspace:*",
+    "@lifemesh/dsh-health-omics": "workspace:*",
+    "@lifemesh/dsh-health-vault": "workspace:*",
+    "yaml": "^2.9.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/dsh-agent": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-llm": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-system-prompt": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-tools": "0.1.5-rc.1",
+    "@deepseek-ai/schemastery": "3.18.2"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/dsh-agent": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-llm": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-system-prompt": "0.1.5-rc.1",
+    "@deepseek-ai/dsh-tools": "0.1.5-rc.1",
+    "@deepseek-ai/schemastery": "3.18.2",
+    "@types/node": "^24"
+  }
+}

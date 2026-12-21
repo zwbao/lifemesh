@@ -1,0 +1,28 @@
+{
+  "name": "@lifemesh/dsh-health-omics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LifeMesh omics storage engine: the .lmenc chunked-AEAD container for 10–150 GB raw files, the loopback HTTP range proxy for zero-plaintext-on-disk random access, encrypted TileDB variant indexing, GRCh38 liftover and deterministic omics probes. Hosts the Python sidecar service. A Cordis plugin for DeepSeek Harness.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lifemesh/dsh-health-core": "workspace:*",
+    "@lifemesh/dsh-health-vault": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/schemastery": "3.18.2"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/schemastery": "3.18.2",
+    "@types/node": "^24"
+  }
+}

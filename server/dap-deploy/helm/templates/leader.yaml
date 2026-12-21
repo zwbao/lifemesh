@@ -1,0 +1,104 @@
+{{- if .Values.leader.enabled }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "lifemesh-dap.leader.fullname" . }}
+  labels:
+    {{- include "lifemesh-dap.labels" . | nindent 4 }}
+    app.kubernetes.io/component: leader
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: {{ .Values.leader.persistence.size }}
+  {{- with .Values.leader.persistence.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "lifemesh-dap.leader.fullname" . }}
+  labels:
+    {{- include "lifemesh-dap.labels" . | nindent 4 }}
+    app.kubernetes.io/component: leader
+spec:
+  replicas: {{ .Values.leader.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "lifemesh-dap.leader.fullname" . }}
+  strategy:
+    type: Recreate        # one Leader per store: the ticket nonces and the ε ledger are its single source of truth
+  template:
+    metadata:
+      labels:
+        {{- include "lifemesh-dap.labels" . | nindent 8 }}
+        app.kubernetes.io/name: {{ include "lifemesh-dap.leader.fullname" . }}
+        app.kubernetes.io/component: leader
+    spec:
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsUser: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+      containers:
+        - name: aggregator
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args:
+            - leader
+            - --port=8788
+            - --data-dir=/data
+            - --helper-url={{ .Values.leader.helperUrl | quote }}
+            - --issuer-directory={{ .Values.leader.issuerDirectory | quote }}
+            - --admin-token-file=/run/tokens/dap_admin
+            - --peer-token-file=/run/tokens/dap_peer
+            - --annual-epsilon={{ .Values.annualEpsilon }}
+            - --epoch-seconds={{ .Values.epochSeconds }}
+            - --python=/usr/bin/python3
+          ports:
+            - name: dap
+              containerPort: 8788
+          readinessProbe:
+            httpGet: { path: /healthz, port: dap }
+          livenessProbe:
+            httpGet: { path: /healthz, port: dap }
+          resources:
+            {{- toYaml .Values.leader.resources | nindent 12 }}
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: tokens
+              mountPath: /run/tokens
+              readOnly: true
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ include "lifemesh-dap.leader.fullname" . }}
+        - name: tokens
+          secret:
+            secretName: {{ include "lifemesh-dap.name" . }}-tokens
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "lifemesh-dap.leader.fullname" . }}
+  labels:
+    {{- include "lifemesh-dap.labels" . | nindent 4 }}
+    app.kubernetes.io/component: leader
+spec:
+  type: {{ .Values.leader.service.type }}
+  selector:
+    app.kubernetes.io/name: {{ include "lifemesh-dap.leader.fullname" . }}
+  ports:
+    - name: dap
+      port: {{ .Values.leader.service.port }}
+      targetPort: dap
+{{- end }}

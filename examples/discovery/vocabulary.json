@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "channel": "pilot",
+  "version": 1,
+  "issuedAt": "2026-01-01T00:00:00Z",
+  "expiresAt": "2027-01-01T00:00:00Z",
+  "allowUnlistedLoinc": true,
+  "peers": { "minimum": 3 },
+  "publicColumns": ["walk_total", "recorded_utc", "algorithm", "model_code", "count_unit", "measured_on", "n_steps", "instrument"],
+  "units": ["{steps}", "mg/dL", "g/L", "%", "a.u."],
+  "markers": [
+    {
+      "id": "steps",
+      "reuse": [{"family":"wearable.steps","units":["{steps}"]}],
+      "valueColumns": ["walk_total", "n_steps"],
+      "labels": { "en": "Example step count", "zh-Hans": "示例步数" },
+      "loinc": "55423-8",
+      "units": ["{steps}"],
+      "query": "pedometer step count validation AND humans[MeSH Terms]",
+      "sources": [
+        { "type": "table", "delimiter": ",", "decimal": ".", "time": "at", "column": "step_count", "methodColumn": "method", "deviceColumn": "device", "unitColumn": "unit" },
+        { "type": "table", "delimiter": ",", "decimal": ".", "time": "记录时间", "column": "计步数", "methodColumn": "方法", "deviceColumn": "设备", "unitColumn": "单位" },
+        { "type": "table", "delimiter": ";", "decimal": ",", "time": "Zeit", "column": "Schritte", "methodColumn": "Methode", "deviceColumn": "Gerät", "unitColumn": "Einheit" }
+      ]
+    },
+    {
+      "id": "qz",
+      "reuse": [{"family":"example.lab","units":["mg/dL","g/L"]},{"family":"example.feature","units":["a.u."]}],
+      "labels": { "en": "Example concentration", "zh-Hans": "示例浓度" },
+      "query": "laboratory unit harmonization",
+      "units": ["mg/dL", "g/L", "a.u."],
+      "sources": [
+        { "type": "table", "delimiter": ",", "decimal": ".", "time": "at", "column": "QZ_A", "methodColumn": "method", "specimenColumn": "specimen", "unitColumn": "unit" },
+        { "type": "fhir", "coding": { "system": "https://fixture.invalid/tests", "code": "QZ", "version": "2026" } },
+        { "type": "feature", "domain": "protein_abundance", "featureId": "FixtureQZ" }
+      ]
+    }
+  ],
+  "contexts": [
+    { "id": "clip.60s", "family":"wearable.steps", "kind": "wearable", "method": "pedometer", "device": "demo-clip", "windowSeconds": 60 },
+    { "id": "watch.5m", "family":"wearable.steps", "kind": "wearable", "method": "pedometer", "device": "demo-watch", "windowSeconds": 300 },
+    { "id": "example.c", "family":"example.lab", "kind": "lab", "method": "assay-c", "specimen": "fixture-sample",
+      "methodCoding": { "system": "https://fixture.invalid/method", "code": "C" },
+      "specimenCoding": { "system": "https://fixture.invalid/specimens", "code": "S" } },
+    { "id": "example.platform", "family":"example.feature", "kind": "feature", "method": "platform-b", "specimen": "fixture-sample" }
+  ]
+}

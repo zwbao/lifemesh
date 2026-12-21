@@ -1,0 +1,61 @@
+{
+  "problem": {
+    "format": "lifemesh.adapt.v1",
+    "kind": "table.problem",
+    "fields": [
+      "algorithm",
+      "count_unit",
+      "model_code",
+      "recorded_utc",
+      "walk_total"
+    ],
+    "target": "wearable",
+    "specimen": false,
+    "device": true,
+    "quality": false
+  },
+  "answer": {
+    "format": "lifemesh.adapt.v1",
+    "kind": "table.bind",
+    "mapping": {
+      "time": "recorded_utc",
+      "column": "walk_total",
+      "unitColumn": "count_unit",
+      "methodColumn": "algorithm",
+      "deviceColumn": "model_code"
+    }
+  },
+  "examples": [
+    {
+      "signal": {
+        "marker": "steps",
+        "context": "clip.60s",
+        "source": "table",
+        "unit": "{steps}"
+      },
+      "demand": "720cb0066ecaa77ba4a86593d9598643a3b47d3ff8d2ccb6bd37764388872791",
+      "recipe": "2098be34c61656c8251923e2e0327c7779ead136abfab7fcaac859a434e07a69"
+    },
+    {
+      "signal": {
+        "layout": {
+          "delimiter": ";",
+          "decimal": ".",
+          "mapping": {
+            "time": "recorded_utc",
+            "column": "walk_total",
+            "unitColumn": "count_unit",
+            "methodColumn": "algorithm",
+            "deviceColumn": "model_code"
+          }
+        },
+        "marker": "steps",
+        "context": "clip.60s",
+        "unit": "{steps}",
+        "source": "table"
+      },
+      "demand": "b2a447076ad93286a480a39a3a04cbe19ba90988465f1ad1098b4822ad66eb45",
+      "recipe": "a2c59457ccb0eee272c8aad423d22914ee5241807fc7fa7aea27986f464f500f"
+    }
+  ]
+}

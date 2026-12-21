@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "lifemesh.adapt.v1"
+    },
+    "kind": {
+      "type": "string",
+      "const": "table.problem"
+    },
+    "fields": {
+      "minItems": 4,
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "format": "lifemesh-public-column",
+        "x-ecmascript-unicode-pattern": "^[\\p{L}\\p{N}_ .%()[\\]/-]+$",
+        "description": "Unicode letters and numbers, underscore, space, dot, percent, parentheses, brackets, slash and hyphen. Must also be in the applicable public vocabulary."
+      }
+    },
+    "target": {
+      "type": "string",
+      "enum": [
+        "wearable",
+        "lab",
+        "feature"
+      ]
+    },
+    "specimen": {
+      "type": "boolean"
+    },
+    "device": {
+      "type": "boolean"
+    },
+    "quality": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "format",
+    "kind",
+    "fields",
+    "target",
+    "specimen",
+    "device",
+    "quality"
+  ],
+  "additionalProperties": false
+}

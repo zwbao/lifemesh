@@ -1,0 +1,411 @@
+{
+ "protocolSection": {
+  "identificationModule": {
+   "nctId": "NCT07931703",
+   "orgStudyIdInfo": {
+    "id": "RGH-202-002"
+   },
+   "organization": {
+    "fullName": "Gedeon Richter Plc.",
+    "class": "INDUSTRY"
+   },
+   "briefTitle": "Safety, Tolerability and Efficacy of RGH-202 in Social Anxiety Disorder (STAGE)",
+   "officialTitle": "A Phase 2a, Multicenter, Randomized, Double-blind, Two-arm, Placebo-controlled Clinical Trial to Assess the Safety, Tolerability and Efficacy of RGH-202 for the Management of Performance and Social Interaction Anxiety in Adults With Social Anxiety Disorder",
+   "acronym": "STAGE"
+  },
+  "statusModule": {
+   "statusVerifiedDate": "2026-12",
+   "overallStatus": "RECRUITING",
+   "expandedAccessInfo": {
+    "hasExpandedAccess": false
+   },
+   "startDateStruct": {
+    "date": "2026-12-07",
+    "type": "ACTUAL"
+   },
+   "primaryCompletionDateStruct": {
+    "date": "2028-02-13",
+    "type": "ESTIMATED"
+   },
+   "completionDateStruct": {
+    "date": "2028-02-13",
+    "type": "ESTIMATED"
+   },
+   "studyFirstSubmitDate": "2026-10-29",
+   "studyFirstSubmitQcDate": "2026-11-05",
+   "studyFirstPostDateStruct": {
+    "date": "2026-11-12",
+    "type": "ACTUAL"
+   },
+   "lastUpdateSubmitDate": "2026-12-17",
+   "lastUpdatePostDateStruct": {
+    "date": "2026-12-18",
+    "type": "ACTUAL"
+   }
+  },
+  "sponsorCollaboratorsModule": {
+   "responsibleParty": {
+    "type": "SPONSOR"
+   },
+   "leadSponsor": {
+    "name": "Gedeon Richter Plc.",
+    "class": "INDUSTRY"
+   }
+  },
+  "oversightModule": {
+   "isFdaRegulatedDrug": true,
+   "isFdaRegulatedDevice": false
+  },
+  "descriptionModule": {
+   "briefSummary": "The reason for this trial is to see if the investigational product, called RGH-202, is safe and well tolerated, and can help people with social anxiety disorder.\n\nThe main questions this study aims to answer are:\n\n* Is RGH-202 safe and well tolerated in adults with social anxiety disorder?\n* Does RGH-202 reduce symptoms of social anxiety disorder compared with placebo? RGH-202 will be compared with a placebo (a product that does not contain any active ingredients) to determine whether the investigational medicine may be an effective treatment for SAD.\n\nParticipants will have an equal chance of receiving RGH-202 or the placebo taken for 6 weeks.\n\nParticipants will attend regular clinic visits for safety assessments, study evaluations and complete questionnaires related to their social anxiety symptoms."
+  },
+  "conditionsModule": {
+   "conditions": [
+    "Social Anxiety Disorder"
+   ]
+  },
+  "designModule": {
+   "studyType": "INTERVENTIONAL",
+   "phases": [
+    "PHASE2"
+   ],
+   "designInfo": {
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "primaryPurpose": "TREATMENT",
+    "maskingInfo": {
+     "masking": "QUADRUPLE",
+     "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+     ]
+    }
+   },
+   "enrollmentInfo": {
+    "count": 156,
+    "type": "ESTIMATED"
+   }
+  },
+  "armsInterventionsModule": {
+   "armGroups": [
+    {
+     "label": "Group receiving RGH-202",
+     "type": "EXPERIMENTAL",
+     "description": "Oral capsule dosage form applied once daily for 42 days",
+     "interventionNames": [
+      "Drug: RGH-202"
+     ]
+    },
+    {
+     "label": "Group receiving Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Oral capsule dosage form applied once daily for 42 days",
+     "interventionNames": [
+      "Drug: Placebo"
+     ]
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "RGH-202",
+     "description": "Oral capsule dosage form applied once daily for 42 days",
+     "armGroupLabels": [
+      "Group receiving RGH-202"
+     ]
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo",
+     "description": "Oral capsule dosage form applied once daily for 42 days",
+     "armGroupLabels": [
+      "Group receiving Placebo"
+     ]
+    }
+   ]
+  },
+  "outcomesModule": {
+   "primaryOutcomes": [
+    {
+     "measure": "Incidence and severity of adverse events",
+     "timeFrame": "From enrollment to the end of follow-up at 8 week"
+    }
+   ],
+   "secondaryOutcomes": [
+    {
+     "measure": "Change from baseline in performance and social interaction anxiety measured by the SUDS during structured speaking task and severity of social anxiety disorder measured by the LSAS to Week 4 and Week 6, respectively, vs placebo",
+     "description": "SUDS: Subjective Units of Distress Scale; LSAS: Liebowitz Social Anxiety Scale",
+     "timeFrame": "From baseline to week 4 and 6, respectively"
+    }
+   ]
+  },
+  "eligibilityModule": {
+   "eligibilityCriteria": "Inclusion criteria:\n\n* Adults aged 18 to 65 years.\n* Otherwise healthy participants without clinically significant medical abnormalities.\n* Primary DSM-5-TR diagnosis of Social Anxiety Disorder (SAD), confirmed by structured diagnostic interview.\n* Body weight ≥40 kg and BMI 18.5-36.6 kg/m².\n* Participants of reproductive potential must agree to protocol-defined contraception requirements; women of childbearing potential must have negative pregnancy testing.\n* Able and willing to provide informed consent.\n* Able to understand study procedures and comply with study requirements.\n* LSAS total score ≥70 at Screening and Baseline.\n* Fluent in English and able to complete study assessments.\n* Able to swallow oral capsules.\n\nExclusion criteria:\n\n* Current primary psychiatric disorder other than SAD.\n* MADRS score ≥24.\n* History of schizophrenia spectrum disorder, bipolar disorder, clinically significant personality disorder, or other psychiatric conditions judged likely to interfere with study participation.\n* Current OCD, PTSD, panic disorder, or eating disorder.\n* Moderate to severe alcohol use disorder or substance use disorder within the previous 12 months.\n* Any clinically significant medical or psychiatric condition that may increase risk or interfere with study participation.\n* Clinically significant abnormal medical history, examination, laboratory, or ECG findings.\n* Moderate to severe renal impairment (eGFR \\<50 mL/min).\n* Family history of congenital long QT syndrome, Brugada syndrome, or unexplained sudden cardiac death.\n* Clinically significant QTc prolongation.\n* Clinically significant cardiac conduction abnormalities.\n* Family history of seizures.\n* History of seizure disorder or conditions associated with increased seizure risk.\n* Clinically significant chronic neurological disorder or chronic pain condition.\n* Current suicidal ideation, recent suicidal ideation, or lifetime suicide attempt.\n* Clinically significant laboratory abnormalities.\n* Clinically significant abnormal vital signs.\n* ALT, AST, or ALP \\>2× ULN.\n* Total bilirubin \\>1.5× ULN.\n* Current or chronic clinically significant liver disease.\n* Recent or ongoing treatment with anxiolytics, including benzodiazepines.\n* Recent or ongoing treatment with antidepressants, antipsychotics, mood stabilizers, stimulants, anticonvulsants, acetylcholinesterase inhibitors, or other psychotropic medications.\n* Recent use of medications or substances used to treat anxiety symptoms.\n* Concomitant medications that may interfere with study participation or interpretation.\n* Use of medications known to prolong QT interval.\n* Use of herbal or dietary supplements or recent initiation of herbal supplements with known hepatotoxic potential.\n* Use of medications that significantly affect CYP metabolism or drug disposition.\n* Recent use of strong CYP2D6 inhibitors.\n* Use of medications that are sensitive CYP3A4 substrates.\n* Current psychotherapy specifically targeting social anxiety disorder.\n* Participation in neuromodulation therapy.\n* Participation in another interventional clinical trial within the previous 3 months.\n* Positive HIV, hepatitis B, or hepatitis C test.\n* Positive drug screen or cannabis use.\n* Positive alcohol test at screening or baseline.\n* Positive pregnancy test.\n* Current excessive alcohol consumption.\n* Known hypersensitivity to study medication or excipients.\n* Lactation or breastfeeding.\n* Medical condition or prior surgery that may affect drug absorption.",
+   "healthyVolunteers": false,
+   "sex": "ALL",
+   "minimumAge": "18 Years",
+   "maximumAge": "65 Years",
+   "stdAges": [
+    "ADULT",
+    "OLDER_ADULT"
+   ]
+  },
+  "contactsLocationsModule": {
+   "locations": [
+    {
+     "facility": "IMA Clinical Research, LLC",
+     "status": "RECRUITING",
+     "city": "Phoenix",
+     "state": "Arizona",
+     "zip": "85012",
+     "country": "United States",
+     "contacts": [
+      {
+       "name": "Payam Sadr, MD",
+       "role": "CONTACT",
+       "phone": "602-562-7000",
+       "email": "payam.sadr@imaresearch.com"
+      }
+     ],
+     "geoPoint": {
+      "lat": 33.44838,
+      "lon": -112.07404
+     }
+    },
+    {
+     "facility": "Leading Edge Research LA, LLC",
+     "status": "NOT_YET_RECRUITING",
+     "city": "Encino",
+     "state": "California",
+     "zip": "91316",
+     "country": "United States",
+     "contacts": [
+      {
+       "name": "Daniel E Grosz, MD",
+       "role": "CONTACT",
+       "phone": "818-578-4555",
+       "email": "dgrosz@leadingedgeresearchla.com"
+      }
+     ],
+     "geoPoint": {
+      "lat": 34.15917,
+      "lon": -118.50119
+     }
+    },
+    {
+     "facility": "Lumos Clinical Research Center LLC,",
+     "status": "RECRUITING",
+     "city": "San Jose",
+     "state": "California",
+     "zip": "95124",
+     "country": "United States",
+     "contacts": [
+      {
+       "name": "Sarbani Maitra, MD",
+       "role": "CONTACT",
+       "phone": "4084025424",
+       "email": "md@lumosclinical.com"
+      }
+     ],
+     "geoPoint": {
+      "lat": 37.33939,
+      "lon": -121.89496
+     }
+    },
+    {
+     "facility": "California Neuroscience Research, LLC",
+     "status": "RECRUITING",
+     "city": "Sherman Oaks",
+     "state": "California",
+     "zip": "91403",
+     "country": "United States",
+     "contacts": [
+      {
+       "name": "Thomas Shiovitz, MD",
+       "role": "CONTACT",
+       "phone": "818-990-2671",
+       "email": "t.shiovitz@cenexel.com"
+      }
+     ],
+     "geoPoint": {
+      "lat": 34.15112,
+      "lon": -118.44925
+     }
+    },
+    {
+     "facility": "Clinical Neuroscience Solutions, LLC",
+     "status": "NOT_YET_RECRUITING",
+     "city": "Jacksonville",
+     "state": "Florida",
+     "zip": "32256",
+     "country": "United States",
+     "contacts": [
+      {
+       "name": "Jeff Rommel, Psy.D",
+       "role": "CONTACT",
+       "phone": "904-281-5757",
+       "email": "jrommel@cnshealthcare.com"
+      }
+     ],
+     "geoPoint": {
+      "lat": 30.33218,
+      "lon": -81.65565
+     }
+    },
+    {
+     "facility": "Clinical Neuroscience Solutions, LLC",
+     "status": "RECRUITING",
+     "city": "Orlando",
+     "state": "Florida",
+     "zip": "32801",
+     "country": "United States",
+     "contacts": [
+      {
+       "name": "Robert Molpus, MD",
+       "role": "CONTACT",
+       "phone": "407-425-5100",
+       "email": "rmolpus@cnshealthcare.com"
+      }
+     ],
+     "geoPoint": {
+      "lat": 28.53834,
+      "lon": -81.37924
+     }
+    },
+    {
+     "facility": "Redbird Research LLC.",
+     "status": "RECRUITING",
+     "city": "Las Vegas",
+     "state": "Nevada",
+     "zip": "89119",
+     "country": "United States",
+     "contacts": [
+      {
+       "name": "Jelena Kunovac, MD",
+       "role": "CONTACT",
+       "phone": "702-577-2000",
+       "email": "DRJK@redbird-research.com"
+      }
+     ],
+     "geoPoint": {
+      "lat": 36.17497,
+      "lon": -115.13722
+     }
+    },
+    {
+     "facility": "Integrative Clinical Trials, LLC",
+     "status": "NOT_YET_RECRUITING",
+     "city": "Brooklyn",
+     "state": "New York",
+     "zip": "11229",
+     "country": "United States",
+     "contacts": [
+      {
+       "name": "Inna Yuryev-Golger, MD",
+       "role": "CONTACT",
+       "phone": "718-444-7774",
+       "email": "igolger@iclinicaltrials.net"
+      }
+     ],
+     "geoPoint": {
+      "lat": 40.6501,
+      "lon": -73.94958
+     }
+    },
+    {
+     "facility": "IMA Clinical Research, LLC",
+     "status": "RECRUITING",
+     "city": "New York",
+     "state": "New York",
+     "zip": "10128",
+     "country": "United States",
+     "contacts": [
+      {
+       "name": "Jason Careri, MD",
+       "role": "CONTACT",
+       "phone": "212-595-5012",
+       "email": "jason.careri@imaresearch.com"
+      }
+     ],
+     "geoPoint": {
+      "lat": 40.71427,
+      "lon": -74.00597
+     }
+    },
+    {
+     "facility": "New Hope Clinical Research Inc.",
+     "status": "RECRUITING",
+     "city": "Charlotte",
+     "state": "North Carolina",
+     "zip": "28211",
+     "country": "United States",
+     "contacts": [
+      {
+       "name": "Kurian C. Abraham, MD",
+       "role": "CONTACT",
+       "phone": "980-209-9784",
+       "email": "abraham@newher.com"
+      }
+     ],
+     "geoPoint": {
+      "lat": 35.22709,
+      "lon": -80.84313
+     }
+    },
+    {
+     "facility": "Clinical Neuroscience Solutions, LLC",
+     "status": "NOT_YET_RECRUITING",
+     "city": "Memphis",
+     "state": "Tennessee",
+     "zip": "38119",
+     "country": "United States",
+     "contacts": [
+      {
+       "name": "Valerie Arnold, MD",
+       "role": "CONTACT",
+       "phone": "901-843-1045",
+       "email": "varnold@cnshealthcare.com"
+      }
+     ],
+     "geoPoint": {
+      "lat": 35.14953,
+      "lon": -90.04898
+     }
+    }
+   ]
+  },
+  "ipdSharingStatementModule": {
+   "ipdSharing": "NO"
+  }
+ },
+ "derivedSection": {
+  "miscInfoModule": {
+   "versionHolder": "2026-12-18"
+  },
+  "conditionBrowseModule": {
+   "meshes": [
+    {
+     "id": "D000072861",
+     "term": "Phobia, Social"
+    }
+   ],
+   "ancestors": [
+    {
+     "id": "D010698",
+     "term": "Phobic Disorders"
+    },
+    {
+     "id": "D001008",
+     "term": "Anxiety Disorders"
+    },
+    {
+     "id": "D001523",
+     "term": "Mental Disorders"
+    }
+   ]
+  }
+ },
+ "hasResults": false
+}
