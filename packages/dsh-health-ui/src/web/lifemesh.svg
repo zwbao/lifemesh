@@ -1,10 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#15202b"/>
-  <g fill="none" stroke="#58a6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7 10.5l9-3.5 9 3.5-9 15.5z"/>
-    <path d="M7 10.5l9 5.5 9-5.5M16 16v10"/>
-  </g>
-  <g fill="#e6edf3">
-    <circle cx="16" cy="7" r="1.9"/><circle cx="7" cy="10.5" r="1.9"/><circle cx="25" cy="10.5" r="1.9"/><circle cx="16" cy="16" r="1.9"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#153bda" role="img" aria-label="LifeMesh">
+  <g transform="rotate(-45 50 50)"><path fill-rule="evenodd" d="M22 21C35 21 40 30 50 30S65 21 78 21A29 29 0 1 1 78 79C65 79 60 70 50 70S35 79 22 79A29 29 0 1 1 22 21M22 38a12 12 0 1 0 .01 0M78 38a12 12 0 1 0 .01 0"/></g>
 </svg>

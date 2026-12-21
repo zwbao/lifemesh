@@ -175,15 +175,18 @@ describe('the dsh browser half of the UI plugin', () => {
     expect(results).toEqual(['busy', 'busy', 'ready', 'busy']);
   });
 
-  it('draws a currentColor glyph and follows the frame back to the conversation only for same-origin asks', () => {
+  it('draws a currentColor glyph and follows the frame back to the conversation only for same-origin asks', async () => {
     const { plugin, window, listeners } = load();
     const selected: unknown[] = [];
     const { ctx, slots } = recordingContext({ selectPanel: (id: unknown) => selected.push(id) });
     plugin.apply(ctx);
     const Glyph = slots.find((s) => s.slot === 'sidebar.panellist')!.component as (props: { size?: number; active?: boolean }) => unknown;
     const glyph = findElement(Glyph({ size: 18, active: true }), (node) => node.tag === 'svg');
-    expect(glyph?.props).toMatchObject({ viewBox: '0 0 24 24', width: 18, height: 18, stroke: 'currentColor', strokeWidth: 2.2 });
-    expect(glyph?.children.length).toBeGreaterThan(2);
+    expect(glyph?.props).toMatchObject({ viewBox: '0 0 100 100', width: 18, height: 18, fill: 'currentColor' });
+    const mark = findElement(glyph, (node) => node.tag === 'path');
+    const favicon = await readFile(new URL('./web/lifemesh.svg', import.meta.url), 'utf8');
+    expect(mark?.props).toMatchObject({ fillRule: 'evenodd', transform: 'rotate(-45 50 50)' });
+    expect(favicon).toContain(`d="${mark?.props.d}"`);
     const onMessage = listeners.get('message');
     expect(onMessage).toBeTypeOf('function');
     onMessage!({ origin: 'https://evil.example', data: { type: 'lifemesh:navigate', panel: 'conversation' } });

@@ -24,16 +24,10 @@ window.__ModuleLoader__.load({
     const zh = { "panel.label": "LifeMesh", "panel.title": "LifeMesh · 我的健康" };
     const en = { "panel.label": "LifeMesh", "panel.title": "LifeMesh · My health" };
 
-    /** A mesh of connected nodes: the sidebar glyph. */
-    function Glyph({ size = 16, active = false }) {
-      // The sidebar colours the glyph through `currentColor`; `active` is already reflected by the row it sits in.
-      return react.createElement("svg", { viewBox: "0 0 24 24", width: size, height: size, fill: "none", stroke: "currentColor", strokeWidth: active ? 2.2 : 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" },
-        react.createElement("path", { d: "M4 6.5l8-3 8 3-8 14z" }),
-        react.createElement("path", { d: "M4 6.5l8 5 8-5M12 11.5V20.5" }),
-        react.createElement("circle", { cx: 12, cy: 3.5, r: 1.4, fill: "currentColor", stroke: "none" }),
-        react.createElement("circle", { cx: 4, cy: 6.5, r: 1.4, fill: "currentColor", stroke: "none" }),
-        react.createElement("circle", { cx: 20, cy: 6.5, r: 1.4, fill: "currentColor", stroke: "none" }),
-        react.createElement("circle", { cx: 12, cy: 11.5, r: 1.4, fill: "currentColor", stroke: "none" }),
+    /** Mitosis. The host supplies the sidebar colour in both themes. */
+    function Glyph({ size = 16 }) {
+      return react.createElement("svg", { viewBox: "0 0 100 100", width: size, height: size, fill: "currentColor", "aria-hidden": "true" },
+        react.createElement("path", { transform: "rotate(-45 50 50)", fillRule: "evenodd", d: "M22 21C35 21 40 30 50 30S65 21 78 21A29 29 0 1 1 78 79C65 79 60 70 50 70S35 79 22 79A29 29 0 1 1 22 21M22 38a12 12 0 1 0 .01 0M78 38a12 12 0 1 0 .01 0" }),
       );
     }
 

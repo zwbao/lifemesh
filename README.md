@@ -1,7 +1,7 @@
-![LifeMesh · Personal Health Intelligence](docs/images/lifemesh-banner.png)
+![LifeMesh · An Open Protocol for Modeling Life](docs/images/lifemesh-banner.png)
 
 <p align="center">
-  <a href="README.en.md">English</a> · <a href="#一个问题如何变成一次本机分析">架构</a> · <a href="https://raw.githubusercontent.com/zwbao/lifemesh/main/examples/walk-and-rest.csv">下载示例数据</a> · <a href="https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux10">UX10 预览版</a>
+  <a href="README.en.md">English</a> · <a href="#architecture">架构</a> · <a href="#vision">愿景</a> · <a href="https://raw.githubusercontent.com/zwbao/lifemesh/main/examples/walk-and-rest.csv">下载示例数据</a> · <a href="https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux10">UX10 预览版</a>
 </p>
 
 # 用自己的数据，研究自己
@@ -10,7 +10,7 @@
 
 体检报告上，超出参考范围的指标会标上箭头。**那些连续五年都在参考范围内，却年年往上走的指标呢？**
 
-LifeMesh 把历年的体检报告、Apple 健康记录和基因检测资料放进同一份本机档案。你用日常语言提问，DSH 设计分析方法，LifeMesh 在本机计算。你可以从结果查回原始记录，等下一份报告到来，再用同样的方法看一次。
+LifeMesh 把历年的体检报告、Apple 健康记录和基因检测资料放进同一份本机档案。你用日常语言提问，DSH 提出分析方法，你确认后 LifeMesh 在本机计算。你可以从结果查回原始记录，等下一份报告到来，再用同样的方法看一次。
 
 <a name="在-mac-上试用"></a>
 
@@ -58,6 +58,24 @@ LifeMesh 把历年的体检报告、Apple 健康记录和基因检测资料放�
 | **基因报告里提到的位置，原始数据里有什么？** | 在支持的单样本 GRCh38 VCF 或 VCF.GZ 中按区间查变异。甲基化表格可以按 CpG 位点核对读数。位点读数本身不能给出疾病诊断。 |
 | **半年后，这个发现还成立吗？** | 保存核对过的分析方法。补充新资料后在本机重算，沿用同一套比较口径，无需再调用模型。 |
 
+## 一个问题，三种可以积累的成果
+
+**属于你的证据。** 今天拍下的一张报告，几年后可能是解释某次变化的关键。LifeMesh 把读数和原件、时间、单位、检测方法放在一起。你可以回到当时的记录，判断变化来自身体，还是来自一次设备更换。
+
+**可以重做的研究。** 一次对话结束后，仍能留下可以运行的方法。你可以把今天的发现当作假设，等下个月的数据到来，看看它还能不能成立。
+
+**别人也能复用的经验。** 当新设备带来陌生格式，你可以选择贡献经过本机验证的读取规则。另一位用户因此能读懂自己的表格，双方都不必交换个人读数。这个协作机制正在试点。
+
+<a id="architecture"></a>
+
+## LifeMesh 如何工作
+
+DSH 负责理解开放问题。LifeMesh 提供一套描述健康资料和计算方法的协议。两者之间传递的是一份可以检查的分析方案。用户决定运行后，本机程序才从当前档案取数、计算并核对结果。
+
+![系统全景。DSH 对话与本机档案之间隔着可核对的提案。数据接入、语义、快照、计算和证据均在本机，规则、统计、研究各自授权。](docs/images/system.svg)
+
+**三个入口，一条证据链。** 从 DSH 对话提出问题，从 LifeMesh 查看结果，从资料页回到原件。规则互验、研究服务、合约实验均可独立于个人分析运行。
+
 ## 一个问题如何变成一次本机分析
 
 **「我走得越多，第二天的静息心率通常就越低吗？只比较两项读数都能对上的日子。」**
@@ -67,6 +85,41 @@ LifeMesh 把历年的体检报告、Apple 健康记录和基因检测资料放�
 ![对话与计算架构。DSH 根据问题提出方案，用户确认后，LifeMesh 读取本机档案、检查可比性、计算并复核结果](docs/images/local-architecture.svg)
 
 **你决定模型能看到什么。** 对话中输入的内容会交给所选模型，请勿粘贴敏感资料。提出方案的工具无法读取档案，计算结果也不会自动回传到对话。原件在本机加密保存，查看趋势、核对来源和复算已有方法都可以独立完成。
+
+<details>
+<summary><strong>给开发者看</strong> · 六步描述一次跨天分析</summary>
+
+`health_discover` 列出公开能力，`health_compute` 接收方案并检查语法。这是可以传给后者的 `plan` 内容，调用时序列化为 JSON 字符串。
+
+```json
+{
+  "v": 1,
+  "steps": [
+    {"op":"input","domain":"wearable","key":"steps"},
+    {"op":"bucket","of":0,"by":"day","fn":"sum"},
+    {"op":"shift","of":1,"days":1},
+    {"op":"input","domain":"wearable","key":"resting_hr"},
+    {"op":"bucket","of":3,"by":"day","fn":"median"},
+    {"op":"correlate","left":2,"right":4}
+  ]
+}
+```
+
+步骤从 0 编号。把每日总步数的日期向后移一天，再与当天的静息心率中位数配对。只使用两边都有记录的日子。相关分析至少需要五组有效配对，两个序列都要有变化。
+
+这里计算的是跨天 Pearson 相关。上面的 56 天示例比较同一天的分组中位数，两者回答不同的问题。方案中没有个人读数、文件路径或可执行代码。
+
+[工具定义](packages/dsh-health-copilot/src/tools/study.ts) · [方案约束](packages/dsh-health-core/src/contracts/study.ts) · [快照](packages/dsh-health-vault/src/study/snapshot.ts) · [独立复核](packages/dsh-health-vault/src/study/reference.ts)
+
+</details>
+
+## 让不同年代、不同尺度的资料能够对话
+
+同一个数字，可能是一次抽血的结果、一天的总步数，也可能是一个位点的甲基化比例。要把它们放在一起研究，首先得知道每个数字测量了什么、何时测量、怎样测量。
+
+![个人健康数据协议。临床观察、可穿戴时间序列、组学位点与未知格式分别处理，保留原始证据。](docs/images/data-protocol.svg)
+
+**保存原件、能够计算、结果经过复核、获得新的个人认识，是四件不同的事。** 例如，能查到一条基因变异，只能说明可以定位这条记录。它与某次体检变化有没有关系，还需要额外证据。将来再加入微生物组等新维度，也要先解决测量方法和样本可比性。
 
 ## 一条新规则，如何惠及下一位用户？
 
@@ -80,6 +133,92 @@ LifeMesh 的[开放适配协议](docs/discovery/v1/README.md)让不同用户可�
 
 这套机制目前处于试点阶段。同一安装的多次验证可能被关联。规则通过验证只说明表格可以按该方法读取。
 
+<details>
+<summary>谁决定一条规则能否发布？</summary>
+
+在同一需求、词表和基线下，最近 30 个 UTC 日内每把安装密钥只计一次。试点至少需要 3 把不同密钥，其他渠道至少需要 10 把准入密钥。出现失败或竞争规则时暂停发布。签发方独立复核，接收方验签后还要用本机资料重读。密钥数不能当作参与人数。
+
+规则描述公开字段的对应关系。遇到需要新读取器的格式时，系统保留原件，等待有经验证的实现。互验不会把模型生成的程序分发给其他人。
+
+[协议与测试向量](docs/discovery/v1/README.md) · [签发服务](server/measurement-discovery)
+
+</details>
+
+## 你的资料，你决定如何使用
+
+在本机查一条记录、把一句话发给模型、贡献一份规则、参加一项研究，涉及不同的接收方。你可以只做第一件事。
+
+![隐私边界。列出本机档案、模型、规则互验、计数服务、研究机构和合约实验分别可见的内容。](docs/images/privacy.svg)
+
+例如，研究计数可以按匹配状态和资料来源分组。即便只提交计数份额，也需要单独选择参与。请在分享前核对接收方和用途。撤销可以阻止后续授权访问，无法收回对方已经取得的副本。
+
+## 让研究问题来到数据所在的地方
+
+一项研究要寻找符合条件的参与者，能不能先把筛选条件带到个人设备上？参与者可以在本机了解自己为什么可能符合条件，再决定是否进一步联系、授权或提供资料。
+
+![研究协作架构。需求与试验经本机筛选，参与者核对资格和研究范围，授权后执行限定任务并保留回执。](docs/images/research.svg)
+
+仓库提供研究需求、试验镜像、本机匹配、授权与中继组件，供独立部署和验证。全球科研网络仍是长期目标。[合约实验室](protocol/README.md)用本地 Anvil 和测试账户演示 ERC-20 发行与转账。使用个人功能无需钱包，实验没有发行公开代币。
+
+## 一起构建 LifeMesh
+
+| 想参与的方向 | 从这里开始 |
+| --- | --- |
+| 让 Agent 理解一种新问题 | [DSH 工具](packages/dsh-health-copilot/src/tools/study.ts) · [计算协议](packages/dsh-health-core/src/contracts/study.ts) · [执行与复核](packages/dsh-health-vault/src/study) |
+| 支持新的健康资料 | [数据接入](packages/dsh-health-ingest) · [组学](packages/dsh-health-omics) · [Python 处理服务](sidecar/lifemesh-bio-sidecar) · [开放适配协议](docs/discovery/v1/README.md) |
+| 让协作可核对 | [本机匹配](packages/dsh-health-matcher) · [授权与统计](packages/dsh-health-privacy) · [中继](server/blind-relay) · [DAP 聚合](server/dap-aggregator) |
+| 改进使用体验 | [DSH 界面](packages/dsh-health-ui) · [插件集成](packages/dsh-health-suite) · [品牌图标](packages/dsh-health-ui/src/web/lifemesh.svg) |
+
+[提出问题或想法](https://github.com/zwbao/lifemesh/issues) · [Apache 2.0](LICENSE)　请用合成样例复现问题，避免在公开讨论中上传健康资料、密钥或恢复材料。
+
 ---
 
-**参与开发**　[Agent 接口](packages/dsh-health-copilot/src/tools/study.ts) · [计算协议](packages/dsh-health-core/src/contracts/study.ts) · [本机执行](packages/dsh-health-vault/src/study) · [数据适配](docs/discovery/v1/README.md) · [反馈问题](https://github.com/zwbao/lifemesh/issues) · [Apache 2.0](https://github.com/zwbao/lifemesh/blob/main/LICENSE)
+<a id="vision"></a>
+
+## 下一场科学革命，关于生命本身
+
+我们能够模拟恒星的演化，预测行星的轨迹，设计复杂的芯片，甚至创造出能够理解和生成语言的人工智能。
+
+而对于自己的身体，我们仍然有许多最基本的问题没有答案。
+
+为什么不同的人以不同的速度衰老？为什么相似的遗传背景，会产生截然不同的健康结局？一个人今天的生活方式，将如何影响二十年后的自己？
+
+**我们能否像建立物理世界的模型一样，建立一个能够持续描述、解释和预测生命变化的计算模型？**
+
+### 我们所缺失的，是生命的连续性
+
+我们已经能够读取基因组，在单细胞尺度观察生命活动，也能用传感器连续记录身体的变化。但一个真实的生命，远比任何一次实验、任何一份检测报告更加复杂。
+
+基因、表观遗传、代谢、免疫、微生物群、生活方式与环境，在时间中不断相互作用。记录这些变化的资料，散落在医院、实验室、设备和个人电脑中。
+
+一个人在几十年里积累的记录，可能恰好连接起两次研究之间无人观察的岁月。
+
+### AI 时代的机会
+
+越来越多的人能够长期观测自己的身体。AI Agent 让个人有机会用日常语言提出问题，组织资料，设计分析，再回到证据。开放协议和本机计算则让相隔万里的人有机会检验同一个想法，同时保留对原始资料的控制。
+
+这三件事结合起来，让我们看见一种可能。
+
+**让每一个人都拥有自己的生命科学实验室。**
+
+### From N of 1 to N of Humanity
+
+想象一下，有人从自己的长期记录中发现了一个意外现象。另一个人注意到季节可能影响结果，改进了分析方法。更多人选择在自己的设备上独立复验。
+
+一部分人看到了相似的变化，另一部分人得到了相反的结果。正是这些差异，让研究者开始追问，什么条件改变了结果？哪些人群值得单独研究？下一次实验应该测量什么？
+
+在这样的去中心化科研网络中，问题、方法和经过授权的证据可以流动。每个人都可以提出问题、改进方法、验证发现，也可以从共同积累的知识中受益。
+
+### 走向人类生命的计算模型
+
+从分子到细胞，从器官到行为，从一次测量到几十年的生命轨迹，我们希望未来的模型能够在不同尺度之间建立联系，解释人与人之间的差异，也理解同一个人随时间发生的变化。
+
+这离可靠预测仍有很长的路。个人观察可以催生假设，跨人群复验能帮助找出规律的边界。因果判断仍然需要严谨的研究设计、实验与临床验证。
+
+LifeMesh 希望为这项长期探索建立开放的基础设施。每个人都应拥有理解自己身体、决定数据用途、参与科学发现并从中受益的机会。
+
+**我们有机会成为第一代在全人类的尺度上研究生命，同时在每一个个体的精度上理解生命的人。**
+
+### 理解自己，共同解码生命。
+
+*Understand yourself. Decode life. Together.*
