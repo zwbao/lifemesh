@@ -16,9 +16,7 @@ LifeMesh 把分散的资料整理成一份能持续更新的个人健康档案�
 帮我安装 https://github.com/zwbao/lifemesh
 ```
 
-[安装指引，供 DSH 和手动安装使用](INSTALL.md) · [下载预览版](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux8) · [试用数据](examples/pulse.csv)
-
-已在 Apple Silicon Mac 的 DSH 官方桌面端和本机 Web 端验证。其他 DSH 平台可按[跨平台安装说明](INSTALL.md)检查依赖与构建支持。自动安装需要 DSH 具备本机操作权限。
+[安装指南](INSTALL.md) · [下载预览版](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux8) · [试用数据](examples/pulse.csv)
 
 **UX8 预览版**　请在独立环境中使用合成数据体验。暂勿导入真实健康资料，也不要据此做医疗决定。
 

@@ -5,7 +5,7 @@
 ## 给 DSH 的安装指引
 
 1. 识别当前宿主、目标配置、操作系统和处理器。仅在无法判断时询问用户。优先使用独立试用配置。检查已有安装，避免覆盖现有配置、档案或凭据。
-2. 查找[发布包](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux8)中匹配系统和架构的文件，下载并比对 SHA-256。当前预构建包仅适用 macOS arm64。摘要应为 `a3e741488cc6ded57e1a2ed4192f25cfdd1322ea2354b1b56f2a6fa05a653fd9`。
+2. 查找[发布包](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux8)中匹配系统和架构的文件，下载并比对 SHA-256。
 3. 没有对应包时，先检查本机原生依赖和构建条件。可在授权范围内按下方说明从源码构建。仓库根目录是开发工作区，不能直接作为 DSH 组合包安装。缺少对应原生依赖或权限时说明缺口，勿使用其他平台的二进制包。
 4. 用 [DSH 插件管理命令](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/cli/reference/README.zh.md) 安装构建完成的本地文件。将下方占位符换成实际值，使用宿主对应的 CLI。
 
@@ -17,10 +17,10 @@
 
 ## 在 Mac 上试用
 
-已在 Apple Silicon 和官方 DeepSeek Harness 0.3.0-rc.4 的桌面端及本机 Web 端验证。两端分别安装。其他平台未验证。
+以下命令使用 Apple Silicon Mac 安装包。桌面端和本机 Web 端分别安装。
 
 1. 在独立测试环境中先启动一次 DSH，创建对应配置并退出。
-2. 从[预发布页](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux8)下载压缩包和 SHA256SUMS。在下载目录核对文件，校验通过后执行所需的安装命令。
+2. 从[预发布页](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux8)下载压缩包和 SHA256SUMS。压缩包的 SHA-256 应为 `a3e741488cc6ded57e1a2ed4192f25cfdd1322ea2354b1b56f2a6fa05a653fd9`。在下载目录核对文件，校验通过后执行所需的安装命令。
 
 ```sh
 shasum -a 256 -c SHA256SUMS
