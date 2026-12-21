@@ -1,7 +1,7 @@
 ![LifeMesh · Personal Health Intelligence](docs/images/lifemesh-banner.png)
 
 <p align="center">
-  <a href="README.en.md">English</a> · <a href="#一个问题如何变成一次本机分析">架构</a> · <a href="https://raw.githubusercontent.com/zwbao/lifemesh/main/examples/walk-and-rest.csv">下载示例数据</a> · <a href="https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux9">UX9 预览版</a>
+  <a href="README.en.md">English</a> · <a href="#一个问题如何变成一次本机分析">架构</a> · <a href="https://raw.githubusercontent.com/zwbao/lifemesh/main/examples/walk-and-rest.csv">下载示例数据</a> · <a href="https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux10">UX10 预览版</a>
 </p>
 
 # 用自己的数据，研究自己
@@ -20,7 +20,7 @@ LifeMesh 把历年的体检报告、Apple 健康记录和基因检测资料放�
 帮我安装 https://github.com/zwbao/lifemesh
 ```
 
-侧栏已有 **LifeMesh**，直接打开即可。[首次安装与报错处理](INSTALL.md)
+侧栏已有 **LifeMesh**，直接打开即可。[首次安装、更新与报错处理](INSTALL.md)
 
 请在独立环境中用合成数据体验预览版。暂勿导入真实健康资料，也不要据此做医疗决定。
 
