@@ -3,7 +3,7 @@
  * with its human review queue, and label maps.
  */
 import { importQueue, droppedFiles } from '../import-queue.js';
-import { progressLabel } from '../progress.js';
+import { progressLabel, watchProcessing } from '../progress.js';
 import { t } from '../language.js';
 import {InputError, api, query, describeError } from '../api.js';
 import { badge, bar, button, busy, card, confirmDialog, empty, field, fmt, h, icon, input, kv, modal, notice, pre, promptText, qr, select, table, tabs, textarea, toast } from '../ui.js';
@@ -625,6 +625,15 @@ export function ingestPanel(ctx, { hint='auto', accept, home=false, data, empty=
       if(response.profileId!==profile||!wrap.isConnected||!active())return;
       recent=response.jobs.filter(j=>j.profileId===profile);
       render();
+      // The home view already watches its overview. The records view only
+      // needs passive progress for datasets represented in this profile.
+      if(!home && recent.some(j=>j.pendingReview?.datasetId)){
+        const status=await api.get(query('/ui/omics',{profile_id:profile,progress:1})).catch(()=>null);
+        if(!status||status.profileId!==profile||!wrap.isConnected||!active())return;
+        data={omics:status};
+        render();
+        watchProcessing(ctx,status.datasets,render);
+      }
     }catch(e){if(active())history.replaceChildren(errorNotice(e,button(t('重试','Retry'),loadHistory,'sm')));}
   }
   if(!home||updates)void loadHistory();

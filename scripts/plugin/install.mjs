@@ -11,7 +11,7 @@ import { parseArgs } from 'node:util';
 const id = '@lifemesh/dsh-health-suite';
 const release = 'v1.0.0-ux13';
 const build = release.split('-')[1].toUpperCase();
-const sha = '262863e2cd5b4c60d1ba4f5d97f81cc349cc64c8d3aafe48196daa026a851d09';
+const sha = '34b2b60fcdcbeeb0614022b4500c17155615463a7c5c1969de68ec480d41fe89';
 const artifact = 'lifemesh-dsh-health-suite-1.0.0-darwin-arm64-' + sha.slice(0, 12) + '.tgz';
 const url = 'https://github.com/zwbao/lifemesh/releases/download/' + release + '/' + artifact;
 const bundled = '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh';
