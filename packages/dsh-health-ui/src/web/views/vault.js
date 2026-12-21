@@ -4,7 +4,7 @@ import {InputError, api, query } from '../api.js';
 import { busy, button, card, confirmDialog, empty, field, fmt, h, input, kv, lineChart, modal, notice, pre, select, table, toast } from '../ui.js';
 import { renderMeasurements } from './measurements.js';
 import { errorNotice, ingestPanel, tierBadge } from './common.js';
-import { labDate, labFlag, labValue, resumeQuestion } from './lab-context.js';
+import { labDate, labFlag, labValue } from './lab-context.js';
 import { duration, reading, recordDate } from './history-notes.js';
 import { WEARABLE_LABEL } from './overview.js';
 
@@ -405,7 +405,7 @@ async function renderTab(holder, tab, ctx) {
       };
       range.addEventListener('change',update);
       holder.replaceChildren(card({title:t('化验趋势','Lab trends'),head:h('div',{class:'lm-timeline-controls'},selector,range),body:[warning,explanation,chart,points]}),
-        ...[resumeQuestion(ctx)].filter(Boolean),add,savedObservations(ctx));
+        add,savedObservations(ctx));
       fill();
     },
     async meds() {
@@ -542,7 +542,6 @@ async function renderTab(holder, tab, ctx) {
           },'sm'))]:[]),
         card({title:t('穿戴记录','Wearables'),sub:channels.length?t(channels.length+' 项指标',channels.length+(channels.length===1?' measure':' measures')):extra.length?'':t('尚无记录','No records yet'),
           head:h('div',{class:'lm-timeline-controls'},metric,range),body:[custom,summary,chart]}),
-        ...[resumeQuestion(ctx)].filter(Boolean),
         h('details',{},h('summary',{},t('手动添加记录','Add a reading')),manualWearable(ctx,vocabulary)),
       );
       await load(true);

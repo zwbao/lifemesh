@@ -137,6 +137,10 @@ describe('the UI plugin on a real host context', () => {
     const favicon = index.body.match(/rel="icon" href="\.\/([^"]+)"/)?.[1];
     expect(favicon).toMatch(/^lifemesh\.svg(\?|$)/);
     const logo = await callRaw(app.handler, 'GET', `/lifemesh/${favicon}`);
+    const banner = await callRaw(app.handler, 'GET', '/lifemesh/lifemesh-banner.png');
+    expect(banner.headers['content-type']).toBe('image/png');
+    expect(await readFile(new URL('./web/lifemesh-banner.png', import.meta.url)))
+      .toEqual(await readFile(new URL('../../../docs/images/lifemesh-banner.png', import.meta.url)));
     expect(logo.headers['content-type']).toBe('image/svg+xml');
     expect(logo.body).toBe(await readFile(new URL('./web/lifemesh.svg', import.meta.url), 'utf8'));
     expect(index.headers['content-security-policy']).toContain("default-src 'self'");

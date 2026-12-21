@@ -4,7 +4,6 @@
  */
 import { api, describeError, onVaultLock } from './api.js';
 import { t } from './language.js';
-import { clearQuestion } from './views/lab-context.js';
 import { busy, field, fmt, modal, table, button, clearTransientUi, h, icon, input, notice, promptText, textarea, toast } from './ui.js';
 import { profileSwitcher, createProfileDialog } from './views/common.js';
 import {showStudy} from './views/study.js';
@@ -235,7 +234,7 @@ function shell(root) {
     return link;
   }));
   const profile = h('div', { class: 'lm-person' });
-  const top = h('header', { class: 'lm-top' }, title, brand(), nav, profile,
+  const top = h('header', { class: 'lm-top' }, title, nav, profile,
     button([icon('lock'), t('锁定','Lock')], async () => {
       try {
         await api.post('/ui/lock', {});
@@ -293,7 +292,7 @@ function route() {
 
 function forgetActiveProfile() {
   state.imports?.dispose?.();delete state.imports;
-  clearQuestion(state);
+  delete state.labFocus;
   clearTransientUi();
   delete state.wearableMetric;
   delete state.wearableRange;

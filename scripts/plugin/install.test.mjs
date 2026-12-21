@@ -80,12 +80,12 @@ test('only explicit updates of a previous packaged release can reach installatio
   assert.match(update().message,/cannot be upgraded/);
   mark(undefined,'2.0.0');
   assert.match(update().message,/cannot be upgraded/);
-  mark('UX10');
-  assert.match(run('--check').message,/Update available: UX12/);
-  assert.match(run('--offline').message,/No changes made/);
   mark('UX12');
-  assert.match(update().message,/UX12 already registered/);
-  assert.match(run('--check').message,/UX12 already registered/);
+  assert.match(run('--check').message,/Update available: UX13/);
+  assert.match(run('--offline').message,/No changes made/);
+  mark('UX13');
+  assert.match(update().message,/UX13 already registered/);
+  assert.match(run('--check').message,/UX13 already registered/);
   assert.equal(readFileSync(file,'utf8'),before);
   assert.deepEqual(readdirSync(dir).sort(),['node_modules','package.json']);
 });

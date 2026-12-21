@@ -17,11 +17,6 @@ function requestHost(message) {
     catch { finish('unavailable'); }
   });
 }
-const note=()=>t('只带入问题文字。DSH 可能保存草稿，发送后由所选模型处理。','Only your question is copied. DSH may store the draft. Sending it uses the selected model.');
-export function questionDraft(text) {
-  return h('div',{class:'lm-stack'},h('p',{class:'lm-small lm-muted'},note()),draftActions(text));
-}
-
 export function draftActions(text) {
   const read=typeof text==='function'?text:()=>text;
   const status=h('span',{role:'status',class:'lm-small lm-muted'});
@@ -68,20 +63,3 @@ export function conversationButton() {
   },'ghost');
   return node;
 }
-
-export function questionBox(ctx) {
-  const field=h('textarea',{rows:2,maxlength:2000,'aria-label':t('健康问题','Health question'),
-    placeholder:t('例如，这几年的记录有哪些变化？','What has changed over the years?')});
-  const tools=draftActions(()=>field.value.trim());
-  const hint=h('div',{class:'lm-question-footer',hidden:true},h('p',{class:'lm-muted lm-small'},note()),tools);
-  if(ctx.state.question?.profile===ctx.profileId)field.value=ctx.state.question.text;
-  const update=()=>{
-    const text=field.value.trim();
-    if(text)ctx.state.question={text,profile:ctx.profileId};
-    else delete ctx.state.question;
-    hint.hidden=!text;
-  };
-  field.addEventListener('input',update);update();
-  return h('div',{class:'lm-question'},field,hint);
-}
-

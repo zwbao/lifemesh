@@ -16,6 +16,12 @@ describe('calendar comparisons',()=>{
     expect(trace?.[0]).toEqual({date:'2021-01-09',amount:70});
     expect(trace?.at(-1)).toEqual({date:'2021-03-05',amount:70});
   });
+  it('shows actual local days across years, omits gaps and conflicts and never adds a timeline to the default view',()=>{
+    const input=[point(0,12),point(30,14),point(31,80),point(31,90,'other'),point(365,17),point(732,15)].map(p=>({...p,unit:'{steps}'}));
+    expect(describeMetric('steps',input,{zone:'UTC'})).not.toHaveProperty('monthlyReadings');
+    const {monthlyReadings}=describeMetric('steps',input,{zone:'UTC',localTrace:true});
+    expect(monthlyReadings).toEqual([{date:'2021-01-31',amount:14},{date:'2022-01-01',amount:17},{date:'2023-01-03',amount:15}]);
+  });
   it('anchors to the end of a sleep episode and skips an unrelated or future last sample', async()=>{
     const at=new Date('2026-02-08T21:00:00Z');
     const vault={

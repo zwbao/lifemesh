@@ -320,6 +320,15 @@ function preceding(days:Day[],date:string) {
   return periods.map(p=>({n:p.observedDays,median:p.stats!.median}));
 }
 
+// Both views use the same ordered, conflict-free days. Keep actual dates, not
+// synthetic month ends or monthly averages, so the user can open the source day.
+function localReadings(days: Day[]) {
+  const point = ({date, amount}: Day) => ({date, amount});
+  const months = new Map<string, Day>();
+  for (const day of days) months.set(day.date.slice(0, 7), day);
+  return {trace: days.slice(-56).map(point), monthlyReadings: [...months.values()].slice(-120).map(point)};
+}
+
 export function describeMetric(metric: WearableMetricType, samples: WearableSeriesPoint[], query: HistoryQuery, alignedEnd?: string, indexDay?:string) {
   const def = wearableByMetricType(metric)!;
   const days = calendarSeries(samples,metric,query.zone);
@@ -358,7 +367,7 @@ export function describeMetric(metric: WearableMetricType, samples: WearableSeri
   // An apparent large change after exclusions can be a sampling artifact.
   // Show the source coverage but do not promote its difference as a trend.
   return {
-    ...(query.localTrace ? {trace:usable.slice(-56).map(({date,amount})=>({date,amount}))} : {}),
+    ...(query.localTrace ? localReadings(usable) : {}),
     metric, name:def.zh, unit:def.unit, method:additiveMetric(metric)?'recorded_sum':'daily_median',
     first:days[0]?.date, last:days.at(-1)?.date, sampleCount:samples.length, days:days.length, excludedDays:days.length-usable.length,
     segmentCount:segments.length, partial:!query.periods && tooMany && selected.length<segments.length,

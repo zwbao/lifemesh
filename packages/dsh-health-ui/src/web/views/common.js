@@ -467,7 +467,7 @@ function entryRow(ctx,j,data,item,queue,choose) {
       h('div',{class:'lm-history-state'+(bad?' lm-history-failed':'')},status),
       issue?h('a',{class:'lm-small',href:'#vault?tab=measurements'},issue):null,
       p.coverage?importCoverage(p.coverage):null,
-      !item && j.createdAt?h('time',{class:'lm-small lm-muted'},fmt.time(j.createdAt)):null),
+      !item && j.createdAt?h('time',{datetime:j.createdAt,class:'lm-small lm-muted'},t('添加于 ','Added '),fmt.time(j.createdAt)):null),
     h('div',{class:'lm-row lm-paper-actions'},
       j && hasOriginal(j)?button(t('查看原件','View original'),()=>previewReport(ctx,j),'sm ghost'):null,action,
       canRetry&&!queue.running?button(t('重试','Retry'),()=>queue.retry(item),'sm'):null,
@@ -475,7 +475,7 @@ function entryRow(ctx,j,data,item,queue,choose) {
       interrupted&&!queue.running?button(t('忽略','Dismiss'),()=>queue.dismiss(item),'sm ghost'):null));
 }
 /** One picker per page. This frame never asks for, persists or forwards a path. */
-export function ingestPanel(ctx, { hint='auto', accept, home=false, data, empty=false }={}) {
+export function ingestPanel(ctx, { hint='auto', accept, home=false, data, empty=false, updates }={}) {
   if(!ctx.services.ingest)return notice([t('暂时无法添加文件，已有记录仍可查看。','Adding files is unavailable. Saved records are still accessible.'),
     button(t('重试','Retry'),()=>ctx.refreshServices(),'sm')]);
   const profile=ctx.profileId;
@@ -490,15 +490,53 @@ export function ingestPanel(ctx, { hint='auto', accept, home=false, data, empty=
     picker.multiple=!item;
     picker.click();
   };
-  const selectFile=button([icon('plus',17),t('选择文件','Choose files')],()=>choose(),'primary');
-  const selectFolder=button(t('选择文件夹','Choose folder'),()=>{if(active()&&!queue.running)folders.click();},'ghost');
+  // The host frame accepts user-selected Files only. Browser file inputs
+  // cannot select both kinds at once. Ask which one only after "Add".
   const supportsFolders='webkitdirectory' in folders;
-  const line=h('div',{class:'lm-choose'},selectFile,supportsFolders?selectFolder:null);
+  const closeChoices=()=>{
+    choices.hidden=true;
+    add.setAttribute('aria-expanded','false');
+  };
+  const pick=folder=>{
+    closeChoices();
+    add.focus({preventScroll:true});
+    if(folder){if(active()&&!queue.running&&!browsing)folders.click();}
+    else choose();
+  };
+  const choices=h('div',{class:'lm-file-options',hidden:true,role:'group','aria-label':t('添加方式','Add from')},
+    button(t('选择文件','Choose files'),()=>pick(false),'ghost'),
+    button(t('选择文件夹','Choose folder'),()=>pick(true),'ghost'));
+  const add=button([icon('plus',18),t('添加资料','Add records')],()=>{
+    if(!supportsFolders)return choose();
+    if(!choices.hidden)return closeChoices();
+    choices.hidden=false;
+    add.setAttribute('aria-expanded','true');
+    choices.classList.toggle('opens-up',add.getBoundingClientRect().bottom+choices.offsetHeight+12>innerHeight &&
+      add.getBoundingClientRect().top>choices.offsetHeight+12);
+    choices.firstElementChild.focus({preventScroll:true});
+  },'primary');
+  const line=h('div',{class:'lm-choose'},add,supportsFolders?choices:null);
+  if(supportsFolders){
+    closeChoices();
+    const outside=e=>{if(!line.contains(e.target))closeChoices();};
+    for(const type of ['pointerdown','focusin']){
+      document.addEventListener(type,outside);
+      ctx.onCleanup(()=>document.removeEventListener(type,outside));
+    }
+    line.onkeydown=e=>{
+      if(e.key==='Escape'&&!choices.hidden){
+        e.preventDefault();closeChoices();add.focus();
+      }
+    };
+  }
   const drop=h('div',{class:'lm-drop'+(empty?' lm-drop--first':'')},line,
-    h('p',{class:'lm-small lm-muted'},supportsFolders?t('也可拖入文件或文件夹','Or drop files and folders here'):t('也可拖入文件','Or drop files here')));
+    h('small',{},t('预览版仅限使用合成数据。请勿导入真实健康资料或用于医疗决策。',
+      'Preview for synthetic data only. Do not add real health records or use results for medical decisions.')));
+  const overlay=h('div',{class:'lm-drop-hint',hidden:true},icon('importer',26),
+    t('松开即可添加资料','Drop to add records'));
   const receipt=h('section',{class:'lm-receipt',hidden:true,'aria-label':t('本次添加','Latest import')});
-  const history=h('div',{class:'lm-records'});
-  const wrap=h('div',{class:'lm-import'},drop,picker,folders,receipt,history);
+  const history=updates??h('div',{class:'lm-records'});
+  const wrap=h('div',{class:'lm-import'},drop,picker,folders,receipt,overlay,home?null:history);
   for(const input of [picker,folders]){
     input.oncancel=()=>{replacing=undefined;};
     input.onchange=()=>{
@@ -507,11 +545,16 @@ export function ingestPanel(ctx, { hint='auto', accept, home=false, data, empty=
     };
   }
   const drag=async e=>{
+    if(e.type==='dragleave'){
+      if(!e.relatedTarget)overlay.hidden=true;
+      return;
+    }
+    overlay.hidden=true;
     if(!e.dataTransfer?.types.includes('Files'))return;
     e.preventDefault();
-    const over=e.type==='dragover' && !queue.running&&!browsing;
-    wrap.classList.toggle('is-over',over);
-    if(over)e.dataTransfer.dropEffect='copy';
+    if(e.type==='dragover'&&active()&&!queue.running&&!browsing){
+      closeChoices();overlay.hidden=false;e.dataTransfer.dropEffect='copy';
+    }
     if(e.type!=='drop'||!active()||queue.running||browsing)return;
     browsing=true;render();
     try{
@@ -528,7 +571,8 @@ export function ingestPanel(ctx, { hint='auto', accept, home=false, data, empty=
   let recent=[],showAll=false;
   function render(){
     if(!active())return;
-    selectFile.disabled=selectFolder.disabled=queue.running||browsing;
+    add.disabled=queue.running||browsing;
+    if(add.disabled)closeChoices();
     const items=queue.items;
     const pending=items.find(r=>!['done','cancelled','error'].includes(r.phase));
     const failures=items.filter(r=>['error','cancelled'].includes(r.phase));
@@ -548,9 +592,17 @@ export function ingestPanel(ctx, { hint='auto', accept, home=false, data, empty=
       ...shown.map(r=>entryRow(ctx,map.get(r.result?.jobId)??r.result?.job,data,r,queue,choose)),
       ...(items.length>5?[button(showAll?t('收起列表','Show less'):t('查看全部 ','Show all ')+items.length,toggle,'sm ghost')]:[]));
     function toggle(){showAll=!showAll;render();}
-    if(home||queue.running)return;
+    if(queue.running || (home&&!updates))return;
     const ids=new Set(items.map(i=>i.result?.jobId));
     const remaining=recent.filter(j=>!ids.has(j.jobId));
+    if(updates){
+      updates.replaceChildren();
+      if(remaining.length)updates.append(h('section',{},
+        h('div',{class:'lm-row lm-row--between'},h('h3',{},t('最近更新','Recent updates')),
+          h('a',{href:'#vault',class:'lm-small'},t('全部资料','All records'),icon('next',14))),
+        ...remaining.slice(0,3).map(job=>entryRow(ctx,job,data,null,queue,choose))));
+      return;
+    }
     const review=remaining.filter(j=>j.status==='awaiting_user_review');
     const past=remaining.filter(j=>j.status!=='awaiting_user_review');
     history.replaceChildren();
@@ -569,13 +621,13 @@ export function ingestPanel(ctx, { hint='auto', accept, home=false, data, empty=
   queue.subscribe(render);wrap.addEventListener('refresh-availability',render);render();
   async function loadHistory(){
     try{
-      const response=await api.get(query('/ui/ingest/jobs',{profile_id:profile}));
+      const response=await api.get(query('/ui/ingest/jobs',{profile_id:profile,...(updates?{view:'recent'}:{})}));
       if(response.profileId!==profile||!wrap.isConnected||!active())return;
       recent=response.jobs.filter(j=>j.profileId===profile);
       render();
     }catch(e){if(active())history.replaceChildren(errorNotice(e,button(t('重试','Retry'),loadHistory,'sm')));}
   }
-  if(!home)void loadHistory();
+  if(!home||updates)void loadHistory();
   return wrap;
 }
 

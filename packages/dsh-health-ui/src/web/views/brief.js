@@ -5,7 +5,6 @@ import { personalDaysButton } from './personal-days.js';
 import { localPairs } from './paired.js';
 import { labDate, labFlag } from './lab-context.js';
 import { deviceLimit, labHighlight, sleepNote, reading, recordDate } from './history-notes.js';
-import { questionBox } from '../draft.js';
 import { watchProcessing, variants, progressLabel } from '../progress.js';
 import { t, english } from '../language.js';
 import { ingestPanel } from './common.js';
@@ -85,7 +84,7 @@ function feature(ctx,m,data){
     problem?h('p',{class:'lm-small lm-muted lm-note'},problem):null);
 }
 
-function firstReadings(ctx,data){
+function firstReadings(ctx,data,timeline){
   const id=ctx.profileId;
   const area=h('div',{class:'lm-first-reading','aria-live':'polite'});
   async function read(){
@@ -94,7 +93,8 @@ function firstReadings(ctx,data){
       if(!area.isConnected||id!==ctx.profileId)return;
       const measures=result.measures.toSorted((a,b)=>
         Number(!!b.difference)-Number(!!a.difference)||Number(!!a.excludedDays)-Number(!!b.excludedDays)||b.days-a.days);
-      const limits=measures.some(m=>m.difference||m.mixed||m.aligned?.reversed) && !english ? deviceLimit(measures) : '';
+      recordTimeline(timeline,ctx,data,measures);
+      const limits=measures.some(m=>m.difference?.sourceSetChanged||m.mixed||m.aligned?.reversed) && !english ? deviceLimit(measures) : '';
       const lab=labHighlight(data.keyLabs,result.labs.changes);
       const links=result.pairs.filter(r=>r.labDates>0&&r.wearableDays>0);
       const shown=measures.slice(0,3);
@@ -134,11 +134,85 @@ function omicsRows(data) {
     ...messages.map(text=>h('p',{},text)),!messages.length?h('p',{},t('已保存资料，尚无可核对的读数。','Files saved. No readings available yet.')):null);
 }
 
+// Keep the introduction out of the record view. The banner is a local asset.
+function introduction(added) {
+  return h('div',{class:'lm-home lm-home--new'},
+    h('img',{class:'lm-banner',src:'./lifemesh-banner.png',width:2700,height:900,
+      alt:t('LifeMesh · 面向生命建模的开放协议','LifeMesh · An Open Protocol for Modeling Life')}),
+    h('section',{class:'lm-welcome'},
+      h('h2',{},t('用多年的记录，看见身体的变化','See how your health changes over time')),
+      h('p',{},t('体检报告记录一个时点，日常监测补上两次体检之间的变化。结合基因、甲基化与肠道菌群检测，探索不同记录之间的联系，逐步建立自己的健康模型。',
+        'A checkup captures one day. Daily readings fill in the time between visits. Explore them alongside genetic, methylation or microbiome reports to build a personal model of your health.'))),
+    added,
+    h('div',{class:'lm-principles'},
+      h('div',{},icon('trend',20),h('div',{},
+        h('h3',{},t('让新记录检验过去的发现','Revisit findings as your records grow')),
+        h('p',{},t('在 DSH 对话中探索自己的记录，回到原件核对依据。下次添加资料后，可以用保存的方法再次验证。','Explore your records in DSH chat and check the original evidence here. Rerun saved analyses when new records arrive.')))),
+      h('div',{},icon('shield',20),h('div',{},
+        h('h3',{},t('由你决定资料的用途','You decide how your data is used')),
+        h('p',{},t('资料在本机整理。是否参与开放科学研究、向谁分享哪些资料，都由你选择。','Records are organized on this device. You choose whether to take part in open science, what to share and with whom.'))))));
+}
+
+// Only dated observations belong here. Import time belongs in Recent updates.
+// Reuse the same local summaries as the findings and link back to the measurements.
+function recordTimeline(node,ctx,data,measures=[]) {
+  const dates=new Map();
+  function add(date,label,tab,focus) {
+    if(!/^\d{4}(-\d{2}-\d{2})?$/.test(date))return;
+    if(!dates.has(date))dates.set(date,[]);
+    dates.get(date).push(()=>link(label,'#vault?tab='+tab,focus));
+  }
+  for(const lab of data.keyLabs){
+    const name=english?lab.originalName||lab.analyteName:lab.analyteName;
+    for(const p of lab.points){
+      if(!Number.isFinite(p.valueNumeric)||lab.unitUnverified)continue;
+      add(recordDate(p.observedAt),name+' '+reading(p.valueNumeric)+' '+unitLabel(p.unitUcum||lab.unitUcum),
+        'labs',()=>{ctx.state.labFocus=lab.key;});
+    }
+  }
+  for(const m of measures){
+    const name=english?data.channels?.find(c=>c.key===m.metric)?.english||m.name:m.name;
+    for(const p of m.monthlyReadings??[]){
+      if(!Number.isFinite(p.amount))continue;
+      const how=m.method==='recorded_sum'?t('合计',' total'):t('中位数',' median');
+      add(p.date,name+how+' '+fmt.num(p.amount)+' '+unitLabel(m.unit),'wearables',()=>{
+        navigateToMetric(ctx,m.metric);
+        ctx.state.wearableRange='period0';
+        ctx.state.wearableDates={metric:m.metric,bands:[{from:p.date,to:p.date}]};
+      });
+    }
+  }
+  for(const year of data.history?.omics?.collectionYears??[])add(year,t('专项检测采样','Specialized test collected'),'omics');
+  if(!dates.size)return;
+  const rows=[...dates.keys()].sort().reverse();
+  const list=h('ol');
+  let pos=0;
+  const more=button(t('更早的记录','Earlier records'),append,'ghost sm');
+  function append(){
+    const end=Math.min(pos+5,rows.length);
+    for(;pos<end;pos++){
+      const date=rows[pos];
+      list.append(h('li',{},h('time',{datetime:date},date),h('div',{},...dates.get(date).map(render=>render()))));
+    }
+    more.hidden=pos===rows.length;
+  }
+  append();
+  const wearable=measures.some(m=>m.monthlyReadings?.length);
+  node.replaceChildren(h('div',{class:'lm-row lm-row--between'},h('h3',{},t('记录时间轴','Health timeline')),
+    h('small',{},wearable?t('穿戴记录按月选取最后一个可用日','Wearables show the last available day of each month'):
+      t('部分记录，按测量日期排列','Selected records by measurement date'))),list,more);
+}
+
 export function brief(data,ctx){
   const history=data.history??{},files=history.files??{},measure=data.measurements;
   const hasFiles=!!(files.encryptedOriginals||history.wearableMetrics||history.labSeries||measure?.totalSources||
     data.omics?.datasets?.length||Object.keys(data.byType??{}).length||files.reviews||files.processing);
-  const active=hasFiles || !!ctx.state.imports?.items.length;
+  const active=hasFiles || !!(files.failedAttempts||files.waitingForDefinition);
+  const updates=h('div',{class:'lm-records lm-updates'});
+  const added=ingestPanel(ctx,{home:true,data,empty:!active,updates:active?updates:null});
+  if(!active)return introduction(added);
+  const timeline=h('section',{class:'lm-chronology'});
+  recordTimeline(timeline,ctx,data);
   const pending=files.reviews||ctx.state.status?.pendingReviews;
   const waiting=measure?.waiting||measure?.review||files.waitingForDefinition;
   const lab=labRows(data,ctx);
@@ -150,10 +224,6 @@ export function brief(data,ctx){
     item(t(' 条穿戴记录',history.wearableReadings===1?' wearable reading':' wearable readings'),history.wearableReadings,'#vault?tab=wearables'),
     item(t(' 份专项检测',data.omics?.datasets?.length===1?' specialized test':' specialized tests'),data.omics?.datasets?.length,'#vault?tab=omics'),
     item(t(' 项其他检测',measure?.totalSeries===1?' other measure':' other measures'),measure?.totalSeries,'#vault?tab=measurements'));
-  const first=h('div',{class:'lm-welcome'},
-    h('h2',{},t('从一份健康记录开始','Start with a health record')),
-    h('p',{},t('添加体检报告、日常记录或检测文件，看看哪些变化有据可查。','Add a report, wearable export or test file to explore what has changed.')));
-  const added=ingestPanel(ctx,{home:true,data,empty:!active});
   let special=omicsRows(data);
   watchProcessing(ctx,data.omics?.datasets??[],()=>{
     const updated=omicsRows(data);
@@ -178,24 +248,19 @@ export function brief(data,ctx){
     history.wearableMetrics?button(t('对照不同记录','Compare sources'),()=>open(body=>localPairs(body,ctx,'')),'sm ghost'):null,
     measure?.totalSeries?button(t('比较检测结果','Compare tests'),()=>open(body=>compareMeasurements(body,ctx)),'sm ghost'):null,
     history.hasApple?link(t('查看睡眠','View sleep'),'#vault?tab=wearables',()=>navigateToMetric(ctx,'sleep_recorded_min')):null);
-  return h('div',{class:'lm-home'+(!active?' lm-home--new':'')},
-    active?h('div',{class:'lm-home-head'},h('h2',{},t('我的健康','My health')),summary):first,
+  return h('div',{class:'lm-home'},
+    h('div',{class:'lm-home-head'},h('h2',{},t('个人健康记录','Your health records')),summary),
     added,
-    active?h('div',{class:'lm-availability'},
+    h('div',{class:'lm-availability'},
       pending?link(fmt.int(pending)+t(' 份资料待核对',pending===1?' document to review':' documents to review'),'#vault'):null,
       waiting?link(t('有表格需要确认列名或单位','Check table columns or units'),'#vault?tab=measurements'):null,
       data.unverifiedUnits?link(t('部分化验单位待核对，暂不比较','Some lab units need review'),'#vault?tab=labs'):null,
       files.archivedOnly?link(fmt.int(files.archivedOnly)+t(' 份仅保存原件，未纳入计算', files.archivedOnly===1?' file saved without readings':' files saved without readings'),'#vault'):null,
       !ctx.state.imports?.items.length&&files.failedAttempts?link(t('查看未完成的资料','Check unfinished files'),'#vault'):null,
       !ctx.state.imports?.items.length&&files.processing?link(t('查看处理进度','Check progress'),'#vault'):null,
-      measure?.totalSeries?link(t('查看其他检测结果与来源','View other tests and sources'),'#vault?tab=measurements'):null):null,
-    history.wearableMetrics || history.labDays>1 ? firstReadings(ctx,data):null,lab,special,actions,local,
-    h('section',{class:'lm-ask'},h('h3',{},t('在 DSH 中提问','Ask in DSH')),
-      ctx.services.modelSelected===false?h('p',{class:'lm-muted lm-small'},
-        t('未连接模型。可以在本机查看和对照资料。','No model connected. Review and compare records on this device.'),
-        ' ',button(t('重新检查','Check again'),()=>ctx.refreshServices(),'sm ghost')):
-        ctx.services.copilot && ctx.services.firewall ? questionBox(ctx) :
-        h('p',{},t('对话暂不可用。你仍可在本机查看记录。','Chat unavailable. Your records are still available locally.'),button(t('重试','Retry'),()=>ctx.refreshServices(),'sm'))));
+      measure?.totalSeries?link(t('查看其他检测结果与来源','View other tests and sources'),'#vault?tab=measurements'):null),
+    history.wearableMetrics || history.labDays>1 ? firstReadings(ctx,data,timeline):null,
+    lab,special,actions,local,timeline,updates);
 }
 
 // A projection of the same local evidence the agent can request. This does

@@ -131,7 +131,7 @@ try {
     for(const id of ['cql-exec-fhir','cql-execution','cql-execution/lib/elm/builder.js']) load.resolve(id);
     const {icon}=JSON.parse(readFileSync('package.json','utf8'));
     assert.deepEqual(readFileSync(icon),readFileSync('web/lifemesh.svg'));
-    for(const file of ['skills/lifemesh-adapt/SKILL.md','web/index.html','web/views/adapt.js','web/views/measurements.js','client.js','cordis.patch.yml','sidecar/lifemesh-bio-sidecar/pyproject.toml']) assert(readFileSync(file).length);
+    for(const file of ['skills/lifemesh-adapt/SKILL.md','web/index.html','web/lifemesh-banner.png','web/views/adapt.js','web/views/measurements.js','client.js','cordis.patch.yml','sidecar/lifemesh-bio-sidecar/pyproject.toml']) assert(readFileSync(file).length);
     await import('@aws-sdk/client-s3');
     await import('fzstd');
   `],unpacked);

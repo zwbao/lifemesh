@@ -1,27 +1,7 @@
-/** Local context for a question. Keep the draft only for the current,
- * unlocked profile. No query strings, web storage or background requests. */
 import { badge, button, h, table } from '../ui.js';
 import { t } from '../language.js';
 import { previewReport } from './common.js';
-import { questionDraft } from '../draft.js';
 import { flagLabels, reading, recordDate } from './history-notes.js';
-
-export function clearQuestion(state) {
-  delete state.question;
-  delete state.labFocus;
-}
-export function priorQuestion(ctx) {
-  return ctx.state.question?.profile===ctx.profileId?ctx.state.question.text:'';
-}
-export function resumeQuestion(ctx) {
-  const text=priorQuestion(ctx);
-  if (!text) return null;
-  const card=h('section',{class:'lm-stack lm-resume'},
-    h('div',{class:'lm-row lm-row--between'},h('strong',{},t('继续刚才的问题','Continue your question')),
-      button(t('清除','Clear'),()=>{clearQuestion(ctx.state);card.remove();},'ghost sm')),
-    h('div',{},text),questionDraft(text));
-  return card;
-}
 
 export function labDate(ctx,p) {
   const profile=ctx.profileId;

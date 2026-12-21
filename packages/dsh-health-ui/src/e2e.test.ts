@@ -1,7 +1,7 @@
 /**
  * The LifeMesh workspaces in Chromium against the plugin. Local initialization, manual lab and
  * wearable entry, evidence, deferred recovery and audit history, lock and unlock. Legacy challenge
- * contracts remain covered in host.test.ts. A stand-in supplies the optional draft capability flags. The host half,
+ * contracts remain covered in host.test.ts. The host half,
  * the facade routes and the static app are the shipped ones; the dsh web server is a stand-in that
  * implements its registration contract.
  *
@@ -186,14 +186,18 @@ describeBrowser('the LifeMesh workspaces in a real browser', () => {
     expect(await page.getByText(/助记词|匿名人数|Kill Switch|Tier[123]|null/).count()).toBe(0);
   }, 35_000);
 
-  it('keeps offline access available and notices model selection without a probe', async () => {
-    await toBeVisible(page.getByText(/未连接模型/));
-    await toHaveCount(page.getByLabel('健康问题', {exact:true}), 0);
+  it('offers the same introduction offline and with a registered model without opening a chat', async () => {
+    const banner = page.locator('.lm-banner');
+    await toBeVisible(banner);
+    await page.waitForFunction("document.querySelector('.lm-banner')?.naturalWidth === 2700");
+    await toHaveCount(page.locator('.lm-top .lm-brand, .lm-home textarea, .lm-ask'), 0);
+    await toBeVisible(page.getByText('由你决定资料的用途'));
     // Registration metadata only. Deliberately no callable provider or model.
     disposers.push(ctx.provide('agentDefaultModel', { currentSelection: () => ({ provider:'test-registration', model:'disabled' }) } as never),
       ctx.provide('llm', { listProviders: () => [{id:'test-registration'}] } as never));
-    await action('重新检查').click();
-    await toBeVisible(page.getByLabel('健康问题', {exact:true}));
+    await page.reload();
+    await toBeVisible(banner);
+    await toHaveCount(page.locator('.lm-home textarea, .lm-draft-controls'), 0);
     await toContainText(page.locator('.lm-top'), '本人');
   });
 
@@ -218,14 +222,11 @@ describeBrowser('the LifeMesh workspaces in a real browser', () => {
     expect(await page.evaluate<boolean>('document.documentElement.scrollWidth <= window.innerWidth')).toBe(true);
     await page.emulateMedia({ colorScheme: 'light' });
     await page.setViewportSize({ width: 1280, height: 900 });
-    const original='这两次来自不同的机构，是否可比较？';
-    const question=page.getByLabel('健康问题', { exact:true });
-    await question.fill(original);
-    await toBeVisible(page.getByText(/只带入问题文字/));
-    await page.getByRole('link', { name: '糖化血红蛋白' }).click();
+    await toHaveCount(page.locator('.lm-banner, .lm-home textarea'),0);
+    await toContainText(page.locator('.lm-chronology'), '2026-11-01');
+    await page.locator('.lm-chronology').getByRole('link',{name:/糖化血红蛋白.*6.8/}).click();
     await toContainText(page.locator('.lm-table'),'6.8');
     await navigate('我的健康');
-    expect(await question.inputValue()).toBe(original);
     expect(await page.getByText(/匹配机会|数据资产评分|同步并匹配新机会/).count()).toBe(0);
   }, 40_000);
 
@@ -244,23 +245,10 @@ describeBrowser('the LifeMesh workspaces in a real browser', () => {
     await toBeVisible(page.getByText(/暂时无法添加文件/));
   }, 35_000);
 
-  it('keeps draft text private and editable and does not infer or attach data when typing', async () => {
+  it('keeps local date comparisons available without a second question or a draft', async () => {
     await navigate('我的健康');
-    const entry=page.getByLabel('健康问题',{exact:true});
-    const sent:string[]=[];
-    page.on('request', req => { if(req.postData()?.includes('BA1C7')) sent.push(req.method()); });
-    await entry.fill('I got file code BA1C7 last week. How is my sleep?');
-    await entry.press('Enter');
-    expect(await page.getByText(/按睡眠结束日/).count()).toBe(0);
-    const prompt=page.locator('.lm-question');
-    expect(await prompt.innerText()).not.toContain('6.8');
-    await toBeVisible(action('复制问题'));
-    await entry.fill('请核对我的Ａ１Ｃ。');
-    expect(await entry.inputValue()).toBe('请核对我的Ａ１Ｃ。');
-    await entry.fill('');
-    await toHaveCount(action('复制问题'),0);
-    expect(sent).toEqual([]);
-    // Optional local comparisons remain available independently of the text-only DSH draft.
+    await toBeVisible(page.locator('.lm-readings'));
+    await toHaveCount(page.locator('.lm-home textarea,.lm-draft-controls,.lm-resume'),0);
     const dates = await page.evaluate(`import('./views/paired.js').then(({dateHints})=>
       ['2024 年 12 月到 2025 年 3 月','截至 2024-02-29','自 2023 年 9 月以来',
         '2024-02-29 之后','2024-03-01 之前','截至 2025-02-29'].map(s=>dateHints(s)))`);
@@ -288,11 +276,12 @@ describeBrowser('the LifeMesh workspaces in a real browser', () => {
     await toContainText(page.getByLabel('筛选操作记录'),'FHIR_UPSERT');
   }, 30_000);
 
-  it('locks, rejects a wrong password, clears the question and reloads the saved entries', async () => {
+  it('locks, rejects a wrong password, clears the timeline and reloads the saved entries', async () => {
     await navigate('我的健康');
-    await page.getByLabel('健康问题',{exact:true}).fill('sensitive question');
+    await toBeVisible(page.locator('.lm-chronology'));
     await action('锁定').click();
     await toBeVisible(page.getByText('欢迎回来'));
+    await toHaveCount(page.locator('.lm-chronology,.lm-readings'),0);
     const pass = page.getByLabel('本机密码', {exact:true});
     await pass.fill('wrong-passphrase');
     await action('解锁').click();
@@ -302,7 +291,7 @@ describeBrowser('the LifeMesh workspaces in a real browser', () => {
     await action('解锁').click();
     await toBeVisible(page.locator('.lm-shell'));
     await navigate('我的健康');
-    expect(await page.getByLabel('健康问题',{exact:true}).inputValue()).toBe('');
+    await toBeVisible(page.locator('.lm-chronology'));
     await page.reload();
     await toHaveText(page.locator('.lm-top h1'), '我的健康');
     await navigate('资料');

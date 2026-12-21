@@ -1238,8 +1238,8 @@ export function buildUiRoutes(deps: UiDeps): JsonRoute[] {
       methods: ['GET'],
       handler: duringImport(async (req, id) => {
         const status = str(req.query.get('status'));
-        const jobs = await vault.listIngestionJobs(id, status as never);
-        return { profileId: id, jobs: jobs.filter(job => job.profileId === id) };
+        const jobs = (await vault.listIngestionJobs(id, status as never)).filter(job => job.profileId === id);
+        return { profileId: id, jobs: req.query.get('view') === 'recent' ? jobs.slice(0, 3) : jobs };
       }),
     },
     {
