@@ -1,7 +1,7 @@
 ![LifeMesh · Personal Health Intelligence](docs/images/lifemesh-banner.png)
 
 <p align="center">
-  <a href="README.md">简体中文</a> · <a href="#from-a-question-to-an-analysis-on-your-device">Architecture</a> · <a href="https://raw.githubusercontent.com/zwbao/lifemesh/main/examples/walk-and-rest.csv">Sample data</a> · <a href="https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux8">UX8 preview</a>
+  <a href="README.md">简体中文</a> · <a href="#from-a-question-to-an-analysis-on-your-device">Architecture</a> · <a href="https://raw.githubusercontent.com/zwbao/lifemesh/main/examples/walk-and-rest.csv">Sample data</a> · <a href="https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux9">UX9 preview</a>
 </p>
 
 # Study your own health, on your own terms
@@ -18,7 +18,9 @@ LifeMesh brings lab reports, Apple Health records and genetic data together on y
 Install https://github.com/zwbao/lifemesh for me
 ```
 
-Try this preview in an isolated environment with synthetic data only. Keep real health records out of the preview and do not use it for medical decisions. [Installation guide (中文)](INSTALL.md)
+If **LifeMesh** is already in the DSH sidebar, open it there. [Installation and troubleshooting (中文)](INSTALL.md)
+
+Try this preview in an isolated environment with synthetic data only. Keep real health records out of the preview and do not use it for medical decisions.
 
 ## Is my resting heart rate lower on days I walk more?
 
