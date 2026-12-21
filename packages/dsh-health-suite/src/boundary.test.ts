@@ -74,12 +74,13 @@ describe('loader storage boundary (engineering tests)',()=>{
       expect(reply.sent).toBe(false);
       const payload=JSON.stringify(reply.values);
       expect(payload).toContain(LIFEMESH_RELEASE);
+      expect(payload).toMatch(/已安装 LifeMesh|is installed/);
       expect(payload).toMatch(/左侧|sidebar/);
       expect(payload).not.toMatch(/tool-call|usage|最新|latest|github\.com/);
     }
     // No local substitution for mixed, quoted, foreign, or background requests.
     for(const text of ['安装 https://github.com/another/lifemesh','帮我安装 LifeMesh 并读取我的体检',
-      '帮我更新 LifeMesh','写一句“安装 LifeMesh”','Install LifeMesh on another computer',
+      '帮我更新 LifeMesh 的健康记录','写一句“安装 LifeMesh”','Install LifeMesh on another computer',
       'install https://github.com/zwbao/lifemesh-evil','帮我看这几年的健康变化','安装 #']){
       expect((await project([direct(text)])).sent).toBe(true);
     }

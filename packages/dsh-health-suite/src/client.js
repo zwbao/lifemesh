@@ -28,9 +28,9 @@ window.__ModuleLoader__.load({
     const zh = { "panel.label": "LifeMesh", "panel.title": "LifeMesh · 我的健康" };
     const en = { "panel.label": "LifeMesh", "panel.title": "LifeMesh · My health" };
 
-    /** Mitosis. The host supplies the sidebar colour in both themes. */
+    /** Mitosis uses the host's foreground for both active and inactive rows. */
     function Glyph({ size = 16 }) {
-      return react.createElement("svg", { viewBox: "0 0 100 100", width: size, height: size, fill: "currentColor", "aria-hidden": "true" },
+      return react.createElement("svg", { viewBox: "0 0 100 100", width: size, height: size, fill: "currentColor", stroke: "none", "aria-hidden": "true" },
         react.createElement("path", { transform: "rotate(-45 50 50)", fillRule: "evenodd", d: "M22 21C35 21 40 30 50 30S65 21 78 21A29 29 0 1 1 78 79C65 79 60 70 50 70S35 79 22 79A29 29 0 1 1 22 21M22 38a12 12 0 1 0 .01 0M78 38a12 12 0 1 0 .01 0" }),
       );
     }

@@ -134,6 +134,11 @@ describe('the UI plugin on a real host context', () => {
     const index = await callRaw(app.handler, 'GET', '/lifemesh/');
     expect(index.status).toBe(200);
     expect(index.body).toContain('<title>LifeMesh</title>');
+    const favicon = index.body.match(/rel="icon" href="\.\/([^"]+)"/)?.[1];
+    expect(favicon).toMatch(/^lifemesh\.svg(\?|$)/);
+    const logo = await callRaw(app.handler, 'GET', `/lifemesh/${favicon}`);
+    expect(logo.headers['content-type']).toBe('image/svg+xml');
+    expect(logo.body).toBe(await readFile(new URL('./web/lifemesh.svg', import.meta.url), 'utf8'));
     expect(index.headers['content-security-policy']).toContain("default-src 'self'");
     expect(index.headers['x-content-type-options']).toBe('nosniff');
     // The shell is served at the bare prefix too, and assets keep their MIME type.
@@ -185,6 +190,7 @@ describe('the UI plugin on a real host context', () => {
 
   it('reports the manifest and the uninitialized vault, then refuses protected routes until it is set up', async () => {
     const manifest = await json('/api/lifemesh/ui/manifest');
+    expect(manifest.body.icon).toBe('/lifemesh/lifemesh.svg');
     expect(manifest.body).toMatchObject({ version: APP_VERSION, uploadMaxBytes: 64 * 1024 * 1024, services: { ingest: false, omics: false, matcher: false, sidecar: false, firewall: false, copilot: false, privacy: false, research: false } });
     expect((manifest.body.keyLabs as string[])).toContain('4548-4');
     const status = await json('/api/lifemesh/ui/status');

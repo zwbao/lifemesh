@@ -91,6 +91,7 @@ export interface UiDeps {
   dataDir: string;
   /** Mounted version of the standalone app, reported by `GET /api/lifemesh/ui/manifest`. */
   appVersion: string;
+  mountPath?: string;
 }
 
 type Body = Record<string, unknown>;
@@ -393,6 +394,7 @@ export function buildUiRoutes(deps: UiDeps): JsonRoute[] {
       methods: ['GET'],
       handler: async () => ({
         version: deps.appVersion,
+        icon: `${deps.mountPath ?? '/lifemesh'}/lifemesh.svg`,
         keyLabs: KEY_LOINC,
         wearableMetrics: WEARABLE_METRICS,
         ingestHints: HINTS,

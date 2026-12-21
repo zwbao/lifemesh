@@ -175,18 +175,34 @@ describe('the dsh browser half of the UI plugin', () => {
     expect(results).toEqual(['busy', 'busy', 'ready', 'busy']);
   });
 
-  it('draws a currentColor glyph and follows the frame back to the conversation only for same-origin asks', async () => {
+  it('matches the Mitosis artwork in the sidebar and both DSH package manifests', async () => {
+    const { plugin } = load();
+    const { ctx, slots } = recordingContext();
+    plugin.apply(ctx);
+    const Glyph = slots.find((s) => s.slot === 'sidebar.panellist')!.component as (props: { size?: number; active?: boolean }) => unknown;
+    const svg = await readFile(new URL('./web/lifemesh.svg', import.meta.url), 'utf8');
+    for (const pkg of ['../package.json', '../../dsh-health-suite/package.json']) {
+      const file = new URL(pkg, import.meta.url);
+      const { icon } = JSON.parse(await readFile(file, 'utf8'));
+      expect(await readFile(new URL(icon, file), 'utf8')).toBe(svg);
+    }
+    expect(svg).toContain('fill-rule="evenodd"');
+    for (const active of [true, false]) {
+      const glyph = findElement(Glyph({ size: 18, active }), node => node.tag === 'svg')!;
+      expect(glyph.props).toMatchObject({ viewBox: '0 0 100 100', width: 18, height: 18, fill: 'currentColor', stroke: 'none' });
+      expect(glyph.children).toHaveLength(1);
+      const mark = findElement(glyph, node => node.tag === 'path')!;
+      expect(mark.props).toMatchObject({ fillRule: 'evenodd', transform: 'rotate(-45 50 50)' });
+      expect(svg).toContain(`d="${mark.props.d}"`);
+      expect(svg).toContain(`transform="${mark.props.transform}"`);
+    }
+  });
+
+  it('follows the frame back to the conversation only for same-origin asks', () => {
     const { plugin, window, listeners } = load();
     const selected: unknown[] = [];
     const { ctx, slots } = recordingContext({ selectPanel: (id: unknown) => selected.push(id) });
     plugin.apply(ctx);
-    const Glyph = slots.find((s) => s.slot === 'sidebar.panellist')!.component as (props: { size?: number; active?: boolean }) => unknown;
-    const glyph = findElement(Glyph({ size: 18, active: true }), (node) => node.tag === 'svg');
-    expect(glyph?.props).toMatchObject({ viewBox: '0 0 100 100', width: 18, height: 18, fill: 'currentColor' });
-    const mark = findElement(glyph, (node) => node.tag === 'path');
-    const favicon = await readFile(new URL('./web/lifemesh.svg', import.meta.url), 'utf8');
-    expect(mark?.props).toMatchObject({ fillRule: 'evenodd', transform: 'rotate(-45 50 50)' });
-    expect(favicon).toContain(`d="${mark?.props.d}"`);
     const onMessage = listeners.get('message');
     expect(onMessage).toBeTypeOf('function');
     onMessage!({ origin: 'https://evil.example', data: { type: 'lifemesh:navigate', panel: 'conversation' } });

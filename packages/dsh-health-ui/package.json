@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "LifeMesh workspaces for DeepSeek Harness (PRD docs/PRD-Master §4.1): a no-build web app with the six workspaces (Overview, Vault, Copilot, AutoResearch, Exchange, Ledger) served by the host half at /lifemesh/, a /api/lifemesh/ui/* data facade over the vault / ingest / omics / research services, and the browser half that seats the app in the dsh Web UI sidebar.",
+  "icon": "./src/web/lifemesh.svg",
   "license": "Apache-2.0",
   "type": "module",
   "exports": {

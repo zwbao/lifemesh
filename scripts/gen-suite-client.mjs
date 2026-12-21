@@ -6,13 +6,15 @@
  * profile mounts — has to carry it too. The bundle is the UI's, registered under the suite's module id; this
  * script keeps the two from drifting (the suite's test asserts they match).
  */
-import { readFile, writeFile } from 'node:fs/promises';
+import { copyFile, readFile, writeFile } from 'node:fs/promises';
 
 const UI = new URL('../packages/dsh-health-ui/src/client.js', import.meta.url);
 const OUT = new URL('../packages/dsh-health-suite/src/client.js', import.meta.url);
 const FROM = '"@lifemesh/dsh-health-ui"';
 const TO = '"@lifemesh/dsh-health-suite"';
 
+// DSH resolves each plugin's icon relative to its own package root.
+await copyFile(new URL('./web/lifemesh.svg', UI), new URL('../icon.svg', OUT));
 const source = await readFile(UI, 'utf8');
 if (!source.includes(`id: ${FROM}`)) throw new Error(`the UI bundle no longer registers the id ${FROM}`);
 const banner = `/**

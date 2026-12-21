@@ -9,9 +9,9 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 const id = '@lifemesh/dsh-health-suite';
-const release = 'v1.0.0-ux10';
+const release = 'v1.0.0-ux12';
 const build = release.split('-')[1].toUpperCase();
-const sha = 'b2662f868a50a15a0a4860c38aa372b674daefba6de533d10460934fea7864fc';
+const sha = 'b80902089343ff817b520560fa55989b325674e795f8793bde2fdfcc0332bd2e';
 const artifact = 'lifemesh-dsh-health-suite-1.0.0-darwin-arm64-' + sha.slice(0, 12) + '.tgz';
 const url = 'https://github.com/zwbao/lifemesh/releases/download/' + release + '/' + artifact;
 const bundled = '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh';
@@ -82,6 +82,8 @@ function main() {
   if (before === 'unknown') return stop('Profile unavailable. Open the intended DSH app once and confirm the profile name.');
   if (before === 'partial') return stop('Incomplete LifeMesh registration. Leave existing files in place and check the DSH plugin manager.');
   if (before === 'current') return console.log('LifeMesh ' + build + ' already registered. No changes made.');
+  if (before.startsWith('older:') && (values.check || !values.update))
+    return console.log('LifeMesh already registered. Update available: ' + build + '. Use --update to apply. No changes made.');
   if (before !== 'missing') {
     if (values.check || !values.update) return console.log('LifeMesh already registered. Open LifeMesh in the DSH sidebar to verify. No changes made.');
     if (!before.startsWith('older:')) return stop('This build cannot be upgraded with this installer. No changes made.');

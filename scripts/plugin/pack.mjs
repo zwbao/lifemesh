@@ -71,11 +71,11 @@ try {
   });
   const dependencies=await runtimeDependencies();
   const manifest={
-    name:pkg.name, version:pkg.version, lifemeshRelease:LIFEMESH_RELEASE, private:true, type:'module', description:pkg.description, license:pkg.license,
+    name:pkg.name, version:pkg.version, icon:pkg.icon, lifemeshRelease:LIFEMESH_RELEASE, private:true, type:'module', description:pkg.description, license:pkg.license,
     os:[platform], cpu:[arch], engines:(await json(join(root,'package.json'))).engines,
     exports:{'.':'./index.js','./client':'./client.js','./package.json':'./package.json'},
     dsh:{...pkg.dsh,bundle:{patch:'./cordis.patch.yml'}},
-    files:['index.js','client.js','web','skills','sidecar','cordis.patch.yml','THIRD_PARTY.txt'],
+    files:['index.js','client.js','icon.svg','web','skills','sidecar','cordis.patch.yml','THIRD_PARTY.txt'],
     dependencies,bundleDependencies:Object.keys(dependencies),
   };
   await writeFile(join(stage,'package.json'),JSON.stringify(manifest,null,2)+'\n');
@@ -95,6 +95,7 @@ try {
       await writeFile(file,JSON.stringify(meta,null,2)+'\n',{flag:'wx'});
     }
   }
+  await copyFile(join(suite,'icon.svg'),join(stage,'icon.svg'));
   await copyFile(join(suite,'src/client.js'),join(stage,'client.js'));
   await copyFile(join(root,'profiles/lifemesh.patch.yml'),join(stage,'cordis.patch.yml'));
   const filter=file=>!['.DS_Store','__pycache__','.venv'].includes(basename(file)) && !file.endsWith('.pyc');
@@ -128,6 +129,8 @@ try {
     finally { db.close(); }
     const load=createRequire(import.meta.url);
     for(const id of ['cql-exec-fhir','cql-execution','cql-execution/lib/elm/builder.js']) load.resolve(id);
+    const {icon}=JSON.parse(readFileSync('package.json','utf8'));
+    assert.deepEqual(readFileSync(icon),readFileSync('web/lifemesh.svg'));
     for(const file of ['skills/lifemesh-adapt/SKILL.md','web/index.html','web/views/adapt.js','web/views/measurements.js','client.js','cordis.patch.yml','sidecar/lifemesh-bio-sidecar/pyproject.toml']) assert(readFileSync(file).length);
     await import('@aws-sdk/client-s3');
     await import('fzstd');

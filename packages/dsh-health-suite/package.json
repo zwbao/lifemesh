@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "LifeMesh 个人健康档案。启用后从侧栏打开，在本机整理报告和穿戴数据。可先看本机比较，再决定是否在 DSH 对话中分析。",
+  "icon": "./icon.svg",
   "license": "Apache-2.0",
   "type": "module",
   "exports": {

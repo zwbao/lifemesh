@@ -65,6 +65,7 @@ export async function apply(ctx: Context, config: UiConfig = {}): Promise<void> 
     vault,
     dataDir: vault.statusDetail().dataDir,
     appVersion: APP_VERSION,
+    mountPath,
     adapterHost: {
       selection,
       async solve(prompt, expected, cancel) {
