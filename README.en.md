@@ -1,220 +1,148 @@
 ![LifeMesh · An Open Protocol for Modeling Life](docs/images/lifemesh-banner.png)
 
 <p align="center">
-  <a href="README.md">简体中文</a> · <a href="#architecture">Architecture</a> · <a href="#vision">Vision</a> · <a href="https://raw.githubusercontent.com/zwbao/lifemesh/main/examples/walk-and-rest.csv">Sample data</a> · <a href="https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux10">UX10 preview</a>
+  <a href="README.md">简体中文</a> · <a href="#install">Installation</a> · <a href="#architecture">Architecture</a> · <a href="examples/walk-and-rest.en.md">Worked example</a> · <a href="#web3">Web3</a> · <a href="#vision">Vision</a>
 </p>
 
-# Study your own health, on your own terms
+# LifeMesh · An Open Protocol for Modeling Life
 
-**LifeMesh turns [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness) into a personal health agent.**
+**LifeMesh turns scattered health records into a personal research archive. An AI agent can design repeatable studies across years and sources, with a path from each result back to the records behind it.**
 
-A lab report flags results outside a reference range. **What about the ones that have stayed in range but crept up every year for five years?**
+Annual exams reveal long-term trends. Daily measurements capture the months between visits. Genetic and methylation tests add observations at the molecular scale. Making sense of one person's trajectory requires connecting those observations while preserving the origins and limits of each measurement.
 
-LifeMesh brings lab reports, Apple Health records and genetic data together on your device. Ask a question in your own words. DSH proposes a way to investigate it, and LifeMesh runs it locally after your approval. Trace a finding back to its source and rerun the same method when the next report arrives.
+LifeMesh brings this capability to [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness). Ask a question in ordinary language, inspect the evidence on your device and save the method. As new records arrive, you can test an earlier finding against observations you had never seen.
 
-## Ask DSH to install LifeMesh
+<a id="install"></a>
+
+## Installation
+
+Enter the following request in DSH.
 
 ```text
 Install https://github.com/zwbao/lifemesh for me
 ```
 
-If **LifeMesh** is already in the DSH sidebar, open it there. [Install, update or troubleshoot (中文)](INSTALL.md)
+[Setup and updates (Chinese)](INSTALL.md) · [UX10 preview](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux10) · [Synthetic data and worked example](examples/walk-and-rest.en.md)
 
-Try this preview in an isolated environment with synthetic data only. Keep real health records out of the preview and do not use it for medical decisions.
+Evaluate this preview in an isolated environment using synthetic data only. Do not import personal health records or use the results for medical decisions.
 
-## Is my resting heart rate lower on days I walk more?
+## Longitudinal studies of personal health
 
-Take [56 days of synthetic readings](examples/walk-and-rest.csv). Sort the days by step count and split them in half. On the 28 days with more steps, median resting heart rate was **8.05 bpm lower**.
+A trend that spans several years might also span two device replacements, a change in laboratory method and months of missing records. Its interpretation depends on which observations can reasonably be compared.
 
-**What happens if we compare days within the same month?**
+**Personal baselines.** Each measurement retains its date, unit and source. Compare distributions across periods of one person's life and examine the original reports on either side of a change.
 
-![Steps and resting heart rate are negatively correlated across all 56 days and positively correlated within April and within May.](docs/images/walk-and-rest.en.svg)
+**Cross-source analysis.** Aggregate observations by day, week or month to align sources with different sampling rates. Shift one series by a chosen number of days to compare concurrent and lagged associations. The number of valid pairs shows how much of the observation period supports a finding.
 
-The pattern reverses. On higher-step days, median resting heart rate was **1.8 bpm higher in April** and **1.6 bpm higher in May**.
-
-Check the original rows. April’s highest step count was 6,870. May’s lowest was 7,900. **Splitting the days by step count had split them perfectly by month.** We found a difference between months. These records alone can’t tell us what effect walking had on resting heart rate.
-
-<details>
-<summary><strong>Reproduce the comparison in LifeMesh</strong> · See the DSH interface and the calculation</summary>
-
-1. Download [walk-and-rest.csv](https://raw.githubusercontent.com/zwbao/lifemesh/main/examples/walk-and-rest.csv) and open it in LifeMesh. You should see 56 days each of step counts and resting heart rates.
-2. Open **Compare sources**. Under **Reference**, choose **步数** (step count) and check **静息心率** (resting heart rate) under **Measures to compare**. Use **Same day**. Leave the dates blank and select **Calculate on device**.
-3. Repeat for April 2025 and May 2025 separately. Expand **Dates and calculation details** to see which days contributed.
-
-![LifeMesh in DSH Web after importing the sample, with 112 readings and trends for both measures](docs/images/walk-in-dsh.en.png)
-
-Each run splits the days at the median step count for that period. It subtracts the lower-step group’s median resting heart rate from the higher-step group’s median. The scatterplots above were drawn from the CSV. Lines show linear fits and ρ denotes Spearman’s rank correlation. You can repeat all three calculations without a model call.
-
-</details>
-
-## Keep asking better questions over time
-
-| You want to know | How to check |
-| --- | --- |
-| **When did this result start changing?** | Line up past measurements. Check the original reports, units and labs. If the testing method changed, check comparability before combining values. |
-| **Does the pattern hold the next day?** | Match step counts to resting heart rates on the same day, then shift by one day. Check how many pairs remain in each comparison. |
-| **What did the test actually measure at this site?** | Look up variants by region in supported single-sample GRCh38 VCF or VCF.GZ files. Check individual CpG readings in methylation tables. These readings alone cannot establish a diagnosis. |
-| **Will this finding hold in six months?** | Save a method you’ve checked and rerun it on updated records, locally and without another model call. |
-
-## What you keep after the conversation
-
-**A trail back to the evidence.** A report you save today may explain a change years later. Check the original reading, date, unit and method before deciding how much a change of device might explain.
-
-**A study you can repeat.** Keep the method behind a finding. Treat today's result as a hypothesis and test it against next month's records.
-
-**A way to help someone else.** In the rule-sharing pilot, you can contribute a locally tested way to read a new export. Another person can use it on their own device without either of you sharing personal readings.
+**Follow-up studies.** Test a pattern in a later observation period using the same saved method. Local reruns require no new model call. If the pattern reverses, the original method provides a starting point for investigating the discrepancy.
 
 <a id="architecture"></a>
 
-## How LifeMesh works
+## System architecture
 
-DSH interprets an open question. LifeMesh provides a vocabulary for records and a language for calculations. The agent proposes a plan you can inspect. Once you approve it, local code selects records from your active profile, runs the calculation and checks the result.
+DSH translates a research question into a proposed study. Local software executes the approved calculation. An open protocol allows independent participants to reuse validated ways of reading unfamiliar records. Core analysis runs independently of the collaboration services.
 
-![System architecture. A reviewable plan separates the host from local records. Rule checks, counting and studies each have separate permissions.](docs/images/system.en.svg)
+![The host proposes a plan, the device handles records and computation, and collaboration services require separate permissions.](docs/images/system.en.svg)
 
-Ask in DSH, review the result in LifeMesh and follow it back to the original record. Personal analysis works independently of the rule network, research services and contract lab.
+### Agent planning and local execution
 
-## From a question to an analysis on your device
+The agent discovers public measures and operations through `health_discover` and submits a declarative plan through `health_compute`. Neither tool can read a personal archive. Once the plan passes syntax checks, the user reviews it and starts the calculation.
 
-**“When I walk more, is my resting heart rate usually lower the next day? Only use pairs where both readings are available.”**
+LifeMesh takes a snapshot of the active profile, checks time overlap, units and sources, then computes and verifies the result. Results appear on the device and stay out of the conversation unless the user shares them.
 
-Ask directly in DSH. The agent can combine operations such as date filters, daily summaries, time shifts and correlation using a public list of measures and methods. Inspect the plan in **Local review** and decide whether to run it.
+![Sequence from capability discovery and plan submission to local execution and reuse.](docs/images/local-architecture.en.svg)
 
-![DSH proposes a plan. After you approve it, LifeMesh checks the local records, runs the calculation and verifies the result.](docs/images/local-architecture.en.svg)
+[Agent interface](packages/dsh-health-copilot/src/tools/study.ts) · [Plan specification](packages/dsh-health-core/src/contracts/study.ts) · [Execution and verification](packages/dsh-health-vault/src/study) · [Example plan](examples/walk-and-rest.en.md#plan)
 
-**You choose what to put in the conversation.** Your selected model receives what you type, so keep sensitive details out of chat. The planning tool cannot read your archive. The tool does not send the results back into the conversation. LifeMesh encrypts originals on your device. You can explore trends, check sources and repeat saved analyses locally.
+### Multimodal records and provenance
 
-<details>
-<summary><strong>For developers</strong> · A next-day study in six steps</summary>
+Clinical tests produce observations, wearables produce time series, and molecular assays depend on specimens and sites. The protocol preserves these structures alongside dates, units, measurement methods and sources.
 
-`health_discover` describes public capabilities. `health_compute` accepts a proposal and checks its syntax. The following is the content of its `plan` parameter, serialized as a JSON string when sent.
+![Processing paths for clinical observations, time series, molecular data and unfamiliar inputs.](docs/images/data-protocol.en.svg)
 
-```json
-{
-  "v": 1,
-  "steps": [
-    {"op":"input","domain":"wearable","key":"steps"},
-    {"op":"bucket","of":0,"by":"day","fn":"sum"},
-    {"op":"shift","of":1,"days":1},
-    {"op":"input","domain":"wearable","key":"resting_hr"},
-    {"op":"bucket","of":3,"by":"day","fn":"median"},
-    {"op":"correlate","left":2,"right":4}
-  ]
-}
-```
+LifeMesh supports interval queries on single-sample GRCh38 VCF and VCF.GZ files and lookup of methylation readings at CpG sites. A lookup establishes what the source contains. Connecting it to a physiological change requires additional evidence.
 
-References start at zero. Move each daily step total forward by one date, then pair it with the median resting heart rate on that date. Only observed pairs count. Correlation requires at least five valid pairs and variation in both series.
+### Distributed format adaptation
 
-This plan estimates next-day Pearson correlation. The 56-day example compares same-day group medians. They answer different questions. The plan contains no personal readings, paths or executable code.
+When a device or lab changes its export format, LifeMesh looks for a known mapping. If none fits, the user can request a proposal based on public vocabulary. Original headers, filenames and readings stay local. The user can preview a mapping, enable it for one profile and undo that choice later.
 
-[Tools](packages/dsh-health-copilot/src/tools/study.ts) · [Plan constraints](packages/dsh-health-core/src/contracts/study.ts) · [Snapshot](packages/dsh-health-vault/src/study/snapshot.ts) · [Independent check](packages/dsh-health-vault/src/study/reference.ts)
+![From local trials to independent checks, signed publication and verification on the receiving device.](docs/images/shared-rules.en.svg)
 
-</details>
+The [open adaptation protocol](docs/discovery/v1/README.md) is in pilot. With separate consent, participants can contribute a public mapping and signed receipts. After enough independent checks and no conflicts, the issuer can publish a rule automatically. Recipients verify the signature and reread their own records.
 
-## One history, many scales of measurement
+For each need, vocabulary and baseline, an installation key counts once over 30 UTC days. The pilot requires three distinct keys and other channels require ten admitted keys. Failures or competing rules pause publication. Installation counts cannot establish the number of people participating.
 
-A number might represent a blood test, a daily step total or the fraction of methylation at one site. Before comparing observations, we need to know what each number measures, when it was recorded and how it was obtained.
+Checks cover field mappings only. When a new format needs a specialized reader, the original can wait for a verified implementation. This channel does not distribute model-generated code.
 
-![Health data protocol. Clinical observations, wearable series, molecular records and unfamiliar inputs follow distinct paths back to their sources.](docs/images/data-protocol.en.svg)
+### Data control and consent
 
-**A saved original, a computable record, a verified result and a new personal insight are four different milestones.** Looking up a variant establishes what the file contains. Connecting it to a change in a lab result would require more evidence. Future work on data such as microbiome profiles will face the same questions of sample and method compatibility.
+Original files are encrypted on the device. The selected model receives messages entered in DSH, so keep sensitive information out of chat. Rule contributions, aggregate counts and research participation have separate permissions. Declining any of them leaves personal analysis available.
 
-## Can a new device format be taught once?
+![Information visible to each recipient, consent requirements and revocation limits.](docs/images/privacy.en.svg)
 
-A new watch exports a table with unfamiliar columns. LifeMesh looks for a matching rule first. If needed, you can ask DSH to suggest a mapping using public field names. Test it locally, then enable it for your profile. You can undo that choice.
+Receipts signed by the same installation key can be linked. Revocation can stop future authorized access. Copies already delivered cannot be recalled.
 
-Thousands of people might use the same watch. A mapping that works for the first person could help the next one.
+## Decentralized research collaboration
 
-![Opt-in rule validation. Independent installations test a public mapping. Eligible rules are signed and checked again on the receiving device.](docs/images/shared-rules.en.svg)
+Researchers can publish study requests. Potential participants can review eligibility criteria against local records and examine the reasons for a match before deciding whether to participate. A study can reach a person's device while that person retains control over the scope of disclosure.
 
-The [open adaptation protocol](docs/discovery/v1/README.md) lets people test the same rule independently. Contributing requires separate consent. Submissions contain the public mapping and a signed check, excluding files and personal readings. Rules that meet the threshold without conflicts can be published automatically. A match saves the next user a model call.
+![Study requests, trial mirror, local screening, informed consent and controlled delivery.](docs/images/research.en.svg)
 
-This is a pilot. Checks from one installation may be linked. A successful check establishes how to read a table. It carries no clinical endorsement.
+The repository contains independently deployable research components. A global collaboration network remains a research goal.
 
-<details>
-<summary>Who decides when a rule can be published?</summary>
+<a id="web3"></a>
 
-For the same need, vocabulary and baseline, each installation key counts once over 30 UTC days. The pilot requires at least three distinct keys. Other channels require at least ten admitted keys. Failures or competing rules pause publication. The issuer checks the evidence independently. Recipients verify the signature and reread their own records. A key count cannot tell us how many people took part.
+## Web3 and the economics of open science
 
-Rules map public fields. If a format needs a new reader, the original can be kept until a verified implementation is available. Peer checks do not distribute model-generated programs.
+A foundation might fund a study run by several teams with thousands of independent contributors. Participants need a record of recognition, funders need to reconcile commitments with deliveries, and institutions need to agree on what was settled. **LifeMesh aims to make contributions verifiable while individuals retain control of their records.**
 
-[Protocol and test vectors](docs/discovery/v1/README.md) · [Publication service](server/measurement-discovery)
+![Off-chain research vouchers and local token experiments operate independently. Shared settlement and governance are research directions.](docs/images/web3.en.svg)
 
-</details>
+### Research contributions and off-chain vouchers
 
-## You decide how your records are used
+Institutions publish signed requests. A public transparency log provides a way to check which request was published. For an incentivized task, the service records a budget commitment. After the participant delivers an authorized result and the delivery is accepted, the service can issue a blind-signed voucher.
 
-Looking up a reading locally, sending a message to a model, contributing a mapping and joining a study all involve different recipients. You can stop at the first.
+Participants can inspect voucher status in their profile. The redemption service checks the voucher and rejects repeated use without requiring study content in the request. The protocol defines destinations for cash, model credits and donations. The reference implementation records redemption and returns a receipt. It does not send payments or provision credits.
 
-![Privacy boundaries for local profiles, chat, rule checks, count aggregation, research partners and the contract lab.](docs/images/privacy.en.svg)
+[Transparency log](server/blind-relay/src/tlog.ts) · [Budget and voucher service](server/blind-relay/src/services/escrow.ts) · [Consent and redemption](packages/dsh-health-privacy/src/service.ts)
 
-Research counts can be grouped by match status and source quality. Even contributing shares of a count requires a separate choice. Review the recipient and purpose before sharing. Revoking access can stop future authorized use through LifeMesh. It cannot recall copies already delivered.
+### Shared ledgers and the tMESH experiment
 
-## Bring the research question to the data
+A shared ledger could let independent institutions reconcile issuance, batches and transfers. LifeMesh explores this with **tMESH** on local Anvil. The ERC-20 contract separates administrator, issuer and treasury roles, caps supply and rejects repeated issuance under the same batch identifier.
 
-Could a study send its eligibility criteria to potential participants first? People could see why they might qualify on their own device, then decide whether to make contact, grant permission or share records.
+In the demo, the issuer mints 100 tMESH to the treasury. A transfer of 25 to a test account leaves a balance of 75. Anyone running the demo can verify the arithmetic. The ledger alone cannot determine whether a scientific contribution was genuine or merited a reward.
 
-![Research workflow from trial listings to local screening, eligibility review, study consent, scoped execution and receipts.](docs/images/research.en.svg)
+**The voucher service and the contract lab operate independently.** tMESH exists only in local tests. There is no public issuance, financial return or redemption right. Personal analysis needs no wallet. The lab excludes health records, identities, consent records and linkable digests.
 
-The repository includes research requests, a trial mirror, local matching, consent and relay components for independent deployment and testing. A global research network remains a long-term goal. The [contract lab](protocol/README.md) demonstrates ERC-20 issuance and transfers on local Anvil with test accounts. Personal analysis requires no wallet. The lab has issued no public token.
+[Lab design and reproduction](protocol/README.md) · [Solidity contract](protocol/LifeMeshLab.sol) · [Contract tests](protocol/lab.test.mjs)
 
-## Build with LifeMesh
+### Protocol governance and public research funding
 
-| Where you can contribute | Start here |
+Open research questions include reconciliation across institutions, duplicate contributions, dispute resolution and shared governance. A future funding system could recognize long-term observation, open methods and independent replication. A replication that overturns a hypothesis should be eligible for support, too.
+
+How to evaluate contributions, allocate funds and assign governance rights remains open. No DAO or production token economy has launched.
+
+## Development and contributions
+
+| Area | Source and specifications |
 | --- | --- |
-| Help an agent answer a new kind of question | [DSH tools](packages/dsh-health-copilot/src/tools/study.ts) · [Plan language](packages/dsh-health-core/src/contracts/study.ts) · [Execution and verification](packages/dsh-health-vault/src/study) |
-| Support a new source | [Ingestion](packages/dsh-health-ingest) · [Omics](packages/dsh-health-omics) · [Python service](sidecar/lifemesh-bio-sidecar) · [Adaptation protocol](docs/discovery/v1/README.md) |
-| Make collaboration auditable | [Matching](packages/dsh-health-matcher) · [Consent and counting](packages/dsh-health-privacy) · [Relay](server/blind-relay) · [DAP aggregation](server/dap-aggregator) |
-| Improve the experience | [DSH interface](packages/dsh-health-ui) · [Plugin integration](packages/dsh-health-suite) · [Brand mark](packages/dsh-health-ui/src/web/lifemesh.svg) |
+| Data ingestion | [Clinical and wearable data](packages/dsh-health-ingest) · [Omics](packages/dsh-health-omics) · [Python service](sidecar/lifemesh-bio-sidecar) |
+| Protocol extensions | [Test vectors](docs/discovery/v1/README.md) · [Rule publication](server/measurement-discovery) |
+| Research collaboration | [Matching](packages/dsh-health-matcher) · [Consent](packages/dsh-health-privacy) · [Relay](server/blind-relay) · [DAP aggregation](server/dap-aggregator) |
+| Host integration | [DSH interface](packages/dsh-health-ui) · [Plugin suite](packages/dsh-health-suite) · [Brand mark](packages/dsh-health-ui/src/web/lifemesh.svg) |
 
-[Report an issue or share an idea](https://github.com/zwbao/lifemesh/issues) · [Apache 2.0](LICENSE)　Please use synthetic examples. Keep health records, keys and recovery material out of public discussions.
+[Issues and proposals](https://github.com/zwbao/lifemesh/issues) · [Apache 2.0](LICENSE)
+
+Please use synthetic examples in public discussions. Keep personal records, keys and recovery materials private.
 
 ---
 
 <a id="vision"></a>
 
-## The next frontier is life itself
+## From individual studies to models of life
 
-We can simulate the evolution of stars, predict the paths of planets, design intricate chips and build machines that understand and generate language.
+A lifetime of records can illuminate the years between studies when nobody else was looking. AI can help individuals form hypotheses from those observations. Open protocols could let people across the world test the same idea independently while keeping control of their data.
 
-Yet some of the simplest questions about our own bodies remain open.
+LifeMesh aims to build open infrastructure for decentralized science, **to study life at the scale of humanity while understanding it at the resolution of the individual.**
 
-Why do we age at different rates? Why can people with similar genetic backgrounds experience such different health outcomes? How will the way I live today shape the person I become in twenty years?
-
-**Could we build computational models of life that describe, explain and eventually predict how we change over time, as we have done for parts of the physical world?**
-
-### The missing dimension is continuity
-
-We can read a genome, observe individual cells and continuously measure aspects of human physiology. A life spans far more than any single experiment or report can capture.
-
-Genes, epigenetics, metabolism, immunity, microbes, behavior and environment interact over time. The traces of those interactions are scattered across hospitals, laboratories, devices and personal computers.
-
-One person's records, kept over decades, might illuminate the years between two studies when nobody else was looking.
-
-### Why this moment matters
-
-More people can now observe their health over long periods. AI agents can help individuals frame a question in everyday language, organize records, design an analysis and retrace the evidence. Open protocols and local computation could let people a world apart test the same idea while retaining control of their originals.
-
-Together, these changes open up a remarkable possibility.
-
-**Everyone could have a personal life science lab.**
-
-### From N of 1 to N of Humanity
-
-Imagine someone noticing an unexpected pattern in years of personal records. Another person spots a possible seasonal effect and improves the method. Others volunteer to repeat the analysis independently on their own devices.
-
-Some see the same pattern. Others see the reverse. Those differences open up better questions. Under what conditions does the result change? Which groups deserve a closer look? What should the next experiment measure?
-
-In a decentralized research network, questions, methods and evidence shared with permission could travel between participants. Anyone could ask a question, improve a method, test a finding and benefit from what others learn.
-
-### Toward a computational model of human life
-
-From molecules to cells, from organs to behavior, from a single observation to decades of change, we want models that connect scales. They should help explain why people differ and how a single person changes over time.
-
-Reliable prediction is still a distant goal. Personal observations can inspire hypotheses. Independent replication can show where a pattern holds and where it breaks. Establishing causality still requires careful study design, experiments and clinical validation.
-
-LifeMesh aims to build open infrastructure for that work. Everyone deserves the opportunity to understand their own body, decide how their data is used, participate in discovery and benefit from it.
-
-**We have the opportunity to become the first generation to study life at the scale of humanity while understanding it at the resolution of the individual.**
-
-### Understand yourself. Decode life. Together.
+*Understand yourself. Decode life. Together.*
