@@ -1,57 +1,55 @@
 # LifeMesh
 
-为 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 提供本机健康档案、时间序列对照和可追溯的资料核对。用户可以在 DSH 中提出问题，在本机查看计算结果并回到来源。
+**让 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 看懂你这些年的健康变化。**
 
-**UX8 · 开发预览**　[下载 Apple Silicon Mac 插件](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux8) · [合成示例](examples/pulse.csv) · [数据适配协议](docs/discovery/v1/README.md)
+去年的体检在 PDF 里，最近的睡眠在 Apple 健康里，几年前的基因检测还躺在硬盘上。你想问的可能只有一句话。
 
-本版仅建议在独立的 DSH 测试环境中使用合成资料。尚未完成生产安全和临床验证。请勿导入真实病历、基因文件或密钥，勿用于诊疗决策。宿主的模型、文件工具与网络权限由其运行环境决定。插件安装包不包含隔离环境、模型账号或 Python 运行时。调用远程模型可能传输上下文并产生费用。
+> 这几年，我的身体发生了什么变化？
 
-## 在 Mac 上试用
+LifeMesh 把分散的资料整理成一份能持续更新的个人健康档案。你用自己的话提问，DSH 设计分析方法，LifeMesh 在本机计算。看到意外的变化，随时可以回到那一天、那份报告，核对原始记录。
 
-已在 Apple Silicon 和官方 DeepSeek Harness 0.3.0-rc.4 的桌面端及本机 Web 端验证。两端分别安装。其他平台未验证。
+## 安装
 
-1. 在独立测试环境中先启动一次 DSH，创建对应配置并退出。
-2. 从上方预发布页下载压缩包和 SHA256SUMS。在下载目录核对文件，校验通过后执行所需的安装命令。
+在 DSH 对话框里输入这句话。
 
-```sh
-shasum -a 256 -c SHA256SUMS
+```text
+帮我安装 https://github.com/zwbao/lifemesh
 ```
 
-```sh
-DSH="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-PKG="$PWD/lifemesh-dsh-health-suite-1.0.0-darwin-arm64-a3e741488cc6.tgz"
-"$DSH" plugin --profile desktop add --offline --ignore-scripts "$PKG"
-```
+[安装指引，供 DSH 和手动安装使用](INSTALL.md) · [下载预览版](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux8) · [试用数据](examples/pulse.csv)
 
-本机 Web 用户把命令中的 `desktop` 换成已有的 Web 配置名，例如 `web`。请勿覆盖日常配置。
+已在 Apple Silicon Mac 的 DSH 官方桌面端和本机 Web 端验证。其他 DSH 平台可按[跨平台安装说明](INSTALL.md)检查依赖与构建支持。自动安装需要 DSH 具备本机操作权限。
 
-3. 重新打开 DSH，从侧栏进入 LifeMesh。设置本机密码，选择 [pulse.csv](examples/pulse.csv) 的原始文件。应能看到 24 个记录日、日读数中位数 69 次/分，并能核对原始记录。示例为人工生成。
-4. 移除桌面插件可执行 `"$DSH" plugin --profile desktop remove @lifemesh/dsh-health-suite`。移除插件不会删除档案。
+**UX8 预览版**　请在独立环境中使用合成数据体验。暂勿导入真实健康资料，也不要据此做医疗决定。
 
-## 从源码构建
+![在 DSH 中打开 LifeMesh，导入一份合成穿戴记录后直接看到心率曲线、记录日期和核对入口](docs/images/health.png)
 
-复核环境使用 Node.js 26、pnpm 12.30.1、npm 11。打包步骤会离线解析锁定的运行依赖，需先准备 pnpm 缓存。
+## 只看中位数，会错过什么？
 
-```sh
-pnpm install --frozen-lockfile
-pnpm run protocol:check
-pnpm run pack:plugin
-```
+打开 LifeMesh，添加 [24 天的合成心率记录](https://raw.githubusercontent.com/zwbao/lifemesh/main/examples/pulse.csv)。首页显示，这 24 天的心率中位数是 **69 次/分**。
 
-产物写入 `dist/plugin/`。部分文件读取和统计能力另需 [Python 组件](sidecar/lifemesh-bio-sidecar/README.md)。开发时可用 `pnpm run sidecar:sync` 准备依赖。
+点开 **核对记录**。第一天是 **57**，最高值 **81** 出现在 2 月 23 日，最后一天回到 **79**。整段记录总体上升，中间也有回落。一个中位数看不出这个过程。
 
-## 代码导航
+这份样例每天只有一次读数。它能展示读数如何变化，却无法说明测量时是否在运动，更无法解释变化的原因。
 
-| 目录 | 用途 |
+![合成心率样例的逐日曲线，可按日期核对日值和记录来源](docs/images/evidence.png)
+
+## 让不同年份、不同来源的记录互相印证
+
+| 你想知道 | LifeMesh 能帮你做什么 |
 | --- | --- |
-| [插件入口](packages/dsh-health-suite) | DSH 服务和侧栏界面 |
-| [本机数据](packages/dsh-health-vault) | 档案、来源和计算 |
-| [导入](packages/dsh-health-ingest) | 资料接收与校验 |
-| [对话](packages/dsh-health-copilot) | 宿主模型能力与权限 |
-| [界面](packages/dsh-health-ui) | 我的健康、资料和设置 |
-| [服务](server) | 可选服务及验证环境，公共分发网络尚未上线 |
-| [测试](tests) | 合成资料工程验收 |
+| 换了体检机构，这两年的结果还能比吗？ | 把同一指标按时间排开，核对原始数值、单位和来源。无法确认的项目单独保留。 |
+| 体重较高的那些天，心率也更高吗？ | 对齐两项都有记录的日期，查看配对天数、分组均值和相关性。可以回头检查哪些日期缺了数据。 |
+| 我的基因和甲基化报告里，某个位点到底测到了什么？ | 在符合条件的 VCF、VCF.GZ 中按区间查变异，或在甲基化表格中查指定 CpG 位点的原始读数。 |
+| 新设备导出的表格，下一次还要重新整理吗？ | 先找已有规则。遇到陌生列名，可以让 DSH 提议映射，在本机看试算结果。确认后可复用，也能撤销。 |
+| 下个月再来，能接着上次的问题往下看吗？ | 保存核对过的分析方法，补充新记录后重新计算。保留同一套比较口径，方便核对变化。 |
 
-内部规格和测试日志未随源码发布。个别模块文档提到的 PRD 编号仅供历史追溯。传输中取消操作偶有失效，断线重试后状态显示仍需验证。发现问题时请以合成数据复现，避免在公开 Issue 中粘贴个人信息。
+## 哪些事留在本机，哪些事交给 AI？
 
-[Apache License 2.0](LICENSE)
+选择文件、拖入文件夹、查原件、看基础趋势，都可以在本机完成。LifeMesh 会标明哪些资料已能分析，哪些还需要核对，哪些仅保存了原件。
+
+需要进一步探索时，在 DSH 里问。模型可以提出计算方案，你在 **本机核对** 中查看并运行，结果留在 LifeMesh。这个流程不会自动把计算结果贴回对话。你输入的对话文字会交给所选模型，请勿粘贴敏感资料。
+
+---
+
+[安装与构建](INSTALL.md) · [数据适配协议](docs/discovery/v1/README.md) · [插件源码](packages/dsh-health-suite) · [反馈问题](https://github.com/zwbao/lifemesh/issues) · [Apache 2.0](LICENSE)
