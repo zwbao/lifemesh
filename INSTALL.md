@@ -1,8 +1,8 @@
 # 安装或更新 LifeMesh
 
-**左侧已有 LifeMesh**　点击打开。看到设置密码、解锁或「我的健康」，就可以使用当前版本。对话说“只能查询公开能力”时也可以直接打开。无需在插件管理页添加仓库地址。
+**左侧已有 LifeMesh**　点击打开。首次使用请设置本机密码，之后在「我的健康」里点「＋ 添加资料」。可选择文件或文件夹，也可以直接拖入。添加后，在时间轴点开读数核对日期与来源。需要提问时，回到原来的 DSH 工作区。
 
-**核对本机版本**　在新会话中问「LifeMesh 版本是多少？」。UX12 已加载时，再次请求安装也会直接显示已安装版本。这一步在本机完成，不调用模型或健康工具。
+**核对本机版本**　在新会话中问「LifeMesh 版本是多少？」。从 UX12 起，已加载的插件也会在重复请求安装时直接显示版本。这一步在本机完成，不调用模型或健康工具。
 
 **检查更新**　在 DSH 中问「检查 LifeMesh 更新」。插件会请求 GitHub 的公开发布列表，在本机比较适用于当前设备的版本。请求不会附带聊天内容、档案、设备标识或版本号。无法联网时仍会报告本机版本。检查本身不会安装软件。
 
@@ -17,8 +17,8 @@
 以下命令在一个新的空目录中运行，需要 Node.js 22.19 或 24 以上版本。本机 Web 用户请将 `desktop` 换成正在使用的 Web 配置名。安装器只处理指定配置，已有安装默认保留。
 
 ```sh
-curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 3 --retry-all-errors --connect-timeout 12 --max-time 60 https://raw.githubusercontent.com/zwbao/lifemesh/66aad8f6a2e9c087c6ece14892ed277e252f8869/scripts/plugin/install.mjs -o install.mjs &&
-printf '%s\n' '88c34ebe33738cf05f8e648b80b21e2124704ec4e03b6a5823c57e6ed4737f10  install.mjs' | shasum -a 256 -c - &&
+curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 3 --retry-all-errors --connect-timeout 12 --max-time 60 https://raw.githubusercontent.com/zwbao/lifemesh/f9cd23cbb5f4d9b3f7705a3f4256dda6a2cc7b15/scripts/plugin/install.mjs -o install.mjs &&
+printf '%s\n' '5a1b0b673fa84b1361b65b1f242764cd35ecc511e3c7816aa313780bd65ba18d  install.mjs' | shasum -a 256 -c - &&
 node install.mjs --profile desktop
 ```
 
@@ -26,7 +26,7 @@ node install.mjs --profile desktop
 
 ## 更新已安装的版本
 
-使用上方校验通过的 UX12 安装器，退出目标 DSH 后执行以下命令。无需先卸载插件。
+使用上方校验通过的 UX13 安装器，退出目标 DSH 后执行以下命令。无需先卸载插件。
 
 ```sh
 node install.mjs --profile desktop --update
@@ -37,10 +37,10 @@ node install.mjs --profile desktop --update
 <details>
 <summary>网络中断或需要离线安装</summary>
 
-从 [UX12 发布页](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux12) 下载 `install.mjs`、`.tgz` 和 `SHA256SUMS` 到同一个空目录。已有安装需要更新时，在最后一行加上 `--update`。
+从 [UX13 发布页](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux13) 下载 `install.mjs`、`.tgz` 和 `SHA256SUMS` 到同一个空目录。已有安装需要更新时，在最后一行加上 `--update`。
 
 ```sh
-printf '%s\n' '88c34ebe33738cf05f8e648b80b21e2124704ec4e03b6a5823c57e6ed4737f10  install.mjs' | shasum -a 256 -c - &&
+printf '%s\n' '5a1b0b673fa84b1361b65b1f242764cd35ecc511e3c7816aa313780bd65ba18d  install.mjs' | shasum -a 256 -c - &&
 shasum -a 256 -c SHA256SUMS &&
 node install.mjs --profile desktop --offline
 ```
@@ -64,8 +64,8 @@ node install.mjs --profile desktop --offline
 
 ```sh
 DSH="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-PKG="$PWD/lifemesh-dsh-health-suite-1.0.0-darwin-arm64-0ccf0d075a15.tgz"
-printf '%s  %s\n' '0ccf0d075a150f3f095c306fc548488912971ee649db46d121912d3707a9e37c' "$PKG" | shasum -a 256 -c - &&
+PKG="$PWD/lifemesh-dsh-health-suite-1.0.0-darwin-arm64-34b2b60fcdcb.tgz"
+printf '%s  %s\n' '34b2b60fcdcbeeb0614022b4500c17155615463a7c5c1969de68ec480d41fe89' "$PKG" | shasum -a 256 -c - &&
 "$DSH" plugin --profile desktop add --offline --ignore-scripts "$PKG"
 ```
 
