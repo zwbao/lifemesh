@@ -18,15 +18,19 @@ const updates = [
   /^#(?:\s*插件)?\s*(?:有(?:没有)?(?:新版本|更新)(?:吗)?|(?:是否)?需要(?:更新|升级)(?:吗)?|是最新版(?:本)?吗|检查更新)$/,
   /^(?:please\s+)?(?:update #|upgrade #|check (?:for )?# updates|check # for updates|is # up to date|are there (?:any )?updates for #)$/,
 ];
-const ambient = new Set(['runtime-context', 'skill-catalog', 'time-context']);
 
 export function presenceQuery(options: GenerateOptions): Query | undefined {
   if (options.purpose || !options.sessionId) return;
   for (let i = options.messages.length - 1; i >= 0; i--) {
     const message = options.messages[i]!;
-    if (message.role !== 'user') return;
-    if (ambient.has(message.source?.kind)) continue;
-    if (message.source?.kind !== 'user' || message.content.length !== 1) return;
+    // DSH appends contextual user-role text after the actual prompt, including
+    // mode notices on subsequent launches. Only human-authored text is a command.
+    // Never cross a previous answer, tool exchange, attachment or unknown source.
+    const source = message.source?.kind;
+    if (message.role !== 'user' || !source || source === 'tool' ||
+        message.content.some(part => part.type !== 'text')) return;
+    if (source !== 'user') continue;
+    if (message.content.length !== 1) return;
     const part = message.content[0]!;
     if (part.type !== 'text' || part.text.length > 200) return;
     const input = part.text.trim().replace(/[\u200b\ufeff]/g, '').toLowerCase()

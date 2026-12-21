@@ -190,7 +190,8 @@ describe('the copilot plugin loaded on a real host context', () => {
     const assembly = await prompt.assemble();
     expect(assembly.sections.some((section) => section.name === 'lifemesh-health-copilot' && section.text === COPILOT_PROMPT)).toBe(true);
     expect(COPILOT_PROMPT).toContain('LifeMesh is loaded in this DSH session');
-    expect(COPILOT_PROMPT).toContain('Do not reinstall');
+    expect(COPILOT_PROMPT).toContain('installed version and sidebar entry');
+    expect(COPILOT_PROMPT).toMatch(/Do not run health tools, create proposals,[^.]+or reinstall\./);
     expect(assembly.tools.map(t=>t.name).filter(n=>n.startsWith('health_')).sort()).toEqual([...PUBLIC_TOOLS].sort());
     const copilot = ctx.get('healthCopilot');
     const firewall = ctx.get('healthPrivacyFirewall');
@@ -233,7 +234,8 @@ describe('the copilot plugin loaded on a real host context', () => {
     expect(types).toContain('GUARDRAIL_EMERGENCY');
     expect(types).toContain('GUARDRAIL_NONSAMD');
     expect(events.find((e) => e.eventType === 'GUARDRAIL_NONSAMD')?.payload).toEqual(expect.objectContaining({ kinds: ['dose_change'], sessionId: 'sess-live' }));
-    // Locking the vault zeroes the firewall's pseudonym books.
+    // Seed this assertion independently of any earlier test.
+    await firewallOf(ctx).redactText('sess-lock', '张三');
     expect(firewallOf(ctx).stats().activeSessionMaps).toBeGreaterThan(0);
     await vault.lock();
     expect(firewallOf(ctx).stats().activeSessionMaps).toBe(0);

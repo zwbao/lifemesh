@@ -66,7 +66,7 @@ describe('loader storage boundary (engineering tests)',()=>{
     expect(local.values).toMatchObject([{type:'block-start'},{type:'text-delta',text:expect.stringContaining('未加载界面')},
       {type:'block-end'},{type:'finish',reason:{kind:'stop'}}]);
     services.set('healthUi',{});
-    const ambient=['runtime-context','skill-catalog','time-context'].map(kind=>({...install,source:{kind}}));
+    const ambient=['runtime-context','ptc-mode','skill-catalog','time-context','future-context'].map(kind=>({...install,source:{kind}}));
     const direct=(text:string)=>({...install,content:[{type:'text',text}]});
     for(const text of [install.content[0]!.text,'请帮我安装 LifeMesh 插件。','LifeMesh 版本是多少？',
       'Install https://github.com/zwbao/lifemesh for me', 'Is LifeMesh installed?', 'install @lifemesh/dsh-health-suite']){
@@ -85,6 +85,10 @@ describe('loader storage boundary (engineering tests)',()=>{
       expect((await project([direct(text)])).sent).toBe(true);
     }
     expect((await project(ambient)).sent).toBe(true);
+    expect((await project([install,...ambient,direct('现在看看我的健康资料')])).sent).toBe(true);
+    expect((await project([install,{...install,source:undefined}])).sent).toBe(true);
+    expect((await project([install,{...install,role:'assistant'},...ambient])).sent).toBe(true);
+    expect((await project([install,{...ambient[0],content:[{type:'file'}]}])).sent).toBe(true);
     expect((await project([install],'compaction')).sent).toBe(true);
     expect((await project([install],'session-title')).sent).toBe(true);
     expect((await project([{...install,content:[...install.content,{type:'file'}]}])).sent).toBe(true);
