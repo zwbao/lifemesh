@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 417" width="1024" height="417" role="img" aria-labelledby="title description">
+<title id="title">一份新表格的识别规则怎样让下一位用户受益</title>
+<desc id="description">只有用户授权后才能贡献公开规则。独立安装交叉验证后，达到门槛且无冲突的规则可签名发布，接收方验签并在本机复核。</desc>
+<rect width="100%" height="100%" fill="#F8F7F2"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="33" y="42" font-size="16" fill="#1D40C6" font-weight="650" text-anchor="start" letter-spacing="2.2">LIFEMESH   /   DISCOVERY</text><text x="988" y="42" font-size="19" fill="#1D40C6" font-weight="600" text-anchor="end" >规则互验试点</text><g transform="translate(137 175)">
+<rect x="-46" y="-35" width="92" height="74" rx="6" fill="#F8F7F2" stroke="#1D40C6" stroke-width="3"/><path d="M-46 -13h92M-15 -35V39M16 -35V39M-46 12h92" fill="none" stroke="#1D40C6" stroke-width="2" /><circle cx="-30" cy="-24" r="3.8" fill="#1D40C6" /><circle cx="0" cy="-24" r="3.8" fill="#007A79" /><circle cx="31" cy="-24" r="3.8" fill="#1D40C6" /><circle cx="42" cy="33" r="19" fill="#1D40C6" /><text x="42" y="41" font-size="24" fill="white" font-weight="600" text-anchor="middle" >?</text>
+</g><g transform="translate(512 175)">
+<path d="M66 0 L46.67 46.67" fill="none" stroke="#1D40C6" stroke-width="1.4" /><path d="M66 0 L0 66" fill="none" stroke="#819DF4" stroke-width="1.4" /><path d="M66 0 L-46.67 46.67" fill="none" stroke="#819DF4" stroke-width="1.4" />
+<path d="M46.67 46.67 L0 66" fill="none" stroke="#1D40C6" stroke-width="1.4" /><path d="M46.67 46.67 L-46.67 46.67" fill="none" stroke="#819DF4" stroke-width="1.4" /><path d="M46.67 46.67 L-66 0" fill="none" stroke="#819DF4" stroke-width="1.4" />
+<path d="M0 66 L-46.67 46.67" fill="none" stroke="#1D40C6" stroke-width="1.4" /><path d="M0 66 L-66 0" fill="none" stroke="#819DF4" stroke-width="1.4" /><path d="M0 66 L-46.67 -46.67" fill="none" stroke="#819DF4" stroke-width="1.4" />
+<path d="M-46.67 46.67 L-66 0" fill="none" stroke="#1D40C6" stroke-width="1.4" /><path d="M-46.67 46.67 L-46.67 -46.67" fill="none" stroke="#819DF4" stroke-width="1.4" /><path d="M-46.67 46.67 L0 -66" fill="none" stroke="#819DF4" stroke-width="1.4" />
+<path d="M-66 0 L-46.67 -46.67" fill="none" stroke="#1D40C6" stroke-width="1.4" /><path d="M-66 0 L0 -66" fill="none" stroke="#819DF4" stroke-width="1.4" /><path d="M-66 0 L46.67 -46.67" fill="none" stroke="#819DF4" stroke-width="1.4" />
+<path d="M-46.67 -46.67 L0 -66" fill="none" stroke="#1D40C6" stroke-width="1.4" /><path d="M-46.67 -46.67 L46.67 -46.67" fill="none" stroke="#819DF4" stroke-width="1.4" /><path d="M-46.67 -46.67 L66 0" fill="none" stroke="#819DF4" stroke-width="1.4" />
+<path d="M0 -66 L46.67 -46.67" fill="none" stroke="#1D40C6" stroke-width="1.4" /><path d="M0 -66 L66 0" fill="none" stroke="#819DF4" stroke-width="1.4" /><path d="M0 -66 L46.67 46.67" fill="none" stroke="#819DF4" stroke-width="1.4" />
+<path d="M46.67 -46.67 L66 0" fill="none" stroke="#1D40C6" stroke-width="1.4" /><path d="M46.67 -46.67 L46.67 46.67" fill="none" stroke="#819DF4" stroke-width="1.4" /><path d="M46.67 -46.67 L0 66" fill="none" stroke="#819DF4" stroke-width="1.4" /><circle cx="66" cy="0" r="6.8" fill="#F8F7F2" stroke="#1D40C6" stroke-width="3"/><circle cx="46.67" cy="46.67" r="6.8" fill="#F8F7F2" stroke="#1D40C6" stroke-width="3"/><circle cx="0" cy="66" r="6.8" fill="#F8F7F2" stroke="#1D40C6" stroke-width="3"/><circle cx="-46.67" cy="46.67" r="6.8" fill="#F8F7F2" stroke="#1D40C6" stroke-width="3"/><circle cx="-66" cy="0" r="6.8" fill="#F8F7F2" stroke="#1D40C6" stroke-width="3"/><circle cx="-46.67" cy="-46.67" r="6.8" fill="#F8F7F2" stroke="#1D40C6" stroke-width="3"/><circle cx="0" cy="-66" r="6.8" fill="#F8F7F2" stroke="#1D40C6" stroke-width="3"/><circle cx="46.67" cy="-46.67" r="6.8" fill="#F8F7F2" stroke="#1D40C6" stroke-width="3"/><circle cx="0" cy="0" r="21" fill="#F8F7F2" /><circle cx="0" cy="0" r="18" fill="#1D40C6" /><path d="M-7 0l5 5 9 -10" fill="none" stroke="white" stroke-width="3" />
+</g><g transform="translate(885 175)">
+<rect x="-46" y="-35" width="92" height="74" rx="6" fill="#F8F7F2" stroke="#1D40C6" stroke-width="3"/><path d="M-46 -13h92M-15 -35V39M16 -35V39M-46 12h92" fill="none" stroke="#1D40C6" stroke-width="2" /><circle cx="-30" cy="-24" r="3.8" fill="#1D40C6" /><circle cx="0" cy="-24" r="3.8" fill="#007A79" /><circle cx="31" cy="-24" r="3.8" fill="#1D40C6" /><circle cx="43" cy="33" r="18" fill="#1D40C6" /><path d="M36 33l5 5 9 -10" fill="none" stroke="white" stroke-width="3" />
+</g><g transform="translate(220 175)">
+<path d="M0 -10C60 40,104 -50,196 -3.5" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 -8C60 32,104 -40,196 -2.8" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 -6C60 24,104 -30,196 -2.0999999999999996" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 -4C60 16,104 -20,196 -1.4" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 -2C60 8,104 -10,196 -0.7" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 0C60 0,104 0,196 0" fill="none" stroke="#1D40C6" stroke-width="2.7" />
+<path d="M0 2C60 -8,104 10,196 0.7" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 4C60 -16,104 20,196 1.4" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 6C60 -24,104 30,196 2.0999999999999996" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 8C60 -32,104 40,196 2.8" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 10C60 -40,104 50,196 3.5" fill="none" stroke="#819DF4" stroke-width="1.1" /><path d="M186 -7l12 7 -12 7" fill="none" stroke="#1D40C6" stroke-width="2.8" />
+</g><g transform="translate(606 175)">
+<path d="M0 -10C60 40,104 -50,196 -3.5" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 -8C60 32,104 -40,196 -2.8" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 -6C60 24,104 -30,196 -2.0999999999999996" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 -4C60 16,104 -20,196 -1.4" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 -2C60 8,104 -10,196 -0.7" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 0C60 0,104 0,196 0" fill="none" stroke="#1D40C6" stroke-width="2.7" />
+<path d="M0 2C60 -8,104 10,196 0.7" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 4C60 -16,104 20,196 1.4" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 6C60 -24,104 30,196 2.0999999999999996" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 8C60 -32,104 40,196 2.8" fill="none" stroke="#819DF4" stroke-width="1.1" />
+<path d="M0 10C60 -40,104 50,196 3.5" fill="none" stroke="#819DF4" stroke-width="1.1" /><path d="M186 -7l12 7 -12 7" fill="none" stroke="#1D40C6" stroke-width="2.8" />
+</g><text x="320" y="116" font-size="19" fill="#1D40C6" font-weight="550" text-anchor="middle" >授权后贡献规则</text><text x="706" y="116" font-size="19" fill="#1D40C6" font-weight="550" text-anchor="middle" >达标后签名发布</text><text x="320" y="243" font-size="18" fill="#586279" font-weight="450" text-anchor="middle" >不含个人读数</text><text x="706" y="243" font-size="18" fill="#586279" font-weight="450" text-anchor="middle" >只传规则，不执行代码</text><text x="137" y="309" font-size="24" fill="#10192E" font-weight="650" text-anchor="middle" >第一位用户</text><text x="137" y="347" font-size="19" fill="#586279" font-weight="450" text-anchor="middle" >新设备导出陌生表格</text><text x="137" y="377" font-size="19" fill="#586279" font-weight="450" text-anchor="middle" >试算后在本机启用</text><text x="512" y="309" font-size="24" fill="#10192E" font-weight="650" text-anchor="middle" >多方独立验证</text><text x="512" y="347" font-size="19" fill="#586279" font-weight="450" text-anchor="middle" >各自在本机检验同一条规则</text><text x="512" y="377" font-size="19" fill="#586279" font-weight="450" text-anchor="middle" >有冲突就暂停发布</text><text x="885" y="309" font-size="24" fill="#10192E" font-weight="650" text-anchor="middle" >下一位用户</text><text x="885" y="347" font-size="19" fill="#586279" font-weight="450" text-anchor="middle" >验签后在本机复核</text><text x="885" y="377" font-size="19" fill="#586279" font-weight="450" text-anchor="middle" >匹配时直接复用</text>
+</g>
+</svg>

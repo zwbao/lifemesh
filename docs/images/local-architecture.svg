@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 541" width="1024" height="541" role="img" aria-labelledby="title description">
+<title id="title">LifeMesh 如何把一个问题变成可核对的结果</title>
+<desc id="description">DSH Agent 根据对话和公开能力提交方案。本人确认后，LifeMesh 在本机档案上检查数据、计算、复算并显示结果。</desc>
+<rect width="100%" height="100%" fill="#F8F7F2"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="34" y="40" font-size="16" fill="#1D40C6" font-weight="650" text-anchor="start" letter-spacing="2.2">01   /   DSH</text><text x="174" y="41" font-size="20" fill="#10192E" font-weight="600" text-anchor="start" >对话与规划</text><text x="987" y="41" font-size="18" fill="#586279" font-weight="450" text-anchor="end" >计算结果不会自动回到对话</text>
+<g transform="translate(140 116)">
+<path d="M-27 -25H24Q35 -25 35 -14V9Q35 20 24 20H-6L-23 32V20H-26Q-36 20 -36 10V-15Q-36 -25 -27 -25Z" fill="none" stroke="#1D40C6" stroke-width="3" /><circle cx="-15" cy="-2" r="3.7" fill="#1D40C6" /><circle cx="0" cy="-2" r="3.7" fill="#1D40C6" /><circle cx="15" cy="-2" r="3.7" fill="#1D40C6" />
+</g><text x="140" y="187" font-size="24" fill="#10192E" font-weight="630" text-anchor="middle" >用自然语言提问</text><text x="140" y="220" font-size="19" fill="#586279" font-weight="450" text-anchor="middle" >你决定研究什么</text><path d="M225 116H351m-8 -6 8 6 -8 6" fill="none" stroke="#1D40C6" stroke-width="2.2" /><g transform="translate(450 116)">
+<ellipse rx="13" ry="37" fill="none" stroke="#819DF4" stroke-width="1.25" transform="rotate(0)"/>
+<ellipse rx="13.58" ry="37" fill="none" stroke="#1D40C6" stroke-width="1.25" transform="rotate(9)"/>
+<ellipse rx="14.16" ry="37" fill="none" stroke="#1D40C6" stroke-width="1.25" transform="rotate(18)"/>
+<ellipse rx="14.74" ry="37" fill="none" stroke="#1D40C6" stroke-width="1.25" transform="rotate(27)"/>
+<ellipse rx="15.32" ry="37" fill="none" stroke="#819DF4" stroke-width="1.25" transform="rotate(36)"/>
+<ellipse rx="15.9" ry="37" fill="none" stroke="#1D40C6" stroke-width="1.25" transform="rotate(45)"/>
+<ellipse rx="16.48" ry="37" fill="none" stroke="#1D40C6" stroke-width="1.25" transform="rotate(54)"/>
+<ellipse rx="17.06" ry="37" fill="none" stroke="#1D40C6" stroke-width="1.25" transform="rotate(63)"/>
+<ellipse rx="17.64" ry="37" fill="none" stroke="#819DF4" stroke-width="1.25" transform="rotate(72)"/>
+<ellipse rx="18.22" ry="37" fill="none" stroke="#1D40C6" stroke-width="1.25" transform="rotate(81)"/>
+<ellipse rx="18.8" ry="37" fill="none" stroke="#1D40C6" stroke-width="1.25" transform="rotate(90)"/>
+<ellipse rx="19.38" ry="37" fill="none" stroke="#1D40C6" stroke-width="1.25" transform="rotate(99)"/>
+<ellipse rx="19.96" ry="37" fill="none" stroke="#819DF4" stroke-width="1.25" transform="rotate(108)"/>
+<ellipse rx="20.54" ry="37" fill="none" stroke="#1D40C6" stroke-width="1.25" transform="rotate(117)"/>
+<ellipse rx="21.12" ry="37" fill="none" stroke="#1D40C6" stroke-width="1.25" transform="rotate(126)"/>
+<ellipse rx="21.7" ry="37" fill="none" stroke="#1D40C6" stroke-width="1.25" transform="rotate(135)"/>
+<ellipse rx="22.28" ry="37" fill="none" stroke="#819DF4" stroke-width="1.25" transform="rotate(144)"/>
+<ellipse rx="22.86" ry="37" fill="none" stroke="#1D40C6" stroke-width="1.25" transform="rotate(153)"/>
+<ellipse rx="23.44" ry="37" fill="none" stroke="#1D40C6" stroke-width="1.25" transform="rotate(162)"/>
+</g><text x="450" y="187" font-size="24" fill="#10192E" font-weight="630" text-anchor="middle" >DSH Agent</text><text x="450" y="220" font-size="19" fill="#586279" font-weight="450" text-anchor="middle" >根据问题设计分析方法</text><path d="M547 116H679m-8 -6 8 6 -8 6" fill="none" stroke="#1D40C6" stroke-width="2.2" /><g transform="translate(788 116)">
+<path d="M-25 -31V-35H12L28 -19V33H-25Z M12 -35V-19H28" fill="none" stroke="#1D40C6" stroke-width="2.7" /><circle cx="-13" cy="-7" r="2.8" fill="#1D40C6" /><path d="M-3 -7h19" fill="none" stroke="#007A79" stroke-width="2.7" /><circle cx="-13" cy="6" r="2.8" fill="#1D40C6" /><path d="M-3 6h19" fill="none" stroke="#1D40C6" stroke-width="2.7" /><circle cx="-13" cy="19" r="2.8" fill="#1D40C6" /><path d="M-3 19h10" fill="none" stroke="#1D40C6" stroke-width="2.7" />
+</g><text x="788" y="187" font-size="24" fill="#10192E" font-weight="630" text-anchor="middle" >分析方案</text><text x="788" y="220" font-size="19" fill="#586279" font-weight="450" text-anchor="middle" >列明指标、日期与方法</text><path d="M35 263H778" fill="none" stroke="#D5D8E0" stroke-width="1.6" stroke-dasharray="6 8"/><text x="34" y="306" font-size="16" fill="#1D40C6" font-weight="650" text-anchor="start" letter-spacing="2.2">02   /   LIFEMESH</text><text x="237" y="307" font-size="20" fill="#10192E" font-weight="600" text-anchor="start" >本机数据与计算</text><path d="M788 235V265Q788 290 763 290H677Q651 290 651 317V337m-6 -8 6 8 6 -8" fill="none" stroke="#1D40C6" stroke-width="2.4" /><circle cx="788" cy="263" r="7" fill="#1D40C6" stroke="#F8F7F2" stroke-width="4"/><text x="810" y="270" font-size="19" fill="#1D40C6" font-weight="610" text-anchor="start" >你确认后运行</text>
+<g transform="translate(140 394)">
+<path d="M-30 -24h20l7 8h33v41h-60ZM-30 -7h60" fill="none" stroke="#1D40C6" stroke-width="3" /><path d="M-35 9h12l6 -9 8 18L1 -1l7 10h30" fill="none" stroke="#007A79" stroke-width="2.7" />
+</g><text x="140" y="465" font-size="24" fill="#10192E" font-weight="630" text-anchor="middle" >个人资料</text><text x="140" y="498" font-size="19" fill="#586279" font-weight="450" text-anchor="middle" >报告、表格、穿戴记录</text><path d="M211 394H314m-8 -6 8 6 -8 6" fill="none" stroke="#1D40C6" stroke-width="2.2" /><g transform="translate(392 394)">
+<path d="M0 -4l36 17 -36 18 -36 -18Z" fill="none" stroke="#1D40C6" stroke-width="2.6" style="fill:#F8F7F2"/><path d="M0 -19l36 17 -36 18 -36 -18Z" fill="none" stroke="#1D40C6" stroke-width="2.6" style="fill:#F8F7F2"/><path d="M0 -34l36 17 -36 18 -36 -18Z" fill="none" stroke="#1D40C6" stroke-width="2.6" style="fill:#F8F7F2"/><circle cx="0" cy="-17" r="5" fill="#1D40C6" />
+</g><text x="392" y="465" font-size="24" fill="#10192E" font-weight="630" text-anchor="middle" >个人档案</text><text x="392" y="498" font-size="19" fill="#586279" font-weight="450" text-anchor="middle" >保留原件与来源</text><path d="M464 394H577m-8 -6 8 6 -8 6" fill="none" stroke="#1D40C6" stroke-width="2.2" /><g transform="translate(651 394)">
+<rect x="-32" y="-30" width="60" height="56" rx="11" fill="#F8F7F2" stroke="#1D40C6" stroke-width="2.5"/><path d="M-22 8l12 -14L0 1l16 -20" fill="none" stroke="#1D40C6" stroke-width="2.4" /><circle cx="-22" cy="8" r="3.3" fill="#1D40C6" /><circle cx="-10" cy="-6" r="3.3" fill="#1D40C6" /><circle cx="0" cy="1" r="3.3" fill="#1D40C6" /><circle cx="16" cy="-19" r="3.3" fill="#1D40C6" /><circle cx="24" cy="22" r="16" fill="#1D40C6" /><path d="M17 22l5 5 9 -10" fill="none" stroke="white" stroke-width="3" />
+</g><text x="651" y="465" font-size="24" fill="#10192E" font-weight="630" text-anchor="middle" >本机计算</text><text x="651" y="498" font-size="19" fill="#586279" font-weight="450" text-anchor="middle" >检查可比性，独立复算</text><path d="M720 394H836m-8 -6 8 6 -8 6" fill="none" stroke="#1D40C6" stroke-width="2.2" /><g transform="translate(901 394)">
+<path d="M-31 -28v54h63" fill="none" stroke="#1D40C6" stroke-width="2.6" /><path d="M-19 14V-2 M-6 14V-16 M7 14V5" fill="none" stroke="#1D40C6" stroke-width="6" /><circle cx="19" cy="-14" r="13" fill="#F8F7F2" stroke="#007A79" stroke-width="3"/><path d="M29 -5l12 12" fill="none" stroke="#007A79" stroke-width="3.4" />
+</g><text x="901" y="465" font-size="24" fill="#10192E" font-weight="630" text-anchor="middle" >结果与依据</text><text x="901" y="498" font-size="19" fill="#586279" font-weight="450" text-anchor="middle" >可保存分析方法</text>
+</g>
+</svg>
