@@ -22,9 +22,9 @@ Enter the following request in DSH.
 Install https://github.com/zwbao/lifemesh for me
 ```
 
-If LifeMesh is already running, the plugin shows its installed version. Ask “Check LifeMesh for updates” to compare it with public releases.
+From UX14 on, use the same request to update. LifeMesh announces a compatible release, verifies it and installs it automatically. Restart DSH to load it. To check without installing, ask “Check LifeMesh for updates”.
 
-[Setup and updates (Chinese)](INSTALL.md) · [UX13 preview](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux13)
+[Setup and updates (Chinese)](INSTALL.md) · [UX14 preview](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux14)
 
 Evaluate this preview in an isolated environment using synthetic data only. Do not import personal health records or use the results for medical decisions.
 

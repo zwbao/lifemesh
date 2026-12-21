@@ -22,9 +22,9 @@ LifeMesh 以 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deepseek
 帮我安装 https://github.com/zwbao/lifemesh
 ```
 
-已安装时，LifeMesh 会直接显示本机版本。想知道有没有新版，可以问「检查 LifeMesh 更新」。
+从 UX14 起，更新也用这句话。发现适用的新版后，LifeMesh 会先提示版本变化，再自动校验并安装。重启 DSH 后生效。只想查看新版时，问「检查 LifeMesh 更新」。
 
-[安装与更新指南](INSTALL.md) · [UX13 预览版](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux13)
+[安装与更新指南](INSTALL.md) · [UX14 预览版](https://github.com/zwbao/lifemesh/releases/tag/v1.0.0-ux14)
 
 当前预览版仅供在独立环境中使用合成数据评估。请勿导入真实健康资料或将结果用于医疗决策。
 
