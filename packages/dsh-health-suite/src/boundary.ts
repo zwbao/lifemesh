@@ -7,7 +7,10 @@ import { resolve } from 'node:path';
 import { resolveDataDir } from '@lifemesh/dsh-health-core/host';
 
 const unavailable = 'LifeMesh 模型防护未就绪，已暂停此环境的模型请求。可继续在本机查看资料。请检查插件加载状态，重启或修复后新建会话。';
-const privateData = '本次操作涉及 LifeMesh 金库文件或密钥材料，已在本机拦截。请通过插件提供的数据能力访问，不要搜索磁盘、尝试其他路径或提升权限。';
+// This hook runs only in a profile that loaded the suite. Tool history can
+// contain protected markers even when the latest request is entirely public.
+const privateData = 'LifeMesh 已阻止可能涉及私人资料或密钥的操作。请勿搜索磁盘、改用其他路径或提升权限。检查安装只需查看 DSH 侧栏的 LifeMesh。';
+const privateHistory = '当前会话可能包含受保护的资料或密钥信息，已停止向模型发送本次请求。LifeMesh 已在当前 DSH 加载。请从侧栏打开 LifeMesh 检查是否可用。如需继续对话，请新建会话，不要复制原对话。';
 
 function normal(text:string) {
   return text.normalize('NFC').replaceAll('\\\\','/').replaceAll('\\','/').toLowerCase();
@@ -53,7 +56,7 @@ export function attachStorageBoundary(ctx:Context, directory:string|undefined, e
     if (options.messages.some(m=>m.content.some(part=>
         part.type==='tool-result' || part.type==='tool-call' || m.source?.kind==='tool' ?
           protectedValue(part) : part.type==='text' && /\b(?:wrapped_mvk|wrapped_entropy|mvk_check_b64)\b/i.test(part.text))))
-      return refused('LIFEMESH_PRIVATE_STORAGE',privateData);
+      return refused('LIFEMESH_PRIVATE_STORAGE',privateHistory);
     return next();
   });
   const offPre=ctx.on('tools/pre-execute',async(exec,next)=>{

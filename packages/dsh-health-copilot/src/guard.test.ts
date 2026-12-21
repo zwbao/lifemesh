@@ -189,6 +189,8 @@ describe('the copilot plugin loaded on a real host context', () => {
     for (const name of PUBLIC_TOOLS) expect(tools.get(name)?.name).toBe(name);
     const assembly = await prompt.assemble();
     expect(assembly.sections.some((section) => section.name === 'lifemesh-health-copilot' && section.text === COPILOT_PROMPT)).toBe(true);
+    expect(COPILOT_PROMPT).toContain('LifeMesh is loaded in this DSH session');
+    expect(COPILOT_PROMPT).toContain('Do not reinstall');
     expect(assembly.tools.map(t=>t.name).filter(n=>n.startsWith('health_')).sort()).toEqual([...PUBLIC_TOOLS].sort());
     const copilot = ctx.get('healthCopilot');
     const firewall = ctx.get('healthPrivacyFirewall');

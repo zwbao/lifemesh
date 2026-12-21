@@ -495,7 +495,7 @@ describe('the dsh startup plugin', () => {
     });
     applyStartup(ctx, { io });
     expect(exits).toEqual([]);
-    expect(provided).toEqual([]);
+    expect(provided).toEqual([['headlessStartup', { additionalWritableRoots: [] }]]);
     await vi.waitFor(() => expect(mounted.length).toBe(1));
     // The child is registered with the task and nothing else; the driver itself ends the process after its turn.
     expect(mounted[0]).toEqual(['apply', { task: 'summarise my week' }]);
@@ -514,6 +514,12 @@ describe('the dsh startup plugin', () => {
     await mountRunner(ctx as never, 'a task', io, (code) => void exits.push(code), 300);
     expect(exits).toEqual([1]);
     expect(io.stderr.join('\n')).toContain('waiting for a model service');
+  });
+
+  it('leaves a host-provided sandbox input untouched', () => {
+    const help = fakeContext(['--help'], {headlessStartup: {additionalWritableRoots: []}});
+    applyStartup(help.ctx, { io: help.io });
+    expect(help.provided).toEqual([]);
   });
 
   it('prints the profile usage for --help and for an empty command line', () => {
@@ -581,7 +587,7 @@ describe('the dsh startup plugin', () => {
     const { ctx, exits, provided, io } = fakeContext(['health', 'copilot', 'How is my LDL?']);
     applyStartup(ctx, { io });
     await new Promise((resolve) => setTimeout(resolve, 300));
-    expect(provided).toEqual([]);
+    expect(provided).toEqual([['headlessStartup', { additionalWritableRoots: [] }]]);
     expect(exits).toEqual([3]);
     await headless.services.vault.unlock(PASS);
     await headless.services.vault.lock();

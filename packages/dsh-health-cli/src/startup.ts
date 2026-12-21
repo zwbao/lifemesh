@@ -39,6 +39,8 @@ export interface EntryTreeLike {
 
 declare module '@deepseek-ai/cordis' {
   interface Context {
+    /** In DSH 0.3 the stock sandbox policy depends on startup even with a custom driver. */
+    headlessStartup?: { additionalWritableRoots: readonly string[] };
     /** The launcher's argument snapshot and bounded exit request (`@deepseek-ai/dsh-cmdline`). */
     cmdlineArgs?: { get(): readonly string[] };
     appExit?: (code: number) => void;
@@ -131,6 +133,11 @@ export async function mountRunner(ctx: Context, task: string, io: Io, exit: (cod
 }
 
 export function apply(ctx: Context, options: StartupOptions = {}): void {
+  // The profile replaces the default startup row. Supply only its sandbox input,
+  // never a task, credentials, or any additional filesystem permissions.
+  if (ctx.get('headlessStartup') === undefined) {
+    ctx.provide('headlessStartup', Object.freeze({ additionalWritableRoots: Object.freeze([]) }));
+  }
   const io = options.io ?? processIo();
   // Captured now: a deactivation while the command runs makes this context inactive, and an inactive
   // context refuses service access — the command must still be able to end the process.

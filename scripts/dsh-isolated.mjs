@@ -223,14 +223,15 @@ async function checkWeb() {
   const index = await get('/');
   const listed = index.text.includes('@lifemesh/dsh-health-suite/client.js');
   check('the suite\'s browser half is in dsh\'s module list', listed);
-  const clientPath = /\/plugins\/\?\?@lifemesh\/dsh-health-suite\/client\.js&rev=[0-9a-f-]+/.exec(index.text)?.[0];
+  // DSH 0.3 uses document-relative URLs. Fetch only the plugin path on the signed-in test server.
+  const clientPath = /plugins\/\?\?@lifemesh\/dsh-health-suite\/client\.js&rev=[0-9a-f-]+/.exec(index.text)?.[0];
   if (clientPath) {
-    const bundle = await get(clientPath);
+    const bundle = await get('/' + clientPath);
     check('the suite\'s browser bundle is served', bundle.status === 200 && bundle.text.includes('@lifemesh/dsh-health-suite') && bundle.text.includes('sidebar'), `HTTP ${bundle.status}, ${bundle.text.length} bytes`);
   } else if (listed) {
     // Only the combined bundle is listed: fetch that one and look for the suite inside it.
-    const combined = /\/plugins\/\?\?[^"\s]*@lifemesh\/dsh-health-suite\/client\.js[^"\s]*/.exec(index.text)?.[0]?.replace(/&amp;/g, '&');
-    const bundle = combined ? await get(combined) : { status: 0, text: '' };
+    const combined = /plugins\/\?\?[^"\s]*@lifemesh\/dsh-health-suite\/client\.js[^"\s]*/.exec(index.text)?.[0]?.replace(/&amp;/g, '&');
+    const bundle = combined ? await get('/' + combined) : { status: 0, text: '' };
     check('the suite\'s browser bundle is served (combined)', bundle.status === 200 && bundle.text.includes('@lifemesh/dsh-health-suite'), `HTTP ${bundle.status}, ${bundle.text.length} bytes`);
   }
   if (!noBrowser) await browserCheck(url);

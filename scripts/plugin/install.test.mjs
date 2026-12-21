@@ -1,0 +1,56 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, copyFileSync, rmSync, readdirSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+
+const id = '@lifemesh/dsh-health-suite';
+function fixture(t) {
+  const root = mkdtempSync(join(tmpdir(),'lifemesh-install-'));
+  t.after(() => rmSync(root,{recursive:true,force:true}));
+  const entry = join(root,'install.mjs');
+  copyFileSync(join(import.meta.dirname,'install.mjs'),entry);
+  const dir = join(root,'profiles','test');
+  mkdirSync(dir,{recursive:true});
+  const set = bundles => writeFileSync(join(dir,'package.json'),JSON.stringify({
+    dependencies:bundles.length ? {[id]:'file:demo'} : {},
+    dsh:{profile:{bundles}}, testValue:'not-for-output',
+  }));
+  function run(...args) {
+    const {status,stdout,stderr} = spawnSync(process.execPath,[entry,'--profile','test',...args],
+      {cwd:root, env:{HOME:root, DSH_HOME:root, PATH:process.env.PATH},encoding:'utf8',timeout:5000});
+    const message = stdout+stderr;
+    assert(!message.includes(root) && !message.includes('not-for-output'));
+    return {status,message};
+  }
+  return {dir,root,set,run};
+}
+test('missing, incomplete and duplicate registrations are kept distinct',t=>{
+  const {dir,set,run} = fixture(t);
+  assert.match(run('--check').message,/Profile unavailable/);
+  set([]);
+  assert.match(run('--check').message,/not registered/);
+  set([id]);
+  assert.match(run().message,/Incomplete/);
+  const module = join(dir,'node_modules',id);
+  mkdirSync(module,{recursive:true});
+  writeFileSync(join(module,'package.json'),JSON.stringify({name:id}));
+  for (const file of ['client.js','index.js','cordis.patch.yml']) writeFileSync(join(module,file),'not-for-output');
+  const before = readFileSync(join(dir,'package.json'),'utf8');
+  assert.match(run().message,/already registered/);
+  assert.equal(readFileSync(join(dir,'package.json'),'utf8'),before);
+  set([id,id]);
+  assert.match(run().message,/Incomplete/);
+});
+test('an invalid offline package cannot change the profile',t=>{
+  const {dir,root,set,run}=fixture(t);
+  set([]);
+  const code = readFileSync(join(root,'install.mjs'),'utf8');
+  const artifact = code.match(/lifemesh-dsh-health-suite-[\w.-]+-/)[0]+code.match(/const sha = '([a-f0-9]{64})'/)[1].slice(0,12)+'.tgz';
+  writeFileSync(join(root,artifact),'wrong bytes');
+  const result = run('--offline');
+  assert.equal(result.status,1);
+  assert.match(result.message,/checksum mismatch/);
+  assert.deepEqual(readdirSync(dir),['package.json']);
+});

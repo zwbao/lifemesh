@@ -35,6 +35,9 @@ describe('loader storage boundary (engineering tests)',()=>{
     expect((await project()).sent).toBe(false);
     services.set('healthPrivacy',{});
     expect((await project()).sent).toBe(true);
+    const install={role:'user',source:{kind:'user'},content:[{type:'text',text:'帮我安装 https://github.com/zwbao/lifemesh'}]};
+    const check={type:'tool-call',name:'shell',arguments:'{"command":"dsh plugin --profile web list @lifemesh/dsh-health-suite --depth 0"}'};
+    expect((await project([install,{content:[check]}])).sent).toBe(true);
     const proceed=()=>({kind:'allowed'});
     const pre=listeners.get('tools/pre-execute')!,post=listeners.get('tools/post-execute')!;
     const exec={name:'read',arguments:{path:'vault.meta.json'}};
@@ -47,7 +50,17 @@ describe('loader storage boundary (engineering tests)',()=>{
       {content:[{type:'tool-result',content:[block]}]},
       {content:[{type:'tool-call',arguments:'{"path":"vault.meta.json"}'}]},
       {content:[{type:'text',text:'wrapped_mvk'}]},
-    ])expect((await project([m])).sent).toBe(false);
+    ]){
+      expect((await project([m])).sent).toBe(false);
+      // A new instruction never declassifies an older tool exchange.
+      const blocked=await project([m,install]);
+      expect(blocked.sent).toBe(false);
+      expect(blocked.values).toMatchObject([{type:'finish',reason:{kind:'error',failure:{
+        code:'LIFEMESH_PRIVATE_STORAGE',message:expect.stringMatching(/侧栏.*新建会话/),
+      }}}]);
+      expect(JSON.stringify(blocked.values)).not.toMatch(/vault\.meta|wrapped_mvk/);
+    }
+    expect((await project([install])).sent).toBe(true);
     services.delete('healthPrivacyFirewall');
     expect(await pre({name:'read',arguments:{path:'public.csv'}},proceed)).toMatchObject({kind:'deny'});
     expect((await project()).sent).toBe(false);
